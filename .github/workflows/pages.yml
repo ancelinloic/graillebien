@@ -27,7 +27,7 @@ jobs:
       - name: Préparer le site
         run: |
           mkdir _site
-          cp index.html style.css firebase-config.js logique.js sync.js app.js sw.js manifest.webmanifest icon-*.png _site/
+          cp index.html style.css firebase-config.js logique.js sync.js app.js recettes-depart.json sw.js manifest.webmanifest icon-*.png _site/
           ls -la _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

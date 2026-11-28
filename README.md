@@ -36,3 +36,7 @@ Ouvrir l'adresse de l'appli dans Chrome, menu ⋮ puis « Installer l'applicatio
 - Tests logique et synchro : `node --test tests/logique.test.js tests/sync.test.js`
 - Parcours complet (navigateur) : `python3 tests/e2e.py`, et deux téléphones synchronisés : `python3 tests/e2e_sync.py` (Playwright + Chrome)
 - Après une modification des fichiers, changer `VERSION` dans `sw.js` pour que les appareils se mettent à jour.
+
+## Recettes de départ et filtres
+
+`recettes-depart.json` contient 50 recettes (générées par `tools/generer_pack.py`, qui vérifie la cohérence des ingrédients). Réglages → « Ajouter les recettes de départ » les ajoute sans toucher aux vôtres. Dans l'onglet Recettes, le bouton « Filtres » permet de filtrer par type, difficulté, budget, temps et étiquettes (végétarien, enfants, au four…), et la recherche couvre aussi les ingrédients. `python3 tests/e2e_pack.py` teste ce parcours.

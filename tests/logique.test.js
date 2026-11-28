@@ -71,3 +71,45 @@ test("import : refus des fichiers invalides, nettoyage des autres", () => {
   assert.strictEqual(v.recettes.x.ingredients.length, 1);
   assert.deepStrictEqual(Object.keys(v.planning), ["k"]);
 });
+
+// ----- recettes de départ, filtres, ajout sans remplacement -----
+const test2 = require("node:test");
+const assert2 = require("node:assert");
+const L2 = require("../logique.js");
+const pack = require("../recettes-depart.json");
+
+test2("pack : 50 recettes cohérentes (unités et rayons identiques d'une recette à l'autre)", () => {
+  assert2.ok(pack.length >= 50);
+  const vus = new Map();
+  for (const r of pack) {
+    assert2.ok(L2.CATEGORIES.includes(r.categorie), r.nom);
+    assert2.ok(r.notes && r.ingredients.length, r.nom);
+    assert2.deepStrictEqual(L2.nettoyerRecette(r).tags, r.tags);
+    for (const i of r.ingredients) {
+      assert2.ok(L2.UNITES.includes(i.unite) && L2.RAYONS.includes(i.rayon) && i.qte > 0, `${r.nom}/${i.nom}`);
+      const ref = vus.get(i.nom);
+      if (ref) assert2.deepStrictEqual([ref.unite, ref.rayon], [i.unite, i.rayon], `incohérent : ${i.nom}`);
+      else vus.set(i.nom, i);
+    }
+  }
+});
+
+test2("ajouterRecettes n'écrase rien et ne crée pas de doublon", () => {
+  const d = L2.donneesVides();
+  d.recettes.x = { nom: "Gratin dauphinois", portions: 2, notes: "à moi", ingredients: [] };
+  const n = L2.ajouterRecettes(d, pack);
+  assert2.strictEqual(n, pack.length - 1);
+  assert2.strictEqual(d.recettes.x.notes, "à moi");
+  assert2.strictEqual(L2.ajouterRecettes(d, pack), 0);
+});
+
+test2("filtrerRecettes : combinaison de critères", () => {
+  const d = L2.donneesVides(); L2.ajouterRecettes(d, pack);
+  const tout = Object.entries(d.recettes);
+  const f = (c) => L2.filtrerRecettes(tout, c).map(([, r]) => r);
+  assert2.ok(f({ categorie: "Dessert" }).every((r) => r.categorie === "Dessert"));
+  assert2.ok(f({ tempsMax: 30 }).every((r) => L2.tempsTotal(r) <= 30));
+  assert2.ok(f({ difficulteMax: 1, budgetMax: 1, tags: ["végétarien"] }).every((r) => r.difficulte === 1 && r.budget === 1 && r.tags.includes("végétarien")));
+  assert2.ok(f({ q: "lardons" }).length > 3);
+  assert2.strictEqual(f({}).length, tout.length);
+});

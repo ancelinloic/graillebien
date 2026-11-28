@@ -40,7 +40,7 @@ test("un téléphone envoie, l'autre reçoit (recette, repas, article coché, co
   const faux = creerFaux(), h = { t: 1000 };
   const a = telephone(faux, h), b = telephone(faux, h);
   a.modifier((d) => {
-    d.recettes.g1 = gratin();
+    d.recettes.g1 = L.nettoyerRecette(gratin());
     d.planning[L.cleRepas(new Date(2026, 10, 23), 0, 0)] = { recette: "g1", convives: 6 };
     d.courses_cochees["2026-11-23|Boucherie / poisson|crème fraîche|ml"] = true; // « / » et accents dans la clé
     d.convives_defaut = 5;

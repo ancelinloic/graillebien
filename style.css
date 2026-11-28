@@ -87,3 +87,14 @@ dialog form { display: flex; flex-direction: column; gap: 10px; }
 .etat { margin: 0; font-size: .9rem; color: var(--gris); }
 .etat.erreur { color: var(--danger); }
 .code { margin: 0; font: 600 1.15rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .05em; background: var(--vert-clair); padding: 10px 12px; border-radius: 10px; word-break: break-all; user-select: all; }
+
+.barre-recherche { display: flex; gap: 8px; align-items: center; }
+.barre-recherche input { flex: 1; }
+.filtres { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 12px; }
+.filtres[hidden] { display: none; }
+.puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.puce { border: 1px solid var(--bord); border-radius: 999px; padding: 6px 12px; background: transparent; color: inherit; font: inherit; font-size: 0.9em; }
+.puce.actif { background: var(--vert, #2e7d32); color: #fff; border-color: transparent; }
+.compte { margin: 0; }
+.etiquettes { font-style: italic; }
+.grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

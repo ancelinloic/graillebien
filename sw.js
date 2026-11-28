@@ -1,7 +1,7 @@
 // Service worker : met l'appli en cache pour qu'elle marche hors ligne.
 // Changer VERSION à chaque mise à jour des fichiers pour forcer le rafraîchissement.
-const VERSION = "graillebien-v4";
-const FICHIERS = ["./", "index.html", "style.css", "firebase-config.js", "logique.js", "sync.js", "app.js", "manifest.webmanifest",
+const VERSION = "graillebien-v5";
+const FICHIERS = ["./", "index.html", "style.css", "firebase-config.js", "logique.js", "sync.js", "app.js", "recettes-depart.json", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {

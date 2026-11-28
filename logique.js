@@ -4,7 +4,9 @@
   const REPAS = ["Midi", "Soir"];
   const RAYONS = ["Fruits et légumes", "Boucherie / poisson", "Crèmerie", "Épicerie", "Boulangerie",
     "Surgelés", "Boissons", "Hygiène / maison", "Autre"];
-  const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet"];
+  const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet", "bouquet", "tranche"];
+  const CATEGORIES = ["Plat", "Entrée", "Dessert"];
+  const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
 
   function donneesVides() {
     return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {} };
@@ -106,14 +108,52 @@
   /** Nettoie une recette venue de l'extérieur (import, synchro) ; null si inutilisable. */
   function nettoyerRecette(r) {
     if (!r || typeof r.nom !== "string") return null;
+    const niv = (v) => { v = parseInt(v, 10); return v >= 1 && v <= 3 ? v : 0; };
+    const min = (v) => Math.max(0, Math.min(1440, parseInt(v, 10) || 0));
     return {
       nom: r.nom,
+      categorie: CATEGORIES.includes(r.categorie) ? r.categorie : "",
+      difficulte: niv(r.difficulte),
+      budget: niv(r.budget),
+      prep: min(r.prep), cuisson: min(r.cuisson), attente: min(r.attente),
+      tags: Array.isArray(r.tags) ? r.tags.filter((t) => typeof t === "string").slice(0, 12) : [],
       portions: Math.max(1, parseInt(r.portions, 10) || 4),
       notes: typeof r.notes === "string" ? r.notes : "",
       ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
         .filter((i) => i && typeof i.nom === "string")
         .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: i.rayon || "Autre" })),
     };
+  }
+
+  /** Temps actif (préparation + cuisson), en minutes. */
+  function tempsTotal(r) { return (r.prep || 0) + (r.cuisson || 0); }
+
+  /** Filtre : f = {q, categorie, difficulteMax, budgetMax, tempsMax, tags[]} ; critères vides = ignorés. */
+  function filtrerRecettes(recettes, f) {
+    const q = (f.q || "").trim().toLowerCase();
+    return recettes.filter(([, r]) => {
+      if (q && !r.nom.toLowerCase().includes(q) && !r.ingredients.some((i) => i.nom.toLowerCase().includes(q))) return false;
+      if (f.categorie && r.categorie !== f.categorie) return false;
+      if (f.difficulteMax && !(r.difficulte && r.difficulte <= f.difficulteMax)) return false;
+      if (f.budgetMax && !(r.budget && r.budget <= f.budgetMax)) return false;
+      if (f.tempsMax && !(tempsTotal(r) > 0 && tempsTotal(r) <= f.tempsMax)) return false;
+      if (f.tags && f.tags.some((t) => !(r.tags || []).includes(t))) return false;
+      return true;
+    });
+  }
+
+  /** Ajoute au jeu de données les recettes d'un pack sans écraser l'existant ; renvoie le nombre ajouté.
+   *  Une recette est ignorée si son id existe déjà ou si une recette porte le même nom. */
+  function ajouterRecettes(donnees, liste) {
+    const noms = new Set(Object.values(donnees.recettes).map((r) => r.nom.trim().toLowerCase()));
+    let n = 0;
+    for (const brut of liste) {
+      const r = nettoyerRecette(brut);
+      const id = brut && typeof brut.id === "string" ? brut.id : nouvelId();
+      if (!r || donnees.recettes[id] || noms.has(r.nom.trim().toLowerCase())) continue;
+      donnees.recettes[id] = r; noms.add(r.nom.trim().toLowerCase()); n++;
+    }
+    return n;
   }
 
   /** Valide et nettoie des données importées ; lève une Error si inutilisables. */
@@ -137,7 +177,7 @@
   }
 
   const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
-    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette };
+    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
 })(typeof self !== "undefined" ? self : this);
