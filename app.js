@@ -61,7 +61,7 @@
   }
 
   // ---------- état ----------
-  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), recherche: "", edition: null, filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, filtresOuverts: false };
+  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), recherche: "", edition: null, filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, filtresOuverts: false, aCreer: false };
 
   // ---------- utilitaires DOM ----------
   function h(tag, attrs, ...enfants) {
@@ -150,7 +150,7 @@
     return { id: null, nom: "", emoji: "", image: "", categorie: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
   }
   function vueRecettes() {
-    return etat.edition ? vueEditeur() : vueListeRecettes();
+    return etat.edition ? vueEditeur() : etat.aCreer ? vueACreer() : vueListeRecettes();
   }
   const NIV_DIFF = ["", "Facile", "Moyen", "Difficile"];
   const NIV_BUDGET = ["", "€", "€€", "€€€"];
@@ -194,9 +194,14 @@
       if (!items.length) {
         liste.append(h("p", { class: "vide" }, toutes.length ? "Aucune recette ne correspond." : "Aucune recette pour l'instant. Ajoutez les recettes de départ dans Réglages, ou créez la vôtre.",
           saisie ? h("button", { class: "bouton", onclick: () => {
+            const neuf = L.ajouterACreer(donnees, saisie);
+            if (neuf) sauver();
+            etat.recherche = ""; toast(neuf ? "Ajoutée à la liste « À créer »." : "Déjà dans la liste « À créer »."); rendre();
+          } }, `Ajouter « ${saisie} » aux recettes à créer`) : null,
+          saisie ? h("button", { class: "bouton secondaire", onclick: () => {
             etat.edition = { ...nouvelleRecette(), nom: saisie[0].toUpperCase() + saisie.slice(1) };
             etat.recherche = ""; rendre();
-          } }, `Créer « ${saisie} »`) : null));
+          } }, "La créer moi-même") : null));
       }
       for (const [id, r] of items) {
         liste.append(h("button", { class: "carte", onclick: () => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); } },
@@ -225,8 +230,54 @@
     const champ = h("input", { type: "search", placeholder: "Rechercher (nom ou ingrédient)", value: etat.recherche, "aria-label": "Rechercher une recette",
       oninput: (e) => { etat.recherche = e.target.value; remplir(); } });
     remplir();
-    return h("div", { class: "vue" }, h("div", { class: "barre-recherche" }, champ, bouton), panneau, compte, liste,
+    const nbACreer = Object.keys(donnees.a_creer).length;
+    return h("div", { class: "vue" }, h("div", { class: "barre-recherche" }, champ, bouton), panneau,
+      h("button", { class: "bouton secondaire petit", onclick: () => { etat.aCreer = true; rendre(); } }, `Recettes à créer${nbACreer ? ` (${nbACreer})` : ""}`),
+      compte, liste,
       h("button", { class: "bouton flottant", onclick: () => { etat.edition = nouvelleRecette(); rendre(); } }, "+ Nouvelle recette"));
+  }
+
+  function vueACreer() {
+    const ul = h("ul", { class: "ingredients" });
+    const remplir = () => {
+      ul.replaceChildren();
+      const entrees = Object.entries(donnees.a_creer);
+      if (!entrees.length) ul.append(h("li", { class: "vide" }, "Rien pour l'instant. Tapez un nom ci-dessous, ou cherchez une recette qui n'existe pas encore."));
+      for (const [id, x] of entrees) ul.append(h("li", {},
+        h("span", { class: "ing" }, h("span", {}, x.nom), x.note ? h("small", {}, x.note) : null),
+        h("button", { class: "ico petit", "aria-label": `Retirer ${x.nom}`, onclick: () => { delete donnees.a_creer[id]; sauver(); remplir(); majCompte(); } }, "✕")));
+    };
+    const compte = h("h3", {});
+    const majCompte = () => { const n = Object.keys(donnees.a_creer).length; compte.textContent = `Recettes à créer (${n})`; };
+    const champ = h("input", { type: "text", placeholder: "Ex. Paella royale", "aria-label": "Nom de la recette à créer" });
+    const note = h("input", { type: "text", placeholder: "Précision facultative (ex. sans fruits de mer)", "aria-label": "Précision" });
+    const ajouter = () => {
+      const v = champ.value.trim();
+      if (!v) return;
+      if (L.ajouterACreer(donnees, v)) {
+        if (note.value.trim()) { const id = Object.keys(donnees.a_creer).pop(); donnees.a_creer[id].note = note.value.trim(); }
+        sauver(); champ.value = ""; note.value = ""; remplir(); majCompte();
+      } else toast("Déjà dans la liste ou déjà une recette.");
+    };
+    champ.addEventListener("keydown", (e) => { if (e.key === "Enter") ajouter(); });
+    remplir(); majCompte();
+    return h("div", { class: "vue" },
+      h("button", { class: "lien retour", onclick: () => { etat.aCreer = false; rendre(); } }, "‹ Recettes"),
+      compte,
+      h("p", { class: "aide" }, "Notez ici les recettes que vous voulez voir apparaître. Quand la liste est prête, copiez-la et collez-la à Claude : il rédige les recettes et les ajoute à l'appli."),
+      ul, champ, note,
+      h("div", { class: "actions" },
+        h("button", { class: "bouton secondaire", onclick: ajouter }, "Ajouter à la liste"),
+        h("button", { class: "bouton", onclick: copierACreer }, "Copier la liste")));
+  }
+  async function copierACreer() {
+    const t = L.aCreerEnTexte(donnees);
+    if (!t) { toast("La liste est vide."); return; }
+    try { await navigator.clipboard.writeText(t); toast("Liste copiée : collez-la à Claude."); }
+    catch (e) {
+      const z = h("textarea", { readonly: true, rows: 6 }, t);
+      document.querySelector(".vue").append(z); z.select(); toast("Sélectionnez et copiez le texte.");
+    }
   }
 
   function vueEditeur() {
@@ -466,7 +517,7 @@
 
   // ---------- démarrage ----------
   document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
-    if (etat.vue === b.dataset.vue && b.dataset.vue === "recettes") etat.edition = null;
+    if (etat.vue === b.dataset.vue && b.dataset.vue === "recettes") { etat.edition = null; etat.aCreer = false; }
     etat.vue = b.dataset.vue; rendre();
   }));
   rendre();

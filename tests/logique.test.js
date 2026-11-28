@@ -120,3 +120,16 @@ test2("nettoyerRecette n'accepte que des images JPEG raisonnables", () => {
   assert2.strictEqual(L2.nettoyerRecette({ ...base, image: "data:image/jpeg;base64," + "A".repeat(400000) }).image, "");
   assert2.ok(L2.nettoyerRecette({ ...base, image: "data:image/jpeg;base64,AAAA" }).image);
 });
+
+test2("liste « à créer » : doublons refusés, texte à coller, import conservé", () => {
+  const d = L2.donneesVides();
+  d.recettes.x = { nom: "Crêpes", portions: 4, notes: "", ingredients: [] };
+  assert2.strictEqual(L2.ajouterACreer(d, "  paella royale "), true);
+  assert2.strictEqual(L2.ajouterACreer(d, "Paella Royale"), false);
+  assert2.strictEqual(L2.ajouterACreer(d, "crêpes"), false);
+  assert2.strictEqual(L2.ajouterACreer(d, "   "), false);
+  Object.values(d.a_creer)[0].note = "sans fruits de mer";
+  assert2.strictEqual(L2.aCreerEnTexte(d), "Recettes à créer pour Graillebien :\n- Paella royale (sans fruits de mer)");
+  assert2.deepStrictEqual(L2.validerImport(JSON.parse(JSON.stringify(d))).a_creer, d.a_creer);
+  assert2.deepStrictEqual(L2.validerImport({ recettes: {} }).a_creer, {});
+});

@@ -9,7 +9,7 @@
   const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
 
   function donneesVides() {
-    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {} };
+    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {}, a_creer: {} };
   }
 
   function nouvelId() {
@@ -127,6 +127,22 @@
     };
   }
 
+  /** Ajoute un nom à la liste « recettes à créer » ; false si déjà présent (ou déjà une recette). */
+  function ajouterACreer(d, nom, id) {
+    nom = String(nom || "").trim();
+    if (!nom) return false;
+    const n = nom.toLowerCase();
+    if (Object.values(d.a_creer).some((x) => x.nom.toLowerCase() === n)) return false;
+    if (Object.values(d.recettes).some((r) => r.nom.trim().toLowerCase() === n)) return false;
+    d.a_creer[id || nouvelId()] = { nom: nom[0].toUpperCase() + nom.slice(1) };
+    return true;
+  }
+  /** Texte à coller à Claude : une recette à créer par ligne (avec précision éventuelle). */
+  function aCreerEnTexte(d) {
+    const l = Object.values(d.a_creer).map((x) => "- " + x.nom + (x.note ? " (" + x.note + ")" : ""));
+    return l.length ? "Recettes à créer pour Graillebien :\n" + l.join("\n") : "";
+  }
+
   /** Temps actif (préparation + cuisson), en minutes. */
   function tempsTotal(r) { return (r.prep || 0) + (r.cuisson || 0); }
 
@@ -174,12 +190,17 @@
         if (s && d.recettes[s.recette]) d.planning[k] = { recette: s.recette, convives: parseInt(s.convives, 10) || d.convives_defaut };
       }
     }
+    if (obj.a_creer && typeof obj.a_creer === "object") {
+      for (const [id, x] of Object.entries(obj.a_creer)) {
+        if (x && typeof x.nom === "string" && x.nom.trim()) d.a_creer[id] = { nom: x.nom.trim().slice(0, 120), ...(typeof x.note === "string" && x.note.trim() ? { note: x.note.trim().slice(0, 200) } : {}) };
+      }
+    }
     if (obj.courses_cochees && typeof obj.courses_cochees === "object") d.courses_cochees = obj.courses_cochees;
     return d;
   }
 
   const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
-    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
+    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
 })(typeof self !== "undefined" ? self : this);

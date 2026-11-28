@@ -160,3 +160,14 @@ test("données distantes douteuses : nettoyées, pas de plantage", async () => {
   assert.strictEqual((await a.sync.synchroniser()).ok, true);
   assert.deepStrictEqual(a.donnees.recettes, {});
 });
+
+test("la liste « à créer » se synchronise (ajout puis retrait)", async () => {
+  const faux = creerFaux(), h = { t: 1000 };
+  const a = telephone(faux, h), b = telephone(faux, h);
+  a.modifier((d) => { d.a_creer.k1 = { nom: "Paella royale", note: "sans fruits de mer" }; });
+  await a.sync.synchroniser(); h.t += 5000; await b.sync.synchroniser();
+  assert.deepStrictEqual(b.donnees.a_creer, { k1: { nom: "Paella royale", note: "sans fruits de mer" } });
+  h.t += 5000; b.modifier((d) => { delete d.a_creer.k1; });
+  await b.sync.synchroniser(); h.t += 5000; await a.sync.synchroniser();
+  assert.deepStrictEqual(a.donnees.a_creer, {});
+});
