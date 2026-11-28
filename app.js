@@ -190,7 +190,14 @@
       const toutes = recettesTriees();
       const items = L.filtrerRecettes(toutes, { ...f, q: etat.recherche });
       compte.textContent = toutes.length ? `${items.length} recette${items.length > 1 ? "s" : ""} sur ${toutes.length}` : "";
-      if (!items.length) liste.append(h("p", { class: "vide" }, toutes.length ? "Aucune recette ne correspond." : "Aucune recette pour l'instant. Ajoutez les recettes de départ dans Réglages, ou créez la vôtre."));
+      const saisie = etat.recherche.trim();
+      if (!items.length) {
+        liste.append(h("p", { class: "vide" }, toutes.length ? "Aucune recette ne correspond." : "Aucune recette pour l'instant. Ajoutez les recettes de départ dans Réglages, ou créez la vôtre.",
+          saisie ? h("button", { class: "bouton", onclick: () => {
+            etat.edition = { ...nouvelleRecette(), nom: saisie[0].toUpperCase() + saisie.slice(1) };
+            etat.recherche = ""; rendre();
+          } }, `Créer « ${saisie} »`) : null));
+      }
       for (const [id, r] of items) {
         liste.append(h("button", { class: "carte", onclick: () => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); } },
           vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
