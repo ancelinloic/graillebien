@@ -113,3 +113,10 @@ test2("filtrerRecettes : combinaison de critères", () => {
   assert2.ok(f({ q: "lardons" }).length > 3);
   assert2.strictEqual(f({}).length, tout.length);
 });
+
+test2("nettoyerRecette n'accepte que des images JPEG raisonnables", () => {
+  const base = { nom: "x", ingredients: [] };
+  assert2.strictEqual(L2.nettoyerRecette({ ...base, image: "http://exemple.com/a.jpg" }).image, "");
+  assert2.strictEqual(L2.nettoyerRecette({ ...base, image: "data:image/jpeg;base64," + "A".repeat(400000) }).image, "");
+  assert2.ok(L2.nettoyerRecette({ ...base, image: "data:image/jpeg;base64,AAAA" }).image);
+});

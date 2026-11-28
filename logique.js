@@ -112,6 +112,8 @@
     const min = (v) => Math.max(0, Math.min(1440, parseInt(v, 10) || 0));
     return {
       nom: r.nom,
+      emoji: typeof r.emoji === "string" ? r.emoji.slice(0, 8) : "",
+      image: typeof r.image === "string" && /^data:image\/jpeg;base64,/.test(r.image) && r.image.length < 300000 ? r.image : "",
       categorie: CATEGORIES.includes(r.categorie) ? r.categorie : "",
       difficulte: niv(r.difficulte),
       budget: niv(r.budget),

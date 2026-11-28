@@ -50,8 +50,21 @@ def I(nom, qte):
 
 def R(slug, nom, cat, diff, budget, prep, cuisson, tags, ings, notes, attente=0):
     return {"id": "d-" + slug, "nom": nom, "categorie": cat, "difficulte": diff, "budget": budget, "prep": prep,
-            "cuisson": cuisson, "attente": attente, "portions": 4, "tags": tags,
+            "cuisson": cuisson, "attente": attente, "emoji": EMOJI[slug], "portions": 4, "tags": tags,
             "ingredients": [I(n, q) for n, q in ings], "notes": notes}
+
+
+EMOJI = {
+ "gratin-dauphinois":"🥔","pates-carbonara":"🍝","poulet-roti":"🍗","ratatouille":"🍆","saumon-four":"🐟","quiche-lorraine":"🥧",
+ "lasagnes":"🧀","hachis-parmentier":"🥘","blanquette-veau":"🍲","boeuf-bourguignon":"🍷","chili-con-carne":"🌶️","poulet-curry-coco":"🍛",
+ "risotto-champignons":"🍄","tartiflette":"🧀","pizza-maison":"🍕","omelette-champignons":"🍳","croque-monsieur":"🥪","steak-puree":"🥩",
+ "gratin-pates-jambon":"🍝","poulet-moutarde":"🍗","saucisses-lentilles":"🌭","curry-pois-chiches":"🍛","pates-sauce-tomate":"🍅",
+ "tarte-poireaux-chevre":"🥧","wraps-poulet":"🌯","boulettes-tomate":"🍝","roti-porc-carottes":"🥕","cabillaud-haricots":"🐟",
+ "crevettes-ail-riz":"🍤","dahl-lentilles-corail":"🍲","pates-epinards-feta":"🥬","salade-nicoise":"🥗","couscous":"🍲",
+ "gratin-endives-jambon":"🧀","spaghetti-bolognaise":"🍝","poulet-basquaise":"🫑","soupe-potiron":"🎃","veloute-poireaux":"🥣",
+ "salade-chevre-chaud":"🥗","oeufs-mimosa":"🥚","taboule":"🥗","salade-lentilles-lardons":"🥗","crepes":"🥞","gateau-yaourt":"🍰",
+ "mousse-chocolat":"🍫","riz-au-lait":"🍚","tarte-pommes":"🍎","fondant-chocolat":"🍫","crumble-pommes":"🍏","pain-perdu":"🍞",
+}
 
 P, E, D = "Plat", "Entrée", "Dessert"
 RECETTES = [

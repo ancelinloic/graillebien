@@ -147,7 +147,7 @@
 
   // ----- recettes -----
   function nouvelleRecette() {
-    return { id: null, nom: "", categorie: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
+    return { id: null, nom: "", emoji: "", image: "", categorie: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
   }
   function vueRecettes() {
     return etat.edition ? vueEditeur() : vueListeRecettes();
@@ -155,6 +155,27 @@
   const NIV_DIFF = ["", "Facile", "Moyen", "Difficile"];
   const NIV_BUDGET = ["", "€", "€€", "€€€"];
   const dureeTexte = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`);
+  const EMOJI_CAT = { Plat: "🍽️", Entrée: "🥗", Dessert: "🍰" };
+  const TEINTES = { Plat: "#f4d9b8", Entrée: "#cfe6c4", Dessert: "#f3c9d2", "": "#e3e0d6" };
+  function vignette(r, grande) {
+    const cl = "vignette" + (grande ? " grande" : "");
+    if (r.image) return h("img", { class: cl, src: r.image, alt: "" });
+    return h("span", { class: cl, "aria-hidden": "true", style: `background:${TEINTES[r.categorie] || TEINTES[""]}` }, r.emoji || EMOJI_CAT[r.categorie] || "🍴");
+  }
+  /** Réduit une photo (JPEG 560 px max) pour rester léger : stockage du téléphone et synchro. */
+  function reduirePhoto(fichier) {
+    return new Promise((ok, ko) => {
+      const url = URL.createObjectURL(fichier), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 560 / Math.max(img.width, img.height));
+        const c = h("canvas", { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.65));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); ko(new Error("image")); };
+      img.src = url;
+    });
+  }
   function infosRecette(r) {
     const t = L.tempsTotal(r);
     return [r.categorie, NIV_DIFF[r.difficulte], NIV_BUDGET[r.budget], t ? dureeTexte(t) : "", `pour ${r.portions}`].filter(Boolean).join(" · ");
@@ -171,9 +192,9 @@
       compte.textContent = toutes.length ? `${items.length} recette${items.length > 1 ? "s" : ""} sur ${toutes.length}` : "";
       if (!items.length) liste.append(h("p", { class: "vide" }, toutes.length ? "Aucune recette ne correspond." : "Aucune recette pour l'instant. Ajoutez les recettes de départ dans Réglages, ou créez la vôtre."));
       for (const [id, r] of items) {
-        liste.append(h("button", { class: "carte", onclick: () => { etat.edition = { id, nom: r.nom, categorie: r.categorie || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); } },
-          h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
-          (r.tags || []).length ? h("small", { class: "etiquettes" }, r.tags.join(" · ")) : null));
+        liste.append(h("button", { class: "carte", onclick: () => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); } },
+          vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
+            (r.tags || []).length ? h("small", { class: "etiquettes" }, r.tags.join(" · ")) : null)));
       }
     };
     const choix = (cle, titre, options) => h("label", {}, titre,
@@ -225,9 +246,23 @@
         e.tags = e.tags.includes(t) ? e.tags.filter((x) => x !== t) : [...e.tags, t]; b.classList.toggle("actif"); } }, t);
       return b;
     }));
+    const zonePhoto = h("div", { class: "photo" });
+    const majPhoto = () => {
+      zonePhoto.replaceChildren(vignette(e, true),
+        h("div", { class: "actions" },
+          h("label", { class: "bouton secondaire petit fichier" }, e.image ? "Changer la photo" : "Ajouter une photo",
+            h("input", { type: "file", accept: "image/*", onchange: async (ev) => {
+              const f = ev.target.files[0]; ev.target.value = "";
+              if (!f) return;
+              try { e.image = await reduirePhoto(f); majPhoto(); } catch (x) { toast("Photo illisible."); }
+            } })),
+          e.image ? h("button", { class: "bouton secondaire petit", onclick: () => { e.image = ""; majPhoto(); } }, "Retirer") : null));
+    };
+    majPhoto();
     const notes = h("textarea", { rows: 4, placeholder: "Préparation, astuces…", oninput: (ev) => (e.notes = ev.target.value) }, e.notes);
     return h("div", { class: "vue editeur" },
       h("button", { class: "lien retour", onclick: () => { etat.edition = null; rendre(); } }, "‹ Recettes"),
+      zonePhoto,
       h("label", {}, "Nom", nom),
       h("label", {}, "Quantités données pour (personnes)", portions),
       h("div", { class: "grille2" },
@@ -250,7 +285,7 @@
     const e = etat.edition;
     if (!e.nom.trim()) { toast("Donnez un nom à la recette."); return; }
     const id = e.id || L.nouvelId();
-    donnees.recettes[id] = L.nettoyerRecette({ nom: e.nom.trim(), categorie: e.categorie, difficulte: e.difficulte, budget: e.budget, prep: e.prep, cuisson: e.cuisson, attente: e.attente, tags: e.tags, portions: Math.max(1, parseInt(e.portions, 10) || 4), notes: e.notes.trim(), ingredients: e.ingredients });
+    donnees.recettes[id] = L.nettoyerRecette({ nom: e.nom.trim(), emoji: e.emoji, image: e.image, categorie: e.categorie, difficulte: e.difficulte, budget: e.budget, prep: e.prep, cuisson: e.cuisson, attente: e.attente, tags: e.tags, portions: Math.max(1, parseInt(e.portions, 10) || 4), notes: e.notes.trim(), ingredients: e.ingredients });
     sauver(); etat.edition = null; toast("Recette enregistrée."); rendre();
   }
   function supprimerRecette() {
