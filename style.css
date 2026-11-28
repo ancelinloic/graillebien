@@ -1,0 +1,85 @@
+:root {
+  --vert: #2f6b4f; --vert-clair: #e6f1ea; --creme: #faf7f1; --encre: #26302b; --gris: #6b756f;
+  --bord: #dcd6c8; --danger: #b3382c; --rayon: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --vert: #6fc29a; --vert-clair: #1f3329; --creme: #151a17; --encre: #e8ece9; --gris: #9aa7a0; --bord: #33403a; --danger: #ef7d70; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; background: var(--creme); color: var(--encre);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-top: env(safe-area-inset-top);
+}
+header { background: var(--vert); color: #fff; padding: 12px 16px; }
+@media (prefers-color-scheme: dark) { header { color: #10201a; } }
+h1 { margin: 0; font-size: 1.2rem; letter-spacing: .02em; }
+h3 { margin: 0; font-size: 1rem; }
+main { flex: 1; overflow-y: auto; outline: none; }
+.vue { max-width: 640px; margin: 0 auto; padding: 12px 12px 96px; display: flex; flex-direction: column; gap: 10px; }
+
+nav { display: flex; border-top: 1px solid var(--bord); background: var(--creme); padding-bottom: env(safe-area-inset-bottom); }
+nav button { flex: 1; border: 0; background: none; color: var(--gris); padding: 8px 0 6px; font: inherit; font-size: .75rem; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; }
+nav button span { font-size: 1.3rem; line-height: 1; }
+nav button[aria-current="page"] { color: var(--vert); font-weight: 600; background: var(--vert-clair); }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--vert); outline-offset: 1px; }
+.bouton { background: var(--vert); color: #fff; border: 0; border-radius: var(--rayon); padding: 12px 18px; font-weight: 600; min-height: 44px; }
+@media (prefers-color-scheme: dark) { .bouton { color: #10201a; } }
+.bouton.secondaire { background: transparent; color: var(--vert); border: 2px solid var(--vert); }
+.bouton.danger { background: var(--danger); }
+.bouton.petit { padding: 6px 12px; min-height: 36px; }
+.bouton.flottant { position: fixed; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom)); box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+.lien { background: none; border: 0; color: var(--vert); padding: 4px 0; text-decoration: underline; font-size: .85rem; }
+.retour { text-align: left; font-size: 1rem; text-decoration: none; min-height: 44px; }
+.ico { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bord); background: #fff0; font-size: 1.6rem; line-height: 1; }
+.ico.petit { width: 36px; height: 36px; font-size: 1rem; }
+
+.semaine { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.semaine-titre { text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+.jour { background: #fff1; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.jour.aujourdhui { border: 2px solid var(--vert); background: var(--vert-clair); }
+.repas { display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: center; gap: 8px; }
+.repas-nom { color: var(--gris); font-size: .85rem; }
+select, input[type=text], input[type=number], input[type=search], textarea {
+  width: 100%; font: inherit; color: inherit; background: var(--creme); border: 1px solid var(--bord); border-radius: 10px; padding: 10px; min-height: 44px; }
+.pas { display: flex; align-items: center; gap: 2px; }
+.pas button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bord); background: none; font-size: 1.2rem; line-height: 1; }
+.pas span { min-width: 3.2rem; text-align: center; font-size: .9rem; }
+.pas.inactif { opacity: .35; }
+
+.carte { text-align: left; background: #fff1; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.carte small { color: var(--gris); }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.vide { color: var(--gris); text-align: center; padding: 20px 8px; display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+
+.editeur label, dialog label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; color: var(--gris); }
+.entete { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.ingredients { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ingredients li { display: flex; align-items: center; gap: 6px; }
+.ing { flex: 1; text-align: left; background: #fff1; border: 1px solid var(--bord); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; min-height: 44px; }
+.ing small { color: var(--gris); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+.rayon h3 { background: var(--vert-clair); color: var(--vert); padding: 6px 10px; border-radius: 8px; }
+.article { display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--bord); min-height: 48px; }
+.article input { width: 24px; height: 24px; accent-color: var(--vert); flex: none; }
+.article .nom { flex: 1; }
+.article .qte { color: var(--gris); white-space: nowrap; }
+.article.fait .nom, .article.fait .qte { text-decoration: line-through; opacity: .55; }
+
+.bloc { border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.aide { margin: 0; color: var(--gris); font-size: .9rem; }
+.fichier { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.fichier input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+dialog { border: 0; border-radius: 16px; padding: 18px; width: min(92vw, 420px); background: var(--creme); color: var(--encre); }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog form { display: flex; flex-direction: column; gap: 10px; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); background: #26302bee; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: .9rem; max-width: 90vw; z-index: 10; }
+@media (prefers-reduced-motion: no-preference) { #toast { animation: monte .2s ease-out; } @keyframes monte { from { opacity: 0; transform: translate(-50%, 8px); } } }

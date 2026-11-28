@@ -1,0 +1,137 @@
+/* Logique pure de Graillebien (sans interface) : utilisable dans le navigateur et sous Node pour les tests. */
+(function (root) {
+  const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+  const REPAS = ["Midi", "Soir"];
+  const RAYONS = ["Fruits et légumes", "Boucherie / poisson", "Crèmerie", "Épicerie", "Boulangerie",
+    "Surgelés", "Boissons", "Hygiène / maison", "Autre"];
+  const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet"];
+
+  function donneesVides() {
+    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {} };
+  }
+
+  function nouvelId() {
+    return Math.random().toString(36).slice(2, 10);
+  }
+
+  // ---- dates (heure locale, jamais toISOString qui décale en UTC) ----
+  function iso(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function lundiDe(d) {
+    const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setDate(r.getDate() - ((r.getDay() + 6) % 7));
+    return r;
+  }
+  function ajouterJours(d, n) {
+    const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setDate(r.getDate() + n);
+    return r;
+  }
+  function cleRepas(lundi, jour, repas) {
+    return `${iso(lundi)}|${jour}|${repas}`;
+  }
+
+  // ---- courses ----
+  function normaliser(nom) {
+    return nom.trim().toLowerCase().split(/\s+/).join(" ");
+  }
+  function convertirBase(qte, unite) {
+    if (unite === "kg") return [qte * 1000, "g"];
+    if (unite === "L") return [qte * 1000, "ml"];
+    if (unite === "cl") return [qte * 10, "ml"];
+    return [qte, unite];
+  }
+  function nombre(q) {
+    return String(Math.round(q * 100) / 100).replace(".", ",");
+  }
+  function afficherQte(qte, unite) {
+    if (unite === "g" && qte >= 1000) { qte /= 1000; unite = "kg"; }
+    else if (unite === "ml" && qte >= 1000) { qte /= 1000; unite = "L"; }
+    return `${nombre(qte)} ${unite}`.trim();
+  }
+
+  /** Retourne [{rayon, items:[{cle, nom, qte, unite, texte}]}] trié par rayon puis nom. */
+  function listeCourses(donnees, lundi) {
+    const cumul = new Map();
+    for (let j = 0; j < 7; j++) {
+      for (let r = 0; r < 2; r++) {
+        const slot = donnees.planning[cleRepas(lundi, j, r)];
+        if (!slot) continue;
+        const rec = donnees.recettes[slot.recette];
+        if (!rec) continue;
+        const base = Math.max(1, parseInt(rec.portions, 10) || 1);
+        const coef = (parseInt(slot.convives, 10) || donnees.convives_defaut) / base;
+        for (const ing of rec.ingredients || []) {
+          const nom = (ing.nom || "").trim();
+          if (!nom) continue;
+          const [qte, unite] = convertirBase((Number(ing.qte) || 0) * coef, ing.unite || "");
+          const rayon = ing.rayon || "Autre";
+          const cle = `${iso(lundi)}|${rayon}|${normaliser(nom)}|${unite}`;
+          const ex = cumul.get(cle);
+          if (ex) ex.qte += qte;
+          else cumul.set(cle, { cle, nom, qte, unite, rayon });
+        }
+      }
+    }
+    const parRayon = new Map();
+    for (const v of cumul.values()) {
+      v.texte = v.qte ? afficherQte(v.qte, v.unite) : "";
+      if (!parRayon.has(v.rayon)) parRayon.set(v.rayon, []);
+      parRayon.get(v.rayon).push(v);
+    }
+    const ordre = (r) => { const i = RAYONS.indexOf(r); return i < 0 ? 99 : i; };
+    return [...parRayon.entries()]
+      .sort((a, b) => ordre(a[0]) - ordre(b[0]) || a[0].localeCompare(b[0], "fr"))
+      .map(([rayon, items]) => ({
+        rayon,
+        items: items.sort((a, b) => normaliser(a.nom).localeCompare(normaliser(b.nom), "fr")),
+      }));
+  }
+
+  function coursesEnTexte(courses, cochees) {
+    cochees = cochees || {};
+    const lignes = [];
+    for (const { rayon, items } of courses) {
+      const restants = items.filter((it) => !cochees[it.cle]);
+      if (!restants.length) continue;
+      lignes.push(rayon.toUpperCase());
+      for (const it of restants) lignes.push(`  [ ] ${it.nom}` + (it.texte ? ` : ${it.texte}` : ""));
+      lignes.push("");
+    }
+    return lignes.join("\n").trim();
+  }
+
+  /** Valide et nettoie des données importées ; lève une Error si inutilisables. */
+  function validerImport(obj) {
+    if (!obj || typeof obj !== "object" || typeof obj.recettes !== "object" || obj.recettes === null) {
+      throw new Error("Ce fichier n'est pas une sauvegarde Graillebien.");
+    }
+    const d = donneesVides();
+    d.convives_defaut = Math.max(1, parseInt(obj.convives_defaut, 10) || 4);
+    for (const [id, r] of Object.entries(obj.recettes)) {
+      if (!r || typeof r.nom !== "string") continue;
+      d.recettes[id] = {
+        nom: r.nom,
+        portions: Math.max(1, parseInt(r.portions, 10) || 4),
+        notes: typeof r.notes === "string" ? r.notes : "",
+        ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
+          .filter((i) => i && typeof i.nom === "string")
+          .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: i.rayon || "Autre" })),
+      };
+    }
+    if (obj.planning && typeof obj.planning === "object") {
+      for (const [k, s] of Object.entries(obj.planning)) {
+        if (s && d.recettes[s.recette]) d.planning[k] = { recette: s.recette, convives: parseInt(s.convives, 10) || d.convives_defaut };
+      }
+    }
+    if (obj.courses_cochees && typeof obj.courses_cochees === "object") d.courses_cochees = obj.courses_cochees;
+    return d;
+  }
+
+  const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport };
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+  else root.Logique = API;
+})(typeof self !== "undefined" ? self : this);

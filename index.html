@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b4f">
+<meta name="description" content="Planificateur de menus et liste de courses, hors ligne.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Graillebien</title>
+</head>
+<body>
+<header><h1>Graillebien</h1></header>
+<main id="vue" tabindex="-1"></main>
+<nav aria-label="Navigation principale">
+  <button data-vue="planning"><span aria-hidden="true">📅</span>Planning</button>
+  <button data-vue="recettes"><span aria-hidden="true">🍲</span>Recettes</button>
+  <button data-vue="courses"><span aria-hidden="true">🛒</span>Courses</button>
+  <button data-vue="reglages"><span aria-hidden="true">⚙️</span>Réglages</button>
+</nav>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dlg-ing">
+  <form method="dialog">
+    <h3>Ingrédient</h3>
+    <label>Nom <input name="nom" type="text" list="ing-connus" required autocomplete="off"></label>
+    <datalist id="ing-connus"></datalist>
+    <div class="deux">
+      <label>Quantité <input name="qte" type="text" inputmode="decimal" placeholder="ex. 250"></label>
+      <label>Unité <select name="unite"></select></label>
+    </div>
+    <label>Rayon <select name="rayon"></select></label>
+    <div class="actions">
+      <button class="bouton secondaire" value="annuler" formnovalidate>Annuler</button>
+      <button class="bouton" value="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="logique.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
