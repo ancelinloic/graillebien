@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Les données d'une famille sont rangées sous /familles/{code}/items/*.
+    // Seul quelqu'un connaissant le code (au moins 12 caractères) peut lire ou écrire,
+    // et il faut une session anonyme Firebase. Aucune autre collection n'est accessible.
+    match /familles/{code}/items/{item} {
+      allow read, write: if request.auth != null && code.size() >= 12;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // Service worker : met l'appli en cache pour qu'elle marche hors ligne.
 // Changer VERSION à chaque mise à jour des fichiers pour forcer le rafraîchissement.
-const VERSION = "graillebien-v1";
-const FICHIERS = ["./", "index.html", "style.css", "logique.js", "app.js", "manifest.webmanifest",
+const VERSION = "graillebien-v3";
+const FICHIERS = ["./", "index.html", "style.css", "firebase-config.js", "logique.js", "sync.js", "app.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -11,7 +11,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return; // Firebase & co : jamais via le cache
   // réseau d'abord (toujours la dernière version si connecté), cache en secours
   e.respondWith(
     fetch(e.request).then((r) => {

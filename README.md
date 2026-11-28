@@ -7,14 +7,32 @@ Planificateur de menus et liste de courses, en appli web installable (PWA), hors
 - **Courses** : ingrédients de la semaine additionnés, adaptés aux convives, classés par rayon, cochables, partageables.
 - **Réglages** : convives par défaut, export/import d'un fichier de sauvegarde.
 
-Les données restent dans le navigateur de l'appareil (localStorage) : rien n'est envoyé sur Internet.
+Les données restent dans le navigateur de l'appareil (localStorage). Sans synchronisation activée, rien n'est envoyé sur Internet.
 Pensez à exporter une sauvegarde de temps en temps.
+
+## Synchronisation entre téléphones (Firebase)
+Le code est déjà dans l'appli (`sync.js`) mais reste inactif tant que `firebase-config.js` est vide.
+Principe : chaque recette, repas planifié et article coché est synchronisé séparément ; en cas de modification
+simultanée, la plus récente gagne ; les suppressions sont propagées ; l'appli reste utilisable hors ligne et se
+synchronise au retour du réseau (au démarrage, toutes les 30 s si l'appli est ouverte, après chaque modification).
+Les téléphones sont reliés par un « code famille » (20 caractères) à saisir une fois sur chacun.
+
+Pour l'activer :
+1. Console Firebase → créer un projet (gratuit, offre Spark).
+2. *Authentication* → *Sign-in method* → activer **Anonyme**.
+3. *Firestore Database* → créer la base (mode production), puis onglet *Règles* : coller `firestore.rules`.
+4. *Paramètres du projet* → ajouter une appli Web → recopier `apiKey` et `projectId` dans `firebase-config.js`.
+5. *Authentication* → *Paramètres* → *Domaines autorisés* : ajouter `ancelinloic.github.io`.
+6. Pousser le changement : la section « Synchronisation famille » des Réglages devient active.
+
+La clé `apiKey` d'une appli web Firebase n'est pas un secret ; la protection repose sur les règles Firestore et sur le code famille.
+Les horloges des téléphones servent à départager les conflits : elles doivent être à l'heure (réglage automatique).
 
 ## Installer sur Android
 Ouvrir l'adresse de l'appli dans Chrome, menu ⋮ puis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).
 
 ## Développement
 - Aucune dépendance, aucun build : `index.html`, `style.css`, `logique.js`, `app.js`, `sw.js`.
-- Tests logique : `node --test tests/logique.test.js`
-- Test de parcours complet (navigateur) : `python3 tests/e2e.py` (Playwright + Chrome)
+- Tests logique et synchro : `node --test tests/logique.test.js tests/sync.test.js`
+- Parcours complet (navigateur) : `python3 tests/e2e.py`, et deux téléphones synchronisés : `python3 tests/e2e_sync.py` (Playwright + Chrome)
 - Après une modification des fichiers, changer `VERSION` dans `sw.js` pour que les appareils se mettent à jour.

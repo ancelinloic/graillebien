@@ -15,9 +15,49 @@
     }
     return L.donneesVides();
   }
-  function sauver() {
+  function ecrireLocal() {
     try { localStorage.setItem(CLE, JSON.stringify(donnees)); }
     catch (e) { toast("Impossible d'enregistrer : stockage plein ou bloqué."); }
+  }
+  function sauver() {
+    ecrireLocal();
+    sync.noter();
+    planifierSync();
+  }
+
+  // ---------- synchronisation (Firebase) ----------
+  const CLE_SYNC = CLE + ".sync";
+  const sync = Sync.creer({
+    config: window.GRAILLEBIEN_FIREBASE,
+    stockage: {
+      lire() { try { return JSON.parse(localStorage.getItem(CLE_SYNC)) || {}; } catch (_) { return {}; } },
+      ecrire(e) { try { localStorage.setItem(CLE_SYNC, JSON.stringify(e)); } catch (_) {} },
+    },
+    lireDonnees: () => donnees,
+    ecrireDonnees: (d, change) => {
+      donnees = d;
+      if (change) { ecrireLocal(); rafraichirApresSync(); }
+    },
+  });
+  function rafraichirApresSync() {
+    const a = document.activeElement;
+    const saisie = a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName);
+    if (saisie || document.querySelector("dialog[open]") || (etat.vue === "recettes" && etat.edition)) return;
+    rendre();
+  }
+  let minuteur = null;
+  function planifierSync() {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(lancerSync, 1500);
+  }
+  async function lancerSync(manuel) {
+    const r = await sync.synchroniser();
+    if (manuel === true) {
+      if (r.ok) toast(r.change ? "Synchronisé : des modifications sont arrivées." : "Synchronisé.");
+      else toast(r.erreur || "Synchronisation impossible.");
+    }
+    if (etat.vue === "reglages") rafraichirApresSync();
+    return r;
   }
 
   // ---------- état ----------
@@ -249,15 +289,46 @@
         h("p", { class: "aide" }, "Nombre de personnes proposé pour chaque nouveau repas."),
         h("input", { type: "number", min: 1, max: 50, inputmode: "numeric", value: donnees.convives_defaut, onchange: (ev) => {
           donnees.convives_defaut = Math.max(1, Math.min(50, parseInt(ev.target.value, 10) || 4)); sauver(); toast("Enregistré."); } })),
+      blocSync(),
       h("section", { class: "bloc" }, h("h3", {}, "Sauvegarde"),
-        h("p", { class: "aide" }, `Les données (${nbRec} recette${nbRec > 1 ? "s" : ""}) restent dans ce téléphone. Exportez régulièrement un fichier de sauvegarde, il sert aussi à les passer sur un autre appareil.`),
+        h("p", { class: "aide" }, `Les données (${nbRec} recette${nbRec > 1 ? "s" : ""}) sont enregistrées dans ce téléphone. Exportez de temps en temps un fichier de sauvegarde : il sert aussi à les passer sur un autre appareil.`),
         h("div", { class: "actions" },
           h("button", { class: "bouton", onclick: exporter }, "Exporter"),
           h("label", { class: "bouton secondaire fichier" }, "Importer",
             h("input", { type: "file", accept: "application/json,.json", onchange: importer })))),
       h("section", { class: "bloc" }, h("h3", {}, "À propos"),
-        h("p", { class: "aide" }, "Graillebien fonctionne hors ligne. Aucune donnée n'est envoyée sur Internet.")));
+        h("p", { class: "aide" }, "Graillebien fonctionne hors ligne. Sans synchronisation activée, aucune donnée ne quitte ce téléphone.")));
   }
+  function blocSync() {
+    const e = sync.etat();
+    const bloc = h("section", { class: "bloc", id: "bloc-sync" }, h("h3", {}, "Synchronisation famille"));
+    if (!e.configure) {
+      bloc.append(h("p", { class: "aide" }, "Partagez recettes, planning et courses entre plusieurs téléphones. Cette fonction sera disponible dès que le projet Firebase sera renseigné dans l'appli."),
+        h("p", { class: "etat" }, "○ Non activée"));
+      return bloc;
+    }
+    const actif = Sync.codeValide(e.code);
+    if (!actif) {
+      const champ = h("input", { type: "text", placeholder: "Code famille", autocomplete: "off", autocapitalize: "none", "aria-label": "Code famille" });
+      bloc.append(h("p", { class: "aide" }, "Sur le premier téléphone, créez un code. Sur les autres, saisissez ce même code."),
+        h("div", { class: "actions" }, h("button", { class: "bouton", onclick: () => { sync.definirCode(Sync.genererCode()); lancerSync(true); rendre(); } }, "Créer un code")),
+        champ,
+        h("button", { class: "bouton secondaire", onclick: () => {
+          if (!Sync.codeValide(champ.value)) { toast("Ce code est trop court (12 caractères minimum)."); return; }
+          sync.definirCode(champ.value); lancerSync(true); rendre();
+        } }, "Rejoindre avec ce code"));
+      return bloc;
+    }
+    const code = Sync.normaliserCode(e.code).match(/.{1,4}/g).join("-");
+    bloc.append(h("p", { class: "aide" }, "Code famille à saisir sur l'autre téléphone (gardez-le privé) :"),
+      h("p", { class: "code" }, code),
+      h("p", { class: "etat" + (e.erreur ? " erreur" : "") }, e.erreur ? "⚠ " + e.erreur : e.derniere ? `● Synchronisé à ${new Date(e.derniere).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : "● En attente de la première synchronisation"),
+      h("div", { class: "actions" },
+        h("button", { class: "bouton", onclick: () => lancerSync(true) }, "Synchroniser maintenant"),
+        h("button", { class: "bouton secondaire", onclick: () => { if (confirm("Arrêter la synchronisation sur ce téléphone ? Vos données restent ici.")) { sync.desactiver(); rendre(); } } }, "Désactiver")));
+    return bloc;
+  }
+
   function exporter() {
     const blob = new Blob([JSON.stringify(donnees, null, 2)], { type: "application/json" });
     const a = h("a", { href: URL.createObjectURL(blob), download: `graillebien-${L.iso(new Date())}.json` });
@@ -287,5 +358,10 @@
     etat.vue = b.dataset.vue; rendre();
   }));
   rendre();
+  // déclencheurs : démarrage, retour en ligne, retour au premier plan, puis toutes les 30 s si l'appli est visible
+  lancerSync();
+  window.addEventListener("online", () => lancerSync());
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") lancerSync(); });
+  setInterval(() => { if (document.visibilityState === "visible") lancerSync(); }, 30000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

@@ -25,11 +25,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node --test tests/logique.test.js
+      - run: node --test tests/logique.test.js tests/sync.test.js
       - name: Préparer le site
         run: |
           mkdir _site
-          cp index.html style.css logique.js app.js sw.js manifest.webmanifest icon-*.png _site/
+          cp index.html style.css firebase-config.js logique.js sync.js app.js sw.js manifest.webmanifest icon-*.png _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

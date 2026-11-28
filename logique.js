@@ -103,6 +103,19 @@
     return lignes.join("\n").trim();
   }
 
+  /** Nettoie une recette venue de l'extérieur (import, synchro) ; null si inutilisable. */
+  function nettoyerRecette(r) {
+    if (!r || typeof r.nom !== "string") return null;
+    return {
+      nom: r.nom,
+      portions: Math.max(1, parseInt(r.portions, 10) || 4),
+      notes: typeof r.notes === "string" ? r.notes : "",
+      ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
+        .filter((i) => i && typeof i.nom === "string")
+        .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: i.rayon || "Autre" })),
+    };
+  }
+
   /** Valide et nettoie des données importées ; lève une Error si inutilisables. */
   function validerImport(obj) {
     if (!obj || typeof obj !== "object" || typeof obj.recettes !== "object" || obj.recettes === null) {
@@ -111,15 +124,8 @@
     const d = donneesVides();
     d.convives_defaut = Math.max(1, parseInt(obj.convives_defaut, 10) || 4);
     for (const [id, r] of Object.entries(obj.recettes)) {
-      if (!r || typeof r.nom !== "string") continue;
-      d.recettes[id] = {
-        nom: r.nom,
-        portions: Math.max(1, parseInt(r.portions, 10) || 4),
-        notes: typeof r.notes === "string" ? r.notes : "",
-        ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
-          .filter((i) => i && typeof i.nom === "string")
-          .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: i.rayon || "Autre" })),
-      };
+      const n = nettoyerRecette(r);
+      if (n) d.recettes[id] = n;
     }
     if (obj.planning && typeof obj.planning === "object") {
       for (const [k, s] of Object.entries(obj.planning)) {
@@ -131,7 +137,7 @@
   }
 
   const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
-    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport };
+    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
 })(typeof self !== "undefined" ? self : this);
