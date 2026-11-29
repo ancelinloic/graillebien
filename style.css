@@ -130,3 +130,11 @@ dialog form { display: flex; flex-direction: column; gap: 10px; }
 .commun small{display:block}
 .deja{color:#2e7d32;text-decoration:line-through}
 button.lien{background:none;border:0;color:inherit;text-decoration:underline;padding:.2rem 0;font-size:.85rem}
+
+.item-choix { border: 1px solid var(--bord); border-radius: var(--rayon); background: #fff1; }
+.item-choix .rangee { display: flex; align-items: center; gap: 8px; padding-right: 10px; }
+.item-choix .carte { border: 0; background: none; flex: 1; min-width: 0; width: auto; }
+.item-choix .choisir { flex: none; width: auto; }
+.item-choix .detail { padding: 0 14px 12px; }
+.item-choix .detail ul, .item-choix .detail ol { margin: .3rem 0; padding-left: 1.2rem; }
+.item-choix.ouvert { border-color: var(--accent, #2f6b4f); }

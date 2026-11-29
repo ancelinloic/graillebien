@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     a.click("#dlg-ing button[value=ok]"); a.click("text=Enregistrer")
     a.click("nav [data-vue=planning]")
     a.locator(".choix-recette").first.click()
-    a.locator(".carte", has_text="Soupe de potiron").first.click()
+    a.locator(".item-choix", has_text="Soupe de potiron").first.locator(".choisir").click()
     a.click("nav [data-vue=reglages]"); a.click("text=Synchroniser maintenant")
     a.wait_for_selector("text=Synchronisé.", timeout=4000)
 

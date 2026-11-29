@@ -311,6 +311,23 @@
   }
   /** Recherche + filtres + liste de cartes, partagés par l'onglet Recettes et le sélecteur du planning.
    *  st = { recherche, filtres, ouvert } ; opts = { clic(id, r), vide(saisie) -> nœuds, apres(actif) }. */
+  /** Carte de sélecteur : un clic sur la recette la déplie, le bouton de droite la choisit. */
+  function carteChoix(id, r, choisir) {
+    const detail = h("div", { class: "detail", hidden: true },
+      h("p", { class: "aide" }, "Pour " + (r.portions || "?") + " personnes"),
+      h("ul", { class: "ing-liste" }, ...(r.ingredients || []).map((i) => h("li", {}, (i.qte ? L.afficherQte(i.qte, i.unite) + " " : "") + i.nom))),
+      r.notes ? h("ol", {}, ...String(r.notes).split("\n").map((x) => x.trim()).filter(Boolean).map((x) => h("li", {}, x))) : null);
+    const entete = h("button", { class: "carte", "aria-expanded": "false", onclick: () => {
+      detail.hidden = !detail.hidden; entete.setAttribute("aria-expanded", String(!detail.hidden)); item.classList.toggle("ouvert", !detail.hidden);
+    } }, vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
+      (r.tags || []).length ? h("small", { class: "etiquettes" }, r.tags.join(" · ")) : null));
+    const item = h("div", { class: "item-choix" },
+      h("div", { class: "rangee" }, entete,
+        h("button", { class: "bouton petit choisir", "aria-label": `Choisir ${r.nom}`, onclick: () => choisir(id, r) }, "Choisir")),
+      detail);
+    return item;
+  }
+
   function blocListe(st, opts) {
     const liste = h("div", { class: "liste" });
     const compte = h("p", { class: "aide compte" });
@@ -327,6 +344,7 @@
           ...(opts.vide ? opts.vide(saisie) : [])));
       }
       for (const [id, r] of items) {
+        if (opts.choisir) { liste.append(carteChoix(id, r, opts.choisir)); continue; }
         liste.append(h("button", { class: "carte", onclick: () => opts.clic(id, r) },
           vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
             (r.tags || []).length ? h("small", { class: "etiquettes" }, r.tags.join(" · ")) : null)));
@@ -401,12 +419,10 @@
     const sel = etat.selecteur;
     const recents = lireRecents().filter((id) => id !== sel.courant);
     const zoneRecents = h("section", { class: "recents" }, h("h3", {}, "Récemment choisies"),
-      ...recents.map((id) => { const r = donnees.recettes[id];
-        return h("button", { class: "carte", onclick: () => { noterRecent(id); sel.choisir(id); } },
-          vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)))); }));
+      ...recents.map((id) => carteChoix(id, donnees.recettes[id], () => { noterRecent(id); sel.choisir(id); })));
     zoneRecents.hidden = !recents.length;
     const { haut, compte, liste } = blocListe(sel.st, {
-      clic: (id) => { noterRecent(id); sel.choisir(id); },
+      choisir: (id) => { noterRecent(id); sel.choisir(id); },
       apres: (actif) => { zoneRecents.hidden = actif || !recents.length; },
     });
     return h("div", { class: "vue" },

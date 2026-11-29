@@ -51,7 +51,7 @@ with sync_playwright() as p:
     # planifier : lundi midi
     page.click("nav [data-vue=planning]")
     page.locator(".choix-recette").first.click()
-    page.locator(".carte", has_text="Gratin de pâtes").first.click()
+    page.locator(".item-choix", has_text="Gratin de pâtes").first.locator(".choisir").click()
     ok("4" in page.locator(".repas .pas span").first.inner_text(), "4 convives par défaut")
     for _ in range(2):
         page.locator(".repas .pas button").nth(1).click()

@@ -31,7 +31,7 @@ with sync_playwright() as p:
     ok(page.locator(".liste .carte").count() > 400, "le sélecteur montre toute la bibliothèque")
     ok(page.locator(".recents").is_hidden(), "pas de récentes au départ")
     page.fill("input[type=search]", "pot-au-feu")
-    page.locator(".liste .carte", has_text="Pot-au-feu").first.click()
+    page.locator(".liste .item-choix", has_text="Pot-au-feu").first.locator(".choisir").click()
     ok("Pot-au-feu" in page.locator(".choix-recette").first.inner_text(), "recette choisie affichée dans le repas")
     # 2) défilement conservé : repas du jeudi soir
     page.locator(".choix-recette").nth(7).scroll_into_view_if_needed()
@@ -42,16 +42,18 @@ with sync_playwright() as p:
     n = page.locator(".liste .carte").count()
     ok(0 < n < 150, f"filtres dans le sélecteur ({n} résultats)")
     page.locator(".liste .carte").first.click()
+    ok(page.locator(".liste .detail:visible").count() == 1 and page.locator(".liste .detail:visible li").count() > 2, "clic sur la recette : détails dépliés")
+    page.locator(".liste .choisir").first.click()
     haut = page.locator(".choix-recette").nth(7).bounding_box()["y"]
     ok("Choisir" not in page.locator(".choix-recette").nth(7).inner_text() and 60 < haut < 760, f"on reste sur le repas modifié, sans remonter en haut (y={haut:.0f})")
     # 3) récentes
     page.locator(".choix-recette").nth(2).click()
-    ok(page.locator(".recents").is_visible() and page.locator(".recents .carte").count() == 2, "2 récentes proposées")
+    ok(page.locator(".recents").is_visible() and page.locator(".recents .choisir").count() == 2, "2 récentes proposées")
     page.screenshot(path=f"{SORTIE}/selecteur.png")
     page.fill("input[type=search]", "x")
     ok(page.locator(".recents").is_hidden(), "récentes masquées pendant une recherche")
     page.fill("input[type=search]", "")
-    page.locator(".recents .carte").first.click()
+    page.locator(".recents .choisir").first.click()
     # 4) retrait et annulation
     page.locator(".choix-recette").first.click()
     page.click("text=Retirer cette recette")
