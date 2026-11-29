@@ -182,3 +182,18 @@ test2("listeCourses inchangée après refactorisation (portions proportionnelles
   const c = L2.listeCourses(d, lundi);
   assert2.strictEqual(c[0].items[0].qte, 600);
 });
+
+test("analyserEtapes et regroupement des tâches communes", () => {
+  const mk = (nom, notes, ings) => ({ nom, portions: 4, prep: 10, cuisson: 30, notes, ingredients: ings.map(([n, q]) => ({ nom: n, qte: q, unite: "g", rayon: "Fruits et légumes" })) });
+  const d = L.donneesVides();
+  d.recettes.a = mk("Chili", "Faire revenir oignons, ail et poivron, ajouter la viande.", [["Oignon", 200], ["Ail", 10], ["Poivron", 150]]);
+  d.recettes.b = mk("Hachis", "Faire revenir l'oignon dans l'huile, puis ajouter la viande.", [["Oignons jaunes", 100]]);
+  const e = L.analyserEtapes(d.recettes.a);
+  assert.deepEqual(e[0].revenir.sort(), ["ail", "oignon", "poivron"]);
+  const p = L.planBatch(d, [{ recette: "a", portions: 4 }, { recette: "b", portions: 8 }]);
+  const oi = p.communes.find((c) => c.ingredient === "oignon");
+  assert.ok(oi.revenir);
+  assert.equal(oi.total, "400 g");
+  assert.equal(p.communes.find((c) => c.ingredient === "ail"), undefined);
+  assert.ok(L.planBatch(d, [{ recette: "a", portions: 4 }, { recette: "b", portions: 8 }], { exclus: { oignon: true } }).communes.find((c) => c.ingredient === "oignon").exclu);
+});

@@ -48,3 +48,7 @@ Planning → « Préparer en lot ». On choisit les recettes (ou on reprend les 
 ## Choisir une recette dans le planning
 
 Chaque repas ouvre un sélecteur plein écran : la même liste que l'onglet Recettes (recherche par nom ou ingrédient, filtres), avec en haut les recettes récemment choisies. Le même sélecteur sert à ajouter une recette à une session de batch cooking. `python3 tests/e2e_selecteur.py` le teste.
+
+## Étapes communes (batch cooking)
+
+Dans l'onglet « Cuisiner », l'appli repère les préparations partagées par plusieurs recettes (oignon, ail, carottes, poivrons…) : un total à émincer/couper une seule fois, la répartition par recette, et les étapes « faire revenir » déjà faites sont barrées. Le décryptage lit le texte des étapes avec la liste d'ingrédients de la recette (verbes : faire revenir, suer, blondir, dorer), donc il fonctionne aussi pour les recettes écrites à la main ; l'éditeur indique ce qui est reconnu. Un bouton « Ne pas regrouper » permet d'écarter un regroupement. Les durées ne sont pas recalculées.

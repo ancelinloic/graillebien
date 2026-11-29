@@ -106,7 +106,82 @@
    *  s'enchaîne, le temps « passif » (cuissons ≥ 20 min) se déroule en parallèle ; le repos au frais
    *  (mousse, pâte…) n'entre pas dans la durée de la session : il se fait pendant ou après ;
    *  on démarre d'abord ce qui a le plus long passif, ce qui minimise la durée totale. */
-  function planBatch(donnees, items) {
+
+  // ---- Mutualisation des tâches (batch cooking) ----
+  const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  /** Ingrédients que l'on peut préparer en commun : clé → geste de découpe. */
+  const GESTES = {
+    oignon: "Émincer", echalote: "Émincer", ail: "Hacher", poireau: "Émincer", carotte: "Couper en dés",
+    courgette: "Couper en dés", poivron: "Couper en dés", champignon: "Émincer", aubergine: "Couper en dés",
+    fenouil: "Émincer", celeri: "Couper en dés", lardon: "Préparer",
+  };
+  const CUISSON_VERBES = /(?:faire\s+)?(?:revenir|suer|blondir|dorer)\b/;
+
+  /** Clé commune d'un nom d'ingrédient (« Oignons jaunes » → « oignon »), ou "" s'il n'est pas mutualisable. */
+  function cleIngredient(nom) {
+    const n = sansAccent(nom).replace(/\bs\b/g, "");
+    for (const cle of Object.keys(GESTES)) {
+      if (new RegExp("(^|\\s)" + cle + "(s|x)?(\\s|$)").test(n)) return cle;
+    }
+    return "";
+  }
+
+  /** Lit les étapes d'une recette : pour chacune, les ingrédients (clés) qu'on fait revenir.
+   *  S'appuie sur la liste d'ingrédients de la recette, donc fonctionne aussi sur les recettes écrites à la main. */
+  function analyserEtapes(rec) {
+    const cles = [...new Set((rec.ingredients || []).map((i) => cleIngredient(i.nom)).filter(Boolean))];
+    return String(rec.notes || "").split("\n").map((x) => x.trim()).filter(Boolean).map((texte) => {
+      const t = sansAccent(texte);
+      const m = CUISSON_VERBES.exec(t);
+      let revenir = [];
+      if (m) {
+        let reste = t.slice(m.index + m[0].length);
+        reste = reste.split(/,?\s*(?:puis|ajouter|ajoutez|dans|a feu|jusqu|pendant|et laisser|reserver|;|\.|:)/)[0];
+        const trouve = (txt) => cles.filter((c) => new RegExp("(^|[^a-z])" + c + "(s|x)?([^a-z]|$)").test(txt));
+        revenir = trouve(reste);
+        if (!revenir.length) revenir = trouve(t.slice(0, m.index).split(/[.;:]/).pop()); // « Ajouter oignon et poivrons, faire revenir »
+      }
+      return { texte, revenir };
+    });
+  }
+
+  /** Regroupe les préparations communes à plusieurs recettes d'une session. `exclus` : clés à ne pas regrouper. */
+  function grouperCommun(taches, recettes, exclus) {
+    exclus = exclus || {};
+    const parCle = new Map();
+    for (const x of taches) {
+      const rec = recettes[x.id];
+      const base = Math.max(1, parseInt(rec.portions, 10) || 1);
+      const coef = x.portions / base;
+      const revenirCles = new Set(x.etapesInfo.flatMap((e) => e.revenir));
+      const vus = new Set();
+      for (const ing of rec.ingredients || []) {
+        const cle = cleIngredient(ing.nom);
+        if (!cle || vus.has(cle)) continue;
+        vus.add(cle);
+        const g = parCle.get(cle) || { cle, parts: [], revenir: 0 };
+        const qte = (Number(ing.qte) || 0) * coef;
+        g.parts.push({ id: x.id, nom: x.nom, qte, unite: ing.unite || "" });
+        if (revenirCles.has(cle)) g.revenir++;
+        parCle.set(cle, g);
+      }
+    }
+    const communes = [];
+    for (const g of parCle.values()) {
+      if (g.parts.length < 2) continue;
+      const somme = new Map();
+      for (const p of g.parts) somme.set(p.unite, (somme.get(p.unite) || 0) + p.qte);
+      const total = [...somme].filter(([, q]) => q > 0).map(([u, q]) => afficherQte(Math.round(q * 10) / 10, u)).join(" + ");
+      communes.push({
+        cle: "c:" + g.cle, ingredient: g.cle, geste: GESTES[g.cle], total,
+        revenir: g.revenir >= 2, exclu: !!exclus[g.cle],
+        parts: g.parts.map((p) => ({ id: p.id, nom: p.nom, texte: p.qte > 0 ? afficherQte(Math.round(p.qte * 10) / 10, p.unite) : "" })),
+      });
+    }
+    return communes.sort((a, b) => b.revenir - a.revenir || a.ingredient.localeCompare(b.ingredient));
+  }
+
+  function planBatch(donnees, items, opts) {
     const fusion = new Map();
     for (const it of items || []) {
       const rec = donnees.recettes[it.recette];
@@ -123,6 +198,7 @@
       taches.push({
         id, nom: r.nom, emoji: r.emoji || "", portions, actif, passif, repos: r.attente || 0,
         etapes: String(r.notes || "").split("\n").map((x) => x.trim()).filter(Boolean),
+        etapesInfo: analyserEtapes(r),
         congele: (r.tags || []).includes("se congèle"), four: (r.tags || []).includes("au four"),
         sansTemps: !(r.prep || r.cuisson || r.attente),
       });
@@ -137,6 +213,7 @@
     return {
       taches, duree, tempsActif: t,
       nbFour: taches.filter((x) => x.four).length,
+      communes: grouperCommun(taches, donnees.recettes, (opts || {}).exclus),
       courses: cumulerCourses(entrees, "lot", donnees.convives_defaut),
     };
   }
@@ -251,7 +328,7 @@
   }
 
   const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
-    convertirBase, afficherQte, listeCourses, planBatch, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
+    convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
 })(typeof self !== "undefined" ? self : this);

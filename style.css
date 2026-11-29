@@ -124,3 +124,9 @@ dialog form { display: flex; flex-direction: column; gap: 10px; }
 .choix-recette.vide-choix { color: var(--gris); border-style: dashed; }
 .recents { display: flex; flex-direction: column; gap: 8px; }
 .recents[hidden] { display: none; }
+
+.commun h3{margin:0 0 .2rem}
+.commun .exclu{opacity:.6}
+.commun small{display:block}
+.deja{color:#2e7d32;text-decoration:line-through}
+button.lien{background:none;border:0;color:inherit;text-decoration:underline;padding:.2rem 0;font-size:.85rem}

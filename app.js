@@ -145,7 +145,7 @@
   function vueBatch() {
     const b = etat.batch;
     b.items = b.items.filter((it) => donnees.recettes[it.recette]);
-    const plan = L.planBatch(donnees, b.items);
+    const plan = L.planBatch(donnees, b.items, { exclus: b.exclus || {} });
     const majBatch = () => { batchSauver(); rendre(); };
     const onglets = h("div", { class: "onglets" }, ...[["choix", "Recettes"], ["courses", "Courses"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
       h("button", { class: "puce" + (b.onglet === k ? " actif" : ""), "aria-pressed": String(b.onglet === k), onclick: () => { b.onglet = k; majBatch(); } }, t)));
@@ -205,6 +205,25 @@
     // onglet « Cuisiner »
     racine.append(resumeBatch(plan),
       h("label", {}, "Heure de début", h("input", { type: "time", value: b.depart, onchange: (e) => { b.depart = e.target.value || "09:00"; majBatch(); } })));
+    const actives = plan.communes.filter((c) => !c.exclu);
+    if (plan.communes.length) {
+      const bloc = h("section", { class: "tache commun" }, h("h3", {}, "Étapes communes"),
+        h("small", {}, "Faites-les une seule fois pour plusieurs recettes, puis répartissez."));
+      for (const c of plan.communes) {
+        const fait = !!b.faits[c.cle];
+        const detail = c.parts.map((p) => `${p.nom}${p.texte ? " : " + p.texte : ""}`).join(" · ");
+        bloc.append(h("div", { class: c.exclu ? "exclu" : "" },
+          c.exclu ? h("span", { class: "nom" }, `${c.ingredient} (non regroupé)`) :
+          h("label", { class: "article" },
+            h("input", { type: "checkbox", checked: fait, onchange: (ev) => { if (ev.target.checked) b.faits[c.cle] = true; else delete b.faits[c.cle]; majBatch(); } }),
+            h("span", { class: "nom" }, `${c.revenir ? c.geste + " puis faire revenir" : c.geste} : ${c.ingredient}`), h("span", { class: "qte" }, c.total)),
+          c.exclu ? null : h("small", {}, `${c.revenir ? "Réservez, puis répartissez" : "À répartir"} : ${detail}`),
+          h("button", { class: "lien", onclick: () => { b.exclus = b.exclus || {}; if (c.exclu) delete b.exclus[c.ingredient]; else b.exclus[c.ingredient] = true; majBatch(); } },
+            c.exclu ? "Regrouper de nouveau" : "Ne pas regrouper")));
+      }
+      racine.append(bloc);
+    }
+    const clesFaites = new Set(actives.filter((c) => b.faits[c.cle]).map((c) => c.ingredient));
     plan.taches.forEach((x, i) => {
       const fait = !!b.faits[x.id];
       racine.append(h("section", { class: "tache" + (fait ? " fait" : "") },
@@ -216,7 +235,10 @@
           (x.passif ? ` → laisser cuire ${dureeTexte(x.passif)} → prêt vers ${heureTexte(b.depart, x.pret)}` : ` → prêt vers ${heureTexte(b.depart, x.pret)}`) +
           (x.repos ? `, puis ${dureeTexte(x.repos)} de repos au frais` : "")),
         x.congele ? h("small", { class: "etiquettes" }, "Se congèle : pensez aux boîtes ou sachets") : null,
-        h("details", {}, h("summary", {}, "Étapes"), h("ol", {}, ...x.etapes.map((e) => h("li", {}, e))))));
+        h("details", {}, h("summary", {}, "Étapes"), h("ol", {}, ...x.etapesInfo.map((e) => {
+          const deja = e.revenir.length && e.revenir.every((c) => clesFaites.has(c) && actives.some((g) => g.ingredient === c && g.revenir));
+          return h("li", { class: deja ? "deja" : "" }, deja ? "✓ Déjà fait en commun : " + e.texte : e.texte);
+        })))));
     });
     return racine;
   }
@@ -475,7 +497,13 @@
           e.image ? h("button", { class: "bouton secondaire petit", onclick: () => { e.image = ""; majPhoto(); } }, "Retirer") : null));
     };
     majPhoto();
-    const notes = h("textarea", { rows: 4, placeholder: "Préparation, astuces…", oninput: (ev) => (e.notes = ev.target.value) }, e.notes);
+    const reconnu = h("small", { class: "reconnu" });
+    const majReconnu = () => {
+      const cles = [...new Set(L.analyserEtapes({ ingredients: e.ingredients, notes: e.notes }).flatMap((x) => x.revenir))];
+      reconnu.textContent = cles.length ? "Reconnu pour le batch cooking : faire revenir " + cles.join(", ") : "Aucune cuisson d'oignon, ail, etc. reconnue (écrivez par ex. « Faire revenir l'oignon et l'ail »).";
+    };
+    const notes = h("textarea", { rows: 4, placeholder: "Préparation, astuces…", oninput: (ev) => { e.notes = ev.target.value; majReconnu(); } }, e.notes);
+    majReconnu();
     return h("div", { class: "vue editeur" },
       h("button", { class: "lien retour", onclick: () => { etat.edition = null; rendre(); } }, "‹ Recettes"),
       zonePhoto,
@@ -492,7 +520,7 @@
       h("div", { class: "entete" }, h("h3", {}, "Ingrédients"),
         h("button", { class: "bouton petit", onclick: () => dialogIngredient(null, (res) => { e.ingredients.push(res); remplirIng(); }) }, "+ Ajouter")),
       ul,
-      h("label", {}, "Notes", notes),
+      h("label", {}, "Notes", notes), reconnu,
       h("div", { class: "actions" },
         h("button", { class: "bouton", onclick: enregistrerRecette }, "Enregistrer"),
         e.id ? h("button", { class: "bouton danger", onclick: supprimerRecette }, "Supprimer") : null));
