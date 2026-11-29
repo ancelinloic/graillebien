@@ -50,7 +50,8 @@ with sync_playwright() as p:
 
     # planifier : lundi midi
     page.click("nav [data-vue=planning]")
-    page.locator(".repas select").first.select_option(label="Gratin de pâtes")
+    page.locator(".choix-recette").first.click()
+    page.locator(".carte", has_text="Gratin de pâtes").first.click()
     ok("4" in page.locator(".repas .pas span").first.inner_text(), "4 convives par défaut")
     for _ in range(2):
         page.locator(".repas .pas button").nth(1).click()
@@ -101,7 +102,7 @@ with sync_playwright() as p:
     page.click(".carte")
     page.click("text=Supprimer")
     page.click("nav [data-vue=planning]")
-    ok(page.locator(".repas select").first.input_value() == "", "repas retiré du planning après suppression")
+    ok("Choisir une recette" in page.locator(".choix-recette").first.inner_text(), "repas retiré du planning après suppression")
 
     # hors ligne
     page.evaluate("navigator.serviceWorker.ready")

@@ -119,3 +119,8 @@ dialog form { display: flex; flex-direction: column; gap: 10px; }
 .tache.fait { opacity: .55; }
 .tache .horaire { margin: 0; }
 .tache details ol { margin: 6px 0 0; padding-left: 1.2rem; }
+
+.choix-recette { text-align: left; background: #fff1; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 12px; color: inherit; font: inherit; min-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choix-recette.vide-choix { color: var(--gris); border-style: dashed; }
+.recents { display: flex; flex-direction: column; gap: 8px; }
+.recents[hidden] { display: none; }

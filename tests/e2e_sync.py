@@ -76,7 +76,8 @@ with sync_playwright() as pw:
     a.select_option("#dlg-ing select[name=unite]", "g"); a.select_option("#dlg-ing select[name=rayon]", "Fruits et légumes")
     a.click("#dlg-ing button[value=ok]"); a.click("text=Enregistrer")
     a.click("nav [data-vue=planning]")
-    a.locator(".repas select").first.select_option(label="Soupe de potiron")
+    a.locator(".choix-recette").first.click()
+    a.locator(".carte", has_text="Soupe de potiron").first.click()
     a.click("nav [data-vue=reglages]"); a.click("text=Synchroniser maintenant")
     a.wait_for_selector("text=Synchronisé.", timeout=4000)
 
@@ -88,7 +89,7 @@ with sync_playwright() as pw:
     b.click("nav [data-vue=recettes]")
     ok(b.locator(".carte:has-text('Soupe de potiron')").count() == 1, "B : reçoit la recette de A")
     b.click("nav [data-vue=planning]")
-    ok(b.locator(".repas select").first.evaluate("e => e.options[e.selectedIndex].text") == "Soupe de potiron", "B : reçoit le repas planifié")
+    ok("Soupe de potiron" in b.locator(".choix-recette").first.inner_text(), "B : reçoit le repas planifié")
     b.click("nav [data-vue=courses]")
     ok("800 g" in b.locator(".vue").inner_text(), "B : liste de courses calculée (800 g de potiron)")
     b.screenshot(path=f"{SORTIE}/s3-B-courses.png")
