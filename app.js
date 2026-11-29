@@ -236,8 +236,14 @@
           (x.repos ? `, puis ${dureeTexte(x.repos)} de repos au frais` : "")),
         x.congele ? h("small", { class: "etiquettes" }, "Se congèle : pensez aux boîtes ou sachets") : null,
         h("details", {}, h("summary", {}, "Étapes"), h("ol", {}, ...x.etapesInfo.map((e) => {
-          const deja = e.revenir.length && e.revenir.every((c) => clesFaites.has(c) && actives.some((g) => g.ingredient === c && g.revenir));
-          return h("li", { class: deja ? "deja" : "" }, deja ? "✓ Déjà fait en commun : " + e.texte : e.texte);
+          // Chaque proposition est barrée seulement si ses propres ingrédients ont été traités en commun.
+          const faite = (c) => c.revenir.length && c.revenir.every((k) => clesFaites.has(k) && actives.some((g) => g.ingredient === k && g.revenir));
+          const morceaux = [];
+          e.clauses.forEach((c, k) => {
+            if (k) morceaux.push(" ");
+            morceaux.push(faite(c) ? h("span", { class: "deja" }, "✓ " + c.texte) : c.texte);
+          });
+          return h("li", {}, ...morceaux);
         })))));
     });
     return racine;

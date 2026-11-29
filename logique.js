@@ -144,21 +144,28 @@
 
   /** Lit les étapes d'une recette : pour chacune, les ingrédients (clés) qu'on fait revenir.
    *  S'appuie sur la liste d'ingrédients de la recette, donc fonctionne aussi sur les recettes écrites à la main. */
+  const VIANDES = ["poulet", "boeuf", "porc", "veau", "agneau", "dinde"];
+  // Une étape est découpée en propositions : fin de phrase, ou virgule suivie d'un nouveau verbe d'action.
+  const COUPURE = /(?<=[.;])\s+|(?<=,)\s+(?=(?:puis|ajouter|ajoutez|deglacer|déglacer|saupoudrer|mouiller|verser|couvrir|mijoter|laisser|reserver|réserver|saler|assaisonner|incorporer|melanger|mélanger|cuire|enfin)\b)/i;
+
+  /** Ingrédients (clés) qu'on fait revenir/dorer dans UNE proposition. */
+  function revenirDans(texte, cles) {
+    const t = sansAccent(texte);
+    const m = CUISSON_VERBES.exec(t);
+    if (!m) return [];
+    const reste = t.slice(m.index + m[0].length).split(/,?\s*(?:puis|ajouter|ajoutez|dans|a feu|jusqu|pendant|et laisser|reserver|;|\.|:)/)[0];
+    const trouve = (txt) => cles.filter((c) => c !== "fromage râpé" && (ENTREE.get(c).re.test(txt) || (VIANDES.includes(c) && /\bviandes?\b/.test(txt))));
+    const r = trouve(reste);
+    return r.length ? r : trouve(t.slice(0, m.index).split(/[.;:]/).pop()); // « Ajouter oignon et poivrons, faire revenir »
+  }
+
+  /** Lit les étapes d'une recette : pour chacune, ses propositions et, dans chacune, les ingrédients (clés) qu'on fait revenir.
+   *  S'appuie sur la liste d'ingrédients de la recette, donc fonctionne aussi sur les recettes écrites à la main. */
   function analyserEtapes(rec) {
     const cles = [...new Set((rec.ingredients || []).map((i) => cleIngredient(i.nom)).filter(Boolean))];
     return String(rec.notes || "").split("\n").map((x) => x.trim()).filter(Boolean).map((texte) => {
-      const t = sansAccent(texte);
-      const m = CUISSON_VERBES.exec(t);
-      let revenir = [];
-      if (m) {
-        let reste = t.slice(m.index + m[0].length);
-        reste = reste.split(/,?\s*(?:puis|ajouter|ajoutez|dans|a feu|jusqu|pendant|et laisser|reserver|;|\.|:)/)[0];
-        const VIANDES = ["poulet", "boeuf", "porc", "veau", "agneau", "dinde"];
-        const trouve = (txt) => cles.filter((c) => c !== "fromage râpé" && (ENTREE.get(c).re.test(txt) || (VIANDES.includes(c) && /\bviandes?\b/.test(txt))));
-        revenir = trouve(reste);
-        if (!revenir.length) revenir = trouve(t.slice(0, m.index).split(/[.;:]/).pop()); // « Ajouter oignon et poivrons, faire revenir »
-      }
-      return { texte, revenir };
+      const clauses = texte.split(COUPURE).filter(Boolean).map((c) => ({ texte: c, revenir: revenirDans(c, cles) }));
+      return { texte, clauses, revenir: [...new Set(clauses.flatMap((c) => c.revenir))] };
     });
   }
 

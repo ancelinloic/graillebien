@@ -209,3 +209,12 @@ test("regroupement étendu : pommes de terre, viandes, herbes ; pas de faux amis
   assert.equal(p.communes.find((c) => c.ingredient === "pomme de terre").total, "1 kg");
   assert.deepEqual(L.analyserEtapes(d.recettes.a)[0].revenir, ["boeuf"]);
 });
+
+test("une étape est découpée en propositions : seule la partie faite en commun est concernée", () => {
+  const rec = { notes: "Dorer la viande en cubes dans une cocotte, ajouter oignons et ail.", ingredients: [{ nom: "Bœuf" }, { nom: "Oignon" }, { nom: "Ail" }] };
+  const [e] = L.analyserEtapes(rec);
+  assert.equal(e.clauses.length, 2);
+  assert.deepEqual(e.clauses[0].revenir, ["boeuf"]);
+  assert.deepEqual(e.clauses[1].revenir, []);
+  assert.equal(e.clauses.map((c) => c.texte).join(" "), e.texte);
+});
