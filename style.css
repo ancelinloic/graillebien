@@ -108,3 +108,14 @@ dialog form { display: flex; flex-direction: column; gap: 10px; }
 .filtres .puces, .filtres > .bouton { grid-column: 1 / -1; }
 .filtres label { font-size: 0.85em; }
 .filtres[hidden] { display: none; }
+
+.onglets { display: flex; gap: 6px; flex-wrap: wrap; }
+.lot { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 12px; }
+.lot .texte { display: flex; flex-direction: column; }
+.lot small, .resume small, .horaire { color: var(--gris); }
+.pas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.resume { display: flex; flex-direction: column; gap: 2px; background: var(--vert-clair); border-radius: var(--rayon); padding: 10px 12px; }
+.tache { border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.tache.fait { opacity: .55; }
+.tache .horaire { margin: 0; }
+.tache details ol { margin: 6px 0 0; padding-left: 1.2rem; }

@@ -40,3 +40,7 @@ Ouvrir l'adresse de l'appli dans Chrome, menu ⋮ puis « Installer l'applicatio
 ## Recettes de départ et filtres
 
 `recettes-depart.json` contient plus de 500 recettes (générées par `tools/generer_pack.py`, qui vérifie la cohérence des ingrédients). Réglages → « Ajouter les recettes de départ » les ajoute sans toucher aux vôtres. Dans l'onglet Recettes, le bouton « Filtres » permet de filtrer par type, difficulté, budget, temps et étiquettes (végétarien, enfants, au four…), et la recherche couvre aussi les ingrédients. `python3 tests/e2e_pack.py` teste ce parcours.
+
+## Batch cooking
+
+Planning → « Préparer en lot ». On choisit les recettes (ou on reprend les repas de la semaine), avec un nombre de personnes réglable (×2 pour congeler le surplus). Trois onglets : recettes, liste de courses fusionnée, et « Cuisiner » avec l'ordre de préparation et les horaires. La session est enregistrée sur le téléphone (pas synchronisée). `python3 tests/e2e_batch.py` teste ce parcours.

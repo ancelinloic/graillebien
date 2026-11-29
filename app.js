@@ -5,6 +5,7 @@
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
   // ---------- stockage ----------
+  const CLE_BATCH = "graillebien.batch.v1"; // session de batch en cours : enregistrée sur ce téléphone seulement
   let donnees = charger();
   function charger() {
     try {
@@ -61,7 +62,7 @@
   }
 
   // ---------- état ----------
-  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), recherche: "", edition: null, filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, filtresOuverts: false, aCreer: false };
+  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), recherche: "", edition: null, filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, filtresOuverts: false, aCreer: false, batch: chargerBatch() };
 
   // ---------- utilitaires DOM ----------
   function h(tag, attrs, ...enfants) {
@@ -97,6 +98,7 @@
 
   // ----- planning -----
   function vuePlanning() {
+    if (etat.batch) return vueBatch();
     const fin = L.ajouterJours(etat.lundi, 6);
     const racine = h("div", { class: "vue" });
     racine.append(
@@ -106,6 +108,7 @@
           L.iso(etat.lundi) !== L.iso(L.lundiDe(new Date())) ? h("button", { class: "lien", onclick: () => { etat.lundi = L.lundiDe(new Date()); rendre(); } }, "Revenir à cette semaine") : null),
         h("button", { class: "ico", "aria-label": "Semaine suivante", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, 7); rendre(); } }, "›"))
     );
+    racine.append(h("button", { class: "bouton secondaire petit", onclick: () => { etat.batch = nouveauBatch(); batchSauver(); rendre(); } }, "🍳 Préparer en lot (batch cooking)"));
     if (!Object.keys(donnees.recettes).length) {
       racine.append(h("div", { class: "vide" }, h("p", {}, "Commencez par créer quelques recettes."),
         h("button", { class: "bouton", onclick: () => { etat.vue = "recettes"; etat.edition = nouvelleRecette(); rendre(); } }, "Créer une recette")));
@@ -119,6 +122,108 @@
     }
     return racine;
   }
+  // ----- batch cooking -----
+  function chargerBatch() {
+    try {
+      const b = JSON.parse(localStorage.getItem(CLE_BATCH) || "null");
+      if (b && Array.isArray(b.items)) return { onglet: "choix", depart: "09:00", coches: {}, faits: {}, ...b };
+    } catch (e) {}
+    return null;
+  }
+  function batchSauver() {
+    try { if (etat.batch) localStorage.setItem(CLE_BATCH, JSON.stringify(etat.batch)); else localStorage.removeItem(CLE_BATCH); } catch (e) {}
+  }
+  const nouveauBatch = () => ({ onglet: "choix", items: [], depart: "09:00", coches: {}, faits: {} });
+  const heureTexte = (depart, plus) => {
+    const [h0, m0] = String(depart || "09:00").split(":").map((x) => parseInt(x, 10) || 0);
+    const t = (h0 * 60 + m0 + plus) % 1440;
+    return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+  };
+  function vueBatch() {
+    const b = etat.batch;
+    b.items = b.items.filter((it) => donnees.recettes[it.recette]);
+    const plan = L.planBatch(donnees, b.items);
+    const majBatch = () => { batchSauver(); rendre(); };
+    const onglets = h("div", { class: "onglets" }, ...[["choix", "Recettes"], ["courses", "Courses"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
+      h("button", { class: "puce" + (b.onglet === k ? " actif" : ""), "aria-pressed": String(b.onglet === k), onclick: () => { b.onglet = k; majBatch(); } }, t)));
+    const entete = h("div", { class: "entete" },
+      h("button", { class: "lien retour", onclick: () => { etat.batch = null; batchSauver(); rendre(); } }, "‹ Planning"),
+      h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ?")) { etat.batch = nouveauBatch(); majBatch(); } } }, "Recommencer"));
+    const racine = h("div", { class: "vue" }, entete, h("h3", {}, "🍳 Session de batch cooking"), onglets);
+    if (b.onglet === "choix") {
+      const semaine = [];
+      for (let j = 0; j < 7; j++) for (let r = 0; r < 2; r++) {
+        const slot = donnees.planning[L.cleRepas(etat.lundi, j, r)];
+        if (slot && donnees.recettes[slot.recette]) semaine.push({ recette: slot.recette, portions: slot.convives || donnees.convives_defaut });
+      }
+      racine.append(h("p", { class: "aide" }, "Choisissez les recettes à cuisiner d'un coup. Le nombre indique pour combien de personnes vous cuisinez : mettez-en plus pour congeler le surplus (bouton ×2)."));
+      if (!b.items.length) racine.append(h("p", { class: "vide" }, "Aucune recette pour l'instant."));
+      b.items.forEach((it, i) => {
+        const r = donnees.recettes[it.recette];
+        racine.append(h("div", { class: "lot" },
+          h("span", { class: "texte" }, h("strong", {}, `${r.emoji ? r.emoji + " " : ""}${r.nom}`), h("small", {}, infosRecette(r))),
+          h("span", { class: "pas" },
+            h("button", { class: "ico petit", "aria-label": "Moins", onclick: () => { it.portions = Math.max(1, it.portions - 1); majBatch(); } }, "−"),
+            h("span", {}, `${it.portions} pers.`),
+            h("button", { class: "ico petit", "aria-label": "Plus", onclick: () => { it.portions = Math.min(100, it.portions + 1); majBatch(); } }, "+"),
+            h("button", { class: "ico petit", "aria-label": "Doubler", onclick: () => { it.portions = Math.min(100, it.portions * 2); majBatch(); } }, "×2"),
+            h("button", { class: "ico petit", "aria-label": `Retirer ${r.nom}`, onclick: () => { b.items.splice(i, 1); majBatch(); } }, "✕"))));
+      });
+      const nouveaux = semaine.filter((x) => !b.items.some((it) => it.recette === x.recette));
+      const unique = [...new Map(nouveaux.map((x) => [x.recette, x])).values()];
+      if (semaine.length) racine.append(h("button", { class: "bouton secondaire", disabled: !unique.length, onclick: () => {
+        for (const x of unique) b.items.push({ recette: x.recette, portions: semaine.filter((y) => y.recette === x.recette).reduce((n, y) => n + y.portions, 0) });
+        majBatch();
+      } }, unique.length ? `Ajouter les repas de la semaine (${unique.length})` : "Repas de la semaine déjà ajoutés"));
+      racine.append(h("label", {}, "Ajouter une recette",
+        h("select", { onchange: (e) => { if (e.target.value) { b.items.push({ recette: e.target.value, portions: donnees.convives_defaut }); majBatch(); } } },
+          h("option", { value: "" }, "Choisir…"),
+          recettesTriees().filter(([id]) => !b.items.some((it) => it.recette === id)).map(([id, r]) => h("option", { value: id }, r.nom)))));
+      if (plan.taches.length) racine.append(resumeBatch(plan));
+      return racine;
+    }
+    if (!plan.taches.length) { racine.append(h("p", { class: "vide" }, "Ajoutez d'abord des recettes dans l'onglet Recettes.")); return racine; }
+    if (b.onglet === "courses") {
+      racine.append(h("p", { class: "aide" }, "Tous les ingrédients de la session, additionnés."));
+      for (const { rayon, items } of plan.courses) {
+        racine.append(h("section", { class: "rayon" }, h("h3", {}, rayon),
+          items.map((it) => h("label", { class: "article" + (b.coches[it.cle] ? " fait" : "") },
+            h("input", { type: "checkbox", checked: !!b.coches[it.cle], onchange: (ev) => { if (ev.target.checked) b.coches[it.cle] = true; else delete b.coches[it.cle]; majBatch(); } }),
+            h("span", { class: "nom" }, it.nom), h("span", { class: "qte" }, it.texte)))));
+      }
+      racine.append(h("button", { class: "bouton", onclick: async () => {
+        const t = L.coursesEnTexte(plan.courses, b.coches);
+        if (!t) { toast("Tout est coché !"); return; }
+        try { if (navigator.share) { await navigator.share({ title: "Courses batch cooking", text: t }); return; } } catch (e) { if (e.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(t); toast("Liste copiée."); } catch (e) { toast("Copie impossible sur ce navigateur."); }
+      } }, "Partager / copier la liste"));
+      return racine;
+    }
+    // onglet « Cuisiner »
+    racine.append(resumeBatch(plan),
+      h("label", {}, "Heure de début", h("input", { type: "time", value: b.depart, onchange: (e) => { b.depart = e.target.value || "09:00"; majBatch(); } })));
+    plan.taches.forEach((x, i) => {
+      const fait = !!b.faits[x.id];
+      racine.append(h("section", { class: "tache" + (fait ? " fait" : "") },
+        h("label", { class: "article" },
+          h("input", { type: "checkbox", checked: fait, onchange: (ev) => { if (ev.target.checked) b.faits[x.id] = true; else delete b.faits[x.id]; majBatch(); } }),
+          h("span", { class: "nom" }, `${i + 1}. ${x.emoji ? x.emoji + " " : ""}${x.nom}`), h("span", { class: "qte" }, `${x.portions} pers.`)),
+        h("p", { class: "horaire" }, x.sansTemps ? `À faire à partir de ${heureTexte(b.depart, x.debut)}` :
+          `${heureTexte(b.depart, x.debut)} : préparer${x.actif ? ` (${dureeTexte(x.actif)})` : ""}` +
+          (x.passif ? ` → laisser cuire ${dureeTexte(x.passif)} → prêt vers ${heureTexte(b.depart, x.pret)}` : ` → prêt vers ${heureTexte(b.depart, x.pret)}`) +
+          (x.repos ? `, puis ${dureeTexte(x.repos)} de repos au frais` : "")),
+        x.congele ? h("small", { class: "etiquettes" }, "Se congèle : pensez aux boîtes ou sachets") : null,
+        h("details", {}, h("summary", {}, "Étapes"), h("ol", {}, ...x.etapes.map((e) => h("li", {}, e))))));
+    });
+    return racine;
+  }
+  function resumeBatch(plan) {
+    return h("div", { class: "resume" },
+      h("strong", {}, `Durée estimée : ${dureeTexte(plan.duree)}`),
+      h("small", {}, `dont ${dureeTexte(plan.tempsActif)} de travail actif, le reste cuit pendant que vous continuez. Les temps de repos au frais ne sont pas comptés.`),
+      plan.nbFour > 1 ? h("small", {}, `⚠ ${plan.nbFour} recettes utilisent le four : vérifiez qu'elles tiennent ensemble ou enchaînez-les.`) : null);
+  }
+
   function ligneRepas(j, r, nomRepas) {
     const cle = L.cleRepas(etat.lundi, j, r);
     const slot = donnees.planning[cle];

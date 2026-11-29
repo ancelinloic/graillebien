@@ -154,3 +154,31 @@ test2("ajouterRecettes complète l'emoji des recettes de départ déjà présent
   assert2.strictEqual(d.recettes[r0.id].emoji, r0.emoji);
   assert2.strictEqual(Object.keys(d.recettes).length, pack.length);
 });
+
+// ----- batch cooking -----
+test2("planBatch : fusion, courses additionnées, ordre par temps passif décroissant", () => {
+  const d = L2.donneesVides();
+  d.recettes.a = { nom: "Daube", portions: 4, notes: "1\n2", tags: ["se congèle"], prep: 20, cuisson: 200, attente: 0, ingredients: [{ nom: "Oignon", qte: 2, unite: "", rayon: "Fruits et légumes" }, { nom: "Vin", qte: 500, unite: "ml", rayon: "Boissons" }] };
+  d.recettes.b = { nom: "Salade", portions: 4, notes: "x", tags: [], prep: 15, cuisson: 0, attente: 0, ingredients: [{ nom: "Oignon", qte: 1, unite: "", rayon: "Fruits et légumes" }] };
+  d.recettes.c = { nom: "Mousse", portions: 4, notes: "x", tags: [], prep: 25, cuisson: 0, attente: 180, ingredients: [] };
+  const p = L2.planBatch(d, [{ recette: "b", portions: 4 }, { recette: "a", portions: 4 }, { recette: "a", portions: 4 }, { recette: "c", portions: 4 }, { recette: "zzz", portions: 4 }]);
+  assert2.deepStrictEqual(p.taches.map((x) => x.nom), ["Daube", "Mousse", "Salade"]);
+  assert2.strictEqual(p.taches[0].portions, 8);               // deux fois la daube
+  assert2.strictEqual(p.taches[0].passif, 200);
+  assert2.strictEqual(p.taches[1].debut, 20);                 // la mousse démarre quand la daube est lancée
+  assert2.strictEqual(p.taches[1].repos, 180);                // son repos au frais n'allonge pas la session
+  assert2.strictEqual(p.tempsActif, 20 + 25 + 15);
+  assert2.strictEqual(p.duree, 220);
+  const oignon = p.courses.flatMap((r) => r.items).find((i) => i.nom === "Oignon");
+  assert2.strictEqual(oignon.qte, 2 * 2 + 1);                 // daube ×2 (8 pers.) + salade
+  assert2.strictEqual(L2.planBatch(d, []).duree, 0);
+});
+
+test2("listeCourses inchangée après refactorisation (portions proportionnelles)", () => {
+  const d = L2.donneesVides();
+  d.recettes.a = { nom: "A", portions: 2, notes: "", ingredients: [{ nom: "Farine", qte: 200, unite: "g", rayon: "Épicerie" }] };
+  const lundi = L2.lundiDe(new Date(2026, 10, 23));
+  d.planning[L2.cleRepas(lundi, 0, 0)] = { recette: "a", convives: 6 };
+  const c = L2.listeCourses(d, lundi);
+  assert2.strictEqual(c[0].items[0].qte, 600);
+});

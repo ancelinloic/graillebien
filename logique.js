@@ -54,27 +54,22 @@
     return `${nombre(qte)} ${unite}`.trim();
   }
 
-  /** Retourne [{rayon, items:[{cle, nom, qte, unite, texte}]}] trié par rayon puis nom. */
-  function listeCourses(donnees, lundi) {
+  /** Cumule les ingrédients d'une liste d'entrées { recette (objet), convives } en rayons triés.
+   *  `prefixe` sert de début aux clés (la semaine pour les courses, « lot » pour une session de batch). */
+  function cumulerCourses(entrees, prefixe, convivesDefaut) {
     const cumul = new Map();
-    for (let j = 0; j < 7; j++) {
-      for (let r = 0; r < 2; r++) {
-        const slot = donnees.planning[cleRepas(lundi, j, r)];
-        if (!slot) continue;
-        const rec = donnees.recettes[slot.recette];
-        if (!rec) continue;
-        const base = Math.max(1, parseInt(rec.portions, 10) || 1);
-        const coef = (parseInt(slot.convives, 10) || donnees.convives_defaut) / base;
-        for (const ing of rec.ingredients || []) {
-          const nom = (ing.nom || "").trim();
-          if (!nom) continue;
-          const [qte, unite] = convertirBase((Number(ing.qte) || 0) * coef, ing.unite || "");
-          const rayon = ing.rayon || "Autre";
-          const cle = `${iso(lundi)}|${rayon}|${normaliser(nom)}|${unite}`;
-          const ex = cumul.get(cle);
-          if (ex) ex.qte += qte;
-          else cumul.set(cle, { cle, nom, qte, unite, rayon });
-        }
+    for (const { recette: rec, convives } of entrees) {
+      const base = Math.max(1, parseInt(rec.portions, 10) || 1);
+      const coef = (parseInt(convives, 10) || convivesDefaut) / base;
+      for (const ing of rec.ingredients || []) {
+        const nom = (ing.nom || "").trim();
+        if (!nom) continue;
+        const [qte, unite] = convertirBase((Number(ing.qte) || 0) * coef, ing.unite || "");
+        const rayon = ing.rayon || "Autre";
+        const cle = `${prefixe}|${rayon}|${normaliser(nom)}|${unite}`;
+        const ex = cumul.get(cle);
+        if (ex) ex.qte += qte;
+        else cumul.set(cle, { cle, nom, qte, unite, rayon });
       }
     }
     const parRayon = new Map();
@@ -90,6 +85,60 @@
         rayon,
         items: items.sort((a, b) => normaliser(a.nom).localeCompare(normaliser(b.nom), "fr")),
       }));
+  }
+
+  /** Retourne [{rayon, items:[{cle, nom, qte, unite, texte}]}] trié par rayon puis nom. */
+  function listeCourses(donnees, lundi) {
+    const entrees = [];
+    for (let j = 0; j < 7; j++) {
+      for (let r = 0; r < 2; r++) {
+        const slot = donnees.planning[cleRepas(lundi, j, r)];
+        const rec = slot && donnees.recettes[slot.recette];
+        if (rec) entrees.push({ recette: rec, convives: slot.convives });
+      }
+    }
+    return cumulerCourses(entrees, iso(lundi), donnees.convives_defaut);
+  }
+
+  /** Session de batch cooking. items = [{recette: id, portions: nombre de personnes à servir}].
+   *  Une même recette demandée plusieurs fois est fusionnée (portions additionnées).
+   *  Ordonnancement pour un seul cuisinier : le temps « actif » (préparation + cuissons courtes sur le feu)
+   *  s'enchaîne, le temps « passif » (cuissons ≥ 20 min) se déroule en parallèle ; le repos au frais
+   *  (mousse, pâte…) n'entre pas dans la durée de la session : il se fait pendant ou après ;
+   *  on démarre d'abord ce qui a le plus long passif, ce qui minimise la durée totale. */
+  function planBatch(donnees, items) {
+    const fusion = new Map();
+    for (const it of items || []) {
+      const rec = donnees.recettes[it.recette];
+      if (!rec) continue;
+      const p = Math.max(1, parseInt(it.portions, 10) || donnees.convives_defaut);
+      fusion.set(it.recette, (fusion.get(it.recette) || 0) + p);
+    }
+    const taches = [];
+    for (const [id, portions] of fusion) {
+      const r = donnees.recettes[id];
+      const cuisson = r.cuisson || 0;
+      const actif = (r.prep || 0) + (cuisson < 20 ? cuisson : 0);
+      const passif = cuisson >= 20 ? cuisson : 0;
+      taches.push({
+        id, nom: r.nom, emoji: r.emoji || "", portions, actif, passif, repos: r.attente || 0,
+        etapes: String(r.notes || "").split("\n").map((x) => x.trim()).filter(Boolean),
+        congele: (r.tags || []).includes("se congèle"), four: (r.tags || []).includes("au four"),
+        sansTemps: !(r.prep || r.cuisson || r.attente),
+      });
+    }
+    taches.sort((a, b) => b.passif - a.passif || b.actif - a.actif || a.nom.localeCompare(b.nom, "fr"));
+    let t = 0, duree = 0;
+    for (const x of taches) {
+      x.debut = t; x.finActif = t + x.actif; x.pret = x.finActif + x.passif;
+      t = x.finActif; duree = Math.max(duree, x.pret);
+    }
+    const entrees = taches.map((x) => ({ recette: donnees.recettes[x.id], convives: x.portions }));
+    return {
+      taches, duree, tempsActif: t,
+      nbFour: taches.filter((x) => x.four).length,
+      courses: cumulerCourses(entrees, "lot", donnees.convives_defaut),
+    };
   }
 
   function coursesEnTexte(courses, cochees) {
@@ -202,7 +251,7 @@
   }
 
   const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
-    convertirBase, afficherQte, listeCourses, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
+    convertirBase, afficherQte, listeCourses, planBatch, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
 })(typeof self !== "undefined" ? self : this);
