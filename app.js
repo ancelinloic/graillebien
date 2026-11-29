@@ -216,7 +216,7 @@
           c.exclu ? h("span", { class: "nom" }, `${c.ingredient} (non regroupé)`) :
           h("label", { class: "article" },
             h("input", { type: "checkbox", checked: fait, onchange: (ev) => { if (ev.target.checked) b.faits[c.cle] = true; else delete b.faits[c.cle]; majBatch(); } }),
-            h("span", { class: "nom" }, `${c.revenir ? c.geste + " puis faire revenir" : c.geste} : ${c.ingredient}`), h("span", { class: "qte" }, c.total)),
+            h("span", { class: "nom" }, `${c.revenir ? c.geste + " puis faire " + c.action : c.geste} : ${c.ingredient}`), h("span", { class: "qte" }, c.total)),
           c.exclu ? null : h("small", {}, `${c.revenir ? "Réservez, puis répartissez" : "À répartir"} : ${detail}`),
           h("button", { class: "lien", onclick: () => { b.exclus = b.exclus || {}; if (c.exclu) delete b.exclus[c.ingredient]; else b.exclus[c.ingredient] = true; majBatch(); } },
             c.exclu ? "Regrouper de nouveau" : "Ne pas regrouper")));

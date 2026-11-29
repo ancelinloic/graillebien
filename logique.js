@@ -108,20 +108,36 @@
    *  on démarre d'abord ce qui a le plus long passif, ce qui minimise la durée totale. */
 
   // ---- Mutualisation des tâches (batch cooking) ----
-  const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  /** Ingrédients que l'on peut préparer en commun : clé → geste de découpe. */
-  const GESTES = {
-    oignon: "Émincer", echalote: "Émincer", ail: "Hacher", poireau: "Émincer", carotte: "Couper en dés",
-    courgette: "Couper en dés", poivron: "Couper en dés", champignon: "Émincer", aubergine: "Couper en dés",
-    fenouil: "Émincer", celeri: "Couper en dés", lardon: "Préparer",
-  };
-  const CUISSON_VERBES = /(?:faire\s+)?(?:revenir|suer|blondir|dorer)\b/;
+  const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/œ/g, "oe");
+  /** Ingrédients que l'on peut préparer en commun : clé, motif (sans accent), geste, début de nom exigé ou non. */
+  const W = (x) => new RegExp("(^|[^a-z])(" + x + ")(s|x)?([^a-z]|$)");
+  const TABLE = [
+    ["oignon", "oignon", "Émincer"], ["echalote", "echalote", "Émincer"], ["ail", "ail", "Hacher"],
+    ["poireau", "poireau", "Émincer"], ["carotte", "carotte", "Couper en dés"], ["courgette", "courgette", "Couper en dés"],
+    ["poivron", "poivron", "Couper en dés"], ["champignon", "champignon", "Émincer"], ["aubergine", "aubergine", "Couper en dés"],
+    ["fenouil", "fenouil", "Émincer"], ["celeri", "celeri", "Couper en dés"], ["lardon", "lardon", "Préparer"],
+    ["pomme de terre", "pommes? de terre", "Éplucher et couper"], ["patate douce", "patates? douce", "Éplucher et couper"],
+    ["courge", "courge|potimarron|butternut|potiron", "Éplucher et couper"],
+    ["tomate", "tomate", "Couper en dés", true], ["chou-fleur", "chou[ -]?fleur", "Détailler en bouquets"],
+    ["brocoli", "brocoli", "Détailler en bouquets"], ["chou", "chou", "Émincer", true], ["haricot vert", "haricots? verts?", "Équeuter"],
+    ["persil", "persil", "Ciseler"], ["ciboulette", "ciboulette", "Ciseler"], ["basilic", "basilic", "Ciseler"], ["coriandre", "coriandre", "Ciseler"],
+    ["fromage râpé", "(gruyere|emmental|comte|parmesan|cheddar)", "Râper"],
+    ["poulet", "poulet|volaille", "Couper en morceaux", false, "dorer"], ["boeuf", "boeuf", "Couper en morceaux", false, "dorer"],
+    ["porc", "porc", "Couper en morceaux", false, "dorer"], ["veau", "veau", "Couper en morceaux", false, "dorer"],
+    ["agneau", "agneau", "Couper en morceaux", false, "dorer"], ["dinde", "dinde", "Couper en morceaux", false, "dorer"],
+  ].map(([cle, motif, geste, debut, action]) => ({ cle, re: W(motif), debut: !!debut, geste, action: action || "revenir" }));
+  const ENTREE = new Map(TABLE.map((e) => [e.cle, e]));
+  const GESTES = Object.fromEntries(TABLE.map((e) => [e.cle, e.geste]));
+  const NON_MUTUALISABLE = /bouillon|fond de|cube|sauce|concentre|coulis|jus de|poudre|puree|creme|lait|pate de|sirop/;
+  const CUISSON_VERBES = /(?:faire\s+)?(?:revenir|suer|blondir|dorer|saisir|rissoler)\b/;
 
   /** Clé commune d'un nom d'ingrédient (« Oignons jaunes » → « oignon »), ou "" s'il n'est pas mutualisable. */
   function cleIngredient(nom) {
-    const n = sansAccent(nom).replace(/\bs\b/g, "");
-    for (const cle of Object.keys(GESTES)) {
-      if (new RegExp("(^|\\s)" + cle + "(s|x)?(\\s|$)").test(n)) return cle;
+    const n = sansAccent(nom);
+    if (NON_MUTUALISABLE.test(n)) return "";
+    for (const e of TABLE) {
+      const m = e.re.exec(n);
+      if (m && (!e.debut || m.index === 0)) return e.cle;
     }
     return "";
   }
@@ -137,7 +153,8 @@
       if (m) {
         let reste = t.slice(m.index + m[0].length);
         reste = reste.split(/,?\s*(?:puis|ajouter|ajoutez|dans|a feu|jusqu|pendant|et laisser|reserver|;|\.|:)/)[0];
-        const trouve = (txt) => cles.filter((c) => new RegExp("(^|[^a-z])" + c + "(s|x)?([^a-z]|$)").test(txt));
+        const VIANDES = ["poulet", "boeuf", "porc", "veau", "agneau", "dinde"];
+        const trouve = (txt) => cles.filter((c) => c !== "fromage râpé" && (ENTREE.get(c).re.test(txt) || (VIANDES.includes(c) && /\bviandes?\b/.test(txt))));
         revenir = trouve(reste);
         if (!revenir.length) revenir = trouve(t.slice(0, m.index).split(/[.;:]/).pop()); // « Ajouter oignon et poivrons, faire revenir »
       }
@@ -173,7 +190,7 @@
       for (const p of g.parts) somme.set(p.unite, (somme.get(p.unite) || 0) + p.qte);
       const total = [...somme].filter(([, q]) => q > 0).map(([u, q]) => afficherQte(Math.round(q * 10) / 10, u)).join(" + ");
       communes.push({
-        cle: "c:" + g.cle, ingredient: g.cle, geste: GESTES[g.cle], total,
+        cle: "c:" + g.cle, ingredient: g.cle, geste: GESTES[g.cle], action: ENTREE.get(g.cle).action, total,
         revenir: g.revenir >= 2, exclu: !!exclus[g.cle],
         parts: g.parts.map((p) => ({ id: p.id, nom: p.nom, texte: p.qte > 0 ? afficherQte(Math.round(p.qte * 10) / 10, p.unite) : "" })),
       });

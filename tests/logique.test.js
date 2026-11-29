@@ -197,3 +197,15 @@ test("analyserEtapes et regroupement des tâches communes", () => {
   assert.equal(p.communes.find((c) => c.ingredient === "ail"), undefined);
   assert.ok(L.planBatch(d, [{ recette: "a", portions: 4 }, { recette: "b", portions: 8 }], { exclus: { oignon: true } }).communes.find((c) => c.ingredient === "oignon").exclu);
 });
+
+test("regroupement étendu : pommes de terre, viandes, herbes ; pas de faux amis", () => {
+  const mk = (nom, notes, ings) => ({ nom, portions: 4, prep: 10, cuisson: 30, notes, ingredients: ings.map(([n, q]) => ({ nom: n, qte: q, unite: "g", rayon: "x" })) });
+  const d = L.donneesVides();
+  d.recettes.a = mk("A", "Faire dorer la viande.", [["Bœuf à bourguignon", 500], ["Pommes de terre", 600], ["Persil", 10], ["Bouillon de bœuf", 1], ["Concentré de tomate", 20]]);
+  d.recettes.b = mk("B", "Faire dorer le poulet.", [["Poulet", 400], ["Pommes de terre", 400], ["Persil", 5]]);
+  const p = L.planBatch(d, [{ recette: "a", portions: 4 }, { recette: "b", portions: 4 }]);
+  const cles = p.communes.map((c) => c.ingredient).sort();
+  assert.deepEqual(cles, ["persil", "pomme de terre"]);
+  assert.equal(p.communes.find((c) => c.ingredient === "pomme de terre").total, "1 kg");
+  assert.deepEqual(L.analyserEtapes(d.recettes.a)[0].revenir, ["boeuf"]);
+});
