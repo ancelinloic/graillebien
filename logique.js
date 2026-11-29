@@ -5,7 +5,7 @@
   const RAYONS = ["Fruits et légumes", "Boucherie / poisson", "Crèmerie", "Épicerie", "Boulangerie",
     "Surgelés", "Boissons", "Hygiène / maison", "Autre"];
   const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet", "bouquet", "tranche"];
-  const CATEGORIES = ["Plat", "Entrée", "Dessert"];
+  const CATEGORIES = ["Plat", "Entrée", "Accompagnement", "Dessert", "Goûter"];
   const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
 
   function donneesVides() {
@@ -168,6 +168,8 @@
     for (const brut of liste) {
       const r = nettoyerRecette(brut);
       const id = brut && typeof brut.id === "string" ? brut.id : nouvelId();
+      const ex = donnees.recettes[id];
+      if (r && ex && !ex.emoji && r.emoji) ex.emoji = r.emoji; // les recettes de départ déjà ajoutées gagnent leur emoji
       if (!r || donnees.recettes[id] || noms.has(r.nom.trim().toLowerCase())) continue;
       donnees.recettes[id] = r; noms.add(r.nom.trim().toLowerCase()); n++;
     }

@@ -1,0 +1,208 @@
+# Ingrédients supplémentaires : @Nom|unité|rayon (F légumes, B viande/poisson, C crèmerie, E épicerie, P boulangerie, S surgelés, D boissons)
+@Brocoli||F
+@Chou-fleur||F
+@Chou vert||F
+@Chou rouge||F
+@Céleri-rave||F
+@Fenouil||F
+@Betteraves cuites||F
+@Radis|bouquet|F
+@Patate douce||F
+@Courge butternut||F
+@Panais||F
+@Échalotes||F
+@Gingembre|g|F
+@Coriandre|bouquet|F
+@Basilic|bouquet|F
+@Menthe|bouquet|F
+@Ciboulette|bouquet|F
+@Roquette|g|F
+@Mâche|g|F
+@Oignons rouges||F
+@Tomates cerises|g|F
+@Artichauts||F
+@Asperges|g|F
+@Avocat||F
+@Citron vert||F
+@Banane||F
+@Orange||F
+@Fraises|g|F
+@Framboises|g|F
+@Poires||F
+@Pêches||F
+@Abricots||F
+@Prunes|g|F
+@Raisin|g|F
+@Rhubarbe|g|F
+@Mangue||F
+@Ananas||F
+@Cerises|g|F
+@Figues||F
+@Champignons de Paris émincés|g|F
+@Cèpes|g|F
+@Salade de chou râpé|g|F
+@Céleri branche||F
+@Maïs en épi||F
+@Potimarron||F
+@Haricots plats|g|F
+@Cornichons|g|E
+@Jambon cru|tranche|B
+@Chorizo|g|B
+@Andouillettes||B
+@Boudin noir||B
+@Boudin blanc||B
+@Côtes de porc||B
+@Filet mignon de porc||B
+@Côtes d'agneau||B
+@Gigot d'agneau|g|B
+@Épaule d'agneau|g|B
+@Escalopes de dinde||B
+@Escalopes de veau||B
+@Magret de canard||B
+@Cuisses de canard confites||B
+@Lapin||B
+@Joue de bœuf|g|B
+@Entrecôtes||B
+@Bavettes||B
+@Rôti de bœuf|g|B
+@Poitrine de porc|g|B
+@Travers de porc|g|B
+@Pilons de poulet||B
+@Ailes de poulet||B
+@Viande hachée de dinde|g|B
+@Viande hachée de porc|g|B
+@Saumon fumé|tranche|B
+@Filets de merlu||B
+@Filets de lieu||B
+@Truite||B
+@Moules|g|B
+@Coquilles Saint-Jacques||B
+@Calamars|g|B
+@Dorade||B
+@Haddock|g|B
+@Steak de thon||B
+@Knacks||B
+@Rillettes|g|B
+@Pâté de campagne|g|B
+@Viande à pot-au-feu|g|B
+@Foies de volaille|g|B
+@Poitrine fumée|g|B
+@Gambas||B
+@Camembert||C
+@Brie|g|C
+@Comté|g|C
+@Roquefort|g|C
+@Munster||C
+@Fromage à raclette|tranche|C
+@Cheddar|tranche|C
+@Boursin||C
+@Fromage frais|g|C
+@Ricotta|g|C
+@Mascarpone|g|C
+@Fromage blanc|g|C
+@Yaourt grec||C
+@Pâte feuilletée||C
+@Pâte sablée||C
+@Halloumi|g|C
+@Houmous|g|C
+@Feuilles de brick||C
+@Chantilly|ml|C
+@Crème de marrons|g|E
+@Coquillettes|g|E
+@Gnocchis|g|E
+@Nouilles chinoises|g|E
+@Nouilles de riz|g|E
+@Boulgour|g|E
+@Quinoa|g|E
+@Polenta|g|E
+@Pois cassés|g|E
+@Flageolets|boîte|E
+@Haricots blancs|boîte|E
+@Haricots noirs|boîte|E
+@Sauce soja|c. à s.|E
+@Nuoc-mâm|c. à s.|E
+@Vinaigre balsamique|c. à s.|E
+@Tomates séchées|g|E
+@Câpres|c. à s.|E
+@Anchois|boîte|E
+@Ketchup|c. à s.|E
+@Sauce barbecue|c. à s.|E
+@Harissa|c. à c.|E
+@Pâte de curry|c. à s.|E
+@Curcuma|c. à c.|E
+@Cannelle|c. à c.|E
+@Muscade|pincée|E
+@Coriandre moulue|c. à c.|E
+@Piment d'Espelette|c. à c.|E
+@Safran|pincée|E
+@Origan|c. à c.|E
+@Feuille de laurier||E
+@Romarin|c. à c.|E
+@Sauge|c. à c.|E
+@Graines de sésame|c. à s.|E
+@Cacahuètes|g|E
+@Amandes|g|E
+@Amandes en poudre|g|E
+@Noisettes|g|E
+@Noix|g|E
+@Pignons de pin|g|E
+@Raisins secs|g|E
+@Pruneaux|g|E
+@Abricots secs|g|E
+@Noix de coco râpée|g|E
+@Sucre glace|g|E
+@Sucre roux|g|E
+@Maïzena|c. à s.|E
+@Bicarbonate|c. à c.|E
+@Levure de boulanger|sachet|E
+@Cacao en poudre|c. à s.|E
+@Pépites de chocolat|g|E
+@Feuilles de gélatine||E
+@Extrait de vanille|c. à c.|E
+@Spéculoos|g|E
+@Biscuits à la cuillère||E
+@Petits-beurre|g|E
+@Café|c. à s.|E
+@Fleur d'oranger|c. à s.|E
+@Confiture|g|E
+@Pâte à tartiner|g|E
+@Sirop d'érable|c. à s.|E
+@Farine de sarrasin|g|E
+@Sauce pesto|c. à s.|E
+@Tahini|c. à s.|E
+@Pâte de tomates séchées|c. à s.|E
+@Lait concentré sucré|boîte|E
+@Sardines en boîte|boîte|E
+@Maquereaux en boîte|boîte|E
+@Pâte de miso|c. à s.|E
+@Sauce hoisin|c. à s.|E
+@Vinaigre de riz|c. à s.|E
+@Huile de sésame|c. à c.|E
+@Noix de cajou|g|E
+@Mélange 4 épices|c. à c.|E
+@Moutarde en grains|c. à s.|E
+@Piment en poudre|c. à c.|E
+@Gousses de vanille||E
+@Chocolat au lait|g|E
+@Chocolat blanc|g|E
+@Caramel liquide|c. à s.|E
+@Pain pita||P
+@Pains à burger||P
+@Brioche|tranche|P
+@Pain de campagne|tranche|P
+@Petits pois|g|S
+@Poêlée de légumes|g|S
+@Frites|g|S
+@Glace vanille|ml|S
+@Fruits rouges surgelés|g|S
+@Cidre|ml|D
+@Bière|ml|D
+@Rhum|cl|D
+@Porto|ml|D
+@Jus d'orange|ml|D
+@Café fort|ml|D
+@Vin blanc sec de cuisine|ml|D
+@Melon||F
+@Pastèque||F
+@Cresson|bouquet|F
+@Gésiers de canard confits|g|B

@@ -155,8 +155,8 @@
   const NIV_DIFF = ["", "Facile", "Moyen", "Difficile"];
   const NIV_BUDGET = ["", "€", "€€", "€€€"];
   const dureeTexte = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`);
-  const EMOJI_CAT = { Plat: "🍽️", Entrée: "🥗", Dessert: "🍰" };
-  const TEINTES = { Plat: "#f4d9b8", Entrée: "#cfe6c4", Dessert: "#f3c9d2", "": "#e3e0d6" };
+  const EMOJI_CAT = { Plat: "🍽️", Entrée: "🥗", Accompagnement: "🥔", Dessert: "🍰", Goûter: "🍪" };
+  const TEINTES = { Plat: "#f4d9b8", Entrée: "#cfe6c4", Accompagnement: "#e8e2b5", Dessert: "#f3c9d2", Goûter: "#e5d3f0", "": "#e3e0d6" };
   function vignette(r, grande) {
     const cl = "vignette" + (grande ? " grande" : "");
     if (r.image) return h("img", { class: cl, src: r.image, alt: "" });
@@ -431,7 +431,7 @@
         h("input", { type: "number", min: 1, max: 50, inputmode: "numeric", value: donnees.convives_defaut, onchange: (ev) => {
           donnees.convives_defaut = Math.max(1, Math.min(50, parseInt(ev.target.value, 10) || 4)); sauver(); toast("Enregistré."); } })),
       h("section", { class: "bloc" }, h("h3", {}, "Recettes de départ"),
-        h("p", { class: "aide" }, "50 recettes de famille (plats, entrées, desserts) avec difficulté, budget et temps, pour 4 personnes. Elles s'ajoutent à vos recettes sans rien remplacer, et vous pouvez ensuite les modifier."),
+        h("p", { class: "aide" }, "Plus de 500 recettes de famille (plats, entrées, accompagnements, desserts, goûters) avec difficulté, budget et temps, pour 4 personnes. Elles s'ajoutent à vos recettes sans rien remplacer, les doublons sont ignorés, et vous pouvez ensuite les modifier. Vous pouvez relancer ce bouton : seules les nouvelles recettes sont ajoutées."),
         h("button", { class: "bouton", onclick: ajouterPack }, "Ajouter les recettes de départ")),
       blocSync(),
       h("section", { class: "bloc" }, h("h3", {}, "Sauvegarde"),
@@ -487,7 +487,7 @@
       const rep = await fetch("recettes-depart.json");
       if (!rep.ok) throw new Error();
       const n = L.ajouterRecettes(donnees, await rep.json());
-      if (n) sauver();
+      sauver();
       toast(n ? `${n} recette${n > 1 ? "s ajoutées" : " ajoutée"}.` : "Ces recettes sont déjà toutes là.");
       rendre();
     } catch (e) { toast("Impossible de charger les recettes (connexion nécessaire la première fois)."); }

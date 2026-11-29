@@ -79,7 +79,7 @@ const L2 = require("../logique.js");
 const pack = require("../recettes-depart.json");
 
 test2("pack : 50 recettes cohérentes (unités et rayons identiques d'une recette à l'autre)", () => {
-  assert2.ok(pack.length >= 50);
+  assert2.ok(pack.length >= 500);
   const vus = new Map();
   for (const r of pack) {
     assert2.ok(L2.CATEGORIES.includes(r.categorie), r.nom);
@@ -132,4 +132,25 @@ test2("liste « à créer » : doublons refusés, texte à coller, import conser
   assert2.strictEqual(L2.aCreerEnTexte(d), "Recettes à créer pour Graillebien :\n- Paella royale (sans fruits de mer)");
   assert2.deepStrictEqual(L2.validerImport(JSON.parse(JSON.stringify(d))).a_creer, d.a_creer);
   assert2.deepStrictEqual(L2.validerImport({ recettes: {} }).a_creer, {});
+});
+
+test2("pack : pas de nom en double (accents et casse ignorés), temps et niveaux plausibles", () => {
+  const norm = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const noms = pack.map((r) => norm(r.nom));
+  assert2.strictEqual(new Set(noms).size, noms.length);
+  assert2.strictEqual(new Set(pack.map((r) => r.id)).size, pack.length);
+  for (const r of pack) {
+    assert2.ok([1, 2, 3].includes(r.difficulte) && [1, 2, 3].includes(r.budget), r.nom);
+    assert2.ok(r.prep > 0 && r.prep <= 60 && r.cuisson >= 0 && r.cuisson <= 300, r.nom);
+    assert2.ok(r.emoji && r.ingredients.length >= 2, r.nom);
+  }
+});
+
+test2("ajouterRecettes complète l'emoji des recettes de départ déjà présentes", () => {
+  const d = L2.donneesVides();
+  const [r0] = pack;
+  d.recettes[r0.id] = { nom: r0.nom, portions: 4, notes: "", ingredients: [] };
+  L2.ajouterRecettes(d, pack);
+  assert2.strictEqual(d.recettes[r0.id].emoji, r0.emoji);
+  assert2.strictEqual(Object.keys(d.recettes).length, pack.length);
 });

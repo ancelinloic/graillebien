@@ -50,7 +50,7 @@ def I(nom, qte):
 
 def R(slug, nom, cat, diff, budget, prep, cuisson, tags, ings, notes, attente=0):
     return {"id": "d-" + slug, "nom": nom, "categorie": cat, "difficulte": diff, "budget": budget, "prep": prep,
-            "cuisson": cuisson, "attente": attente, "emoji": EMOJI[slug], "portions": 4, "tags": tags,
+            "cuisson": cuisson, "attente": attente, "emoji": EMOJI.get(slug, ""), "portions": 4, "tags": tags,
             "ingredients": [I(n, q) for n, q in ings], "notes": notes}
 
 
@@ -228,14 +228,53 @@ RECETTES = [
    "Couper le pain rassis en tranches épaisses.\nBattre œufs, lait et sucre, y tremper les tranches.\nDorer dans le beurre à la poêle, 3 à 4 minutes de chaque côté."),
 ]
 
+import glob, unicodedata
+RAYON_ABR = {"F": FL, "B": BO, "C": CR, "E": EP, "P": BL, "S": SU, "D": BS}
+CAT_ABR = {"P": "Plat", "E": "Entrée", "A": "Accompagnement", "D": "Dessert", "G": "Goûter"}
+TAG_ABR = {"v": VEG, "l": LEG, "e": ENF, "r": REC, "f": FOUR, "u": UNE, "c": CONG}
+
+def sans_accents(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+def charger_lots():
+    """Lit tools/lots/*.txt. Lignes '@Nom|unité|R' = nouvel ingrédient du catalogue ; lignes
+    'slug|Nom|cat|diff|budget|prép|cuisson|attente|tags|emoji|Ing:qté, Ing:qté|étape / étape' = recette."""
+    sortie = []
+    for chemin in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lots", "*.txt"))):
+        for n, ligne in enumerate(open(chemin, encoding="utf-8"), 1):
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith("#"): continue
+            ou = f"{os.path.basename(chemin)}:{n}"
+            if ligne.startswith("@"):
+                nom, unite, ray = ligne[1:].split("|")
+                if nom in CATALOGUE: sys.exit(f"{ou}: ingrédient déjà au catalogue : {nom}")
+                CATALOGUE[nom] = (unite, RAYON_ABR[ray])
+                continue
+            c = [x.strip() for x in ligne.split("|")]
+            if len(c) != 12: sys.exit(f"{ou}: {len(c)} champs au lieu de 12 : {ligne[:60]}")
+            slug, nom, cat, diff, bud, prep, cuis, att, tags, emoji, ings, etapes = c
+            try:
+                ing = []
+                for x in ings.split(","):
+                    k, q = x.strip().rsplit(":", 1)
+                    if k.strip() not in CATALOGUE: sys.exit(f"{ou}: ingrédient inconnu « {k.strip()} »")
+                    ing.append((k.strip(), float(q) if "." in q else int(q)))
+                r = R(slug, nom, CAT_ABR[cat], int(diff), int(bud), int(prep), int(cuis), [TAG_ABR[t] for t in tags], ing,
+                      "\n".join(e.strip() for e in etapes.split(" / ")), attente=int(att))
+            except (KeyError, ValueError) as e:
+                sys.exit(f"{ou}: erreur {e!r} dans {ligne[:60]}")
+            r["emoji"] = emoji
+            sortie.append(r)
+    return sortie
+
 def verifier():
     erreurs = []
     ids = [r["id"] for r in RECETTES]
-    if len(set(ids)) != len(ids): erreurs.append("identifiants en double")
-    noms = [r["nom"].lower() for r in RECETTES]
-    if len(set(noms)) != len(noms): erreurs.append("noms en double")
+    for i in {x for x in ids if ids.count(x) > 1}: erreurs.append(f"identifiant en double : {i}")
+    noms = [sans_accents(r["nom"]) for r in RECETTES]
+    for i in {x for x in noms if noms.count(x) > 1}: erreurs.append(f"nom en double : {i}")
     for r in RECETTES:
-        if r["categorie"] not in (P, E, D): erreurs.append(f"{r['nom']}: catégorie")
+        if r["categorie"] not in CAT_ABR.values(): erreurs.append(f"{r['nom']}: catégorie")
         if r["difficulte"] not in (1, 2, 3) or r["budget"] not in (1, 2, 3): erreurs.append(f"{r['nom']}: niveau")
         if not r["ingredients"] or not r["notes"]: erreurs.append(f"{r['nom']}: vide")
         for t in r["tags"]:
@@ -243,6 +282,7 @@ def verifier():
     return erreurs
 
 if __name__ == "__main__":
+    RECETTES.extend(charger_lots())
     err = verifier()
     if err: print("\n".join(err)); sys.exit(1)
     chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "recettes-depart.json")
