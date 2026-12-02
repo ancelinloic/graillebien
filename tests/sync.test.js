@@ -171,3 +171,35 @@ test("la liste « à créer » se synchronise (ajout puis retrait)", async () =>
   await b.sync.synchroniser(); h.t += 5000; await a.sync.synchroniser();
   assert.deepStrictEqual(a.donnees.a_creer, {});
 });
+
+test("la session de batch cooking se synchronise (recettes, cases cochées, étapes communes)", async () => {
+  const faux = creerFaux(), h = { t: 1000 };
+  const a = telephone(faux, h), b = telephone(faux, h);
+  a.modifier((d) => {
+    d.recettes.g1 = L.nettoyerRecette(gratin());
+    d.batch.items = [{ recette: "g1", portions: 8 }];
+    d.batch.depart = "10:30";
+    d.batch.coches["lot|Fruits et légumes|pommes de terre|g"] = true;
+    d.batch.faits["g1"] = true;
+    d.batch.faits["c:oignon"] = true;
+    d.batch.exclus["ail"] = true;
+  });
+  await a.sync.synchroniser(); h.t += 5000;
+  await b.sync.synchroniser();
+  assert.deepStrictEqual(b.donnees.batch, a.donnees.batch);
+  assert.equal(b.donnees.batch.items[0].portions, 8);
+  // B décoche une case et ajuste les portions : A le reçoit
+  h.t += 5000;
+  b.modifier((d) => { delete d.batch.faits["c:oignon"]; d.batch.items[0].portions = 12; });
+  await b.sync.synchroniser(); h.t += 5000;
+  await a.sync.synchroniser();
+  assert.equal(a.donnees.batch.items[0].portions, 12);
+  assert.equal(a.donnees.batch.faits["c:oignon"], undefined);
+  assert.equal(a.donnees.batch.faits.g1, true);
+  // « Recommencer » vide la session partout
+  h.t += 5000;
+  a.modifier((d) => { d.batch = L.batchVide(); });
+  await a.sync.synchroniser(); h.t += 5000;
+  await b.sync.synchroniser();
+  assert.deepStrictEqual(b.donnees.batch, L.batchVide());
+});

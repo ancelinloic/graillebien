@@ -14,6 +14,11 @@
     for (const [k, s] of Object.entries(d.planning)) m.set("p:" + k, s);
     for (const k of Object.keys(d.courses_cochees)) m.set("c:" + k, true);
     for (const [id, x] of Object.entries(d.a_creer || {})) m.set("a:" + id, x);
+    const b = d.batch;
+    if (b) {
+      if (b.items.length) m.set("b:liste", { items: b.items, depart: b.depart });
+      for (const [t, o] of [["c", b.coches], ["f", b.faits], ["x", b.exclus]]) for (const k of Object.keys(o)) m.set("g:" + t + "|" + k, true);
+    }
     if (d.convives_defaut !== 4 || (meta && meta.cfg)) m.set("cfg", { convives_defaut: d.convives_defaut });
     return m;
   }
@@ -49,6 +54,14 @@
       d.a_creer = d.a_creer || {};
       if (supprime) delete d.a_creer[id];
       else if (valeur && typeof valeur.nom === "string" && valeur.nom.trim()) d.a_creer[id] = { nom: valeur.nom.trim().slice(0, 120), ...(typeof valeur.note === "string" && valeur.note.trim() ? { note: valeur.note.trim().slice(0, 200) } : {}) };
+    } else if (type === "b:") {
+      d.batch = d.batch || L.batchVide();
+      if (supprime) { d.batch.items = []; d.batch.depart = "09:00"; }
+      else { const n = L.nettoyerBatch(valeur); d.batch.items = n.items; d.batch.depart = n.depart; }
+    } else if (type === "g:") {
+      d.batch = d.batch || L.batchVide();
+      const champ = { c: "coches", f: "faits", x: "exclus" }[id[0]];
+      if (champ && id[1] === "|") { if (supprime) delete d.batch[champ][id.slice(2)]; else d.batch[champ][id.slice(2)] = true; }
     } else if (type === "c:") {
       if (supprime) delete d.courses_cochees[id]; else d.courses_cochees[id] = true;
     }

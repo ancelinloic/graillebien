@@ -5,7 +5,7 @@
   const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
   // ---------- stockage ----------
-  const CLE_BATCH = "graillebien.batch.v1"; // session de batch en cours : enregistrée sur ce téléphone seulement
+  const CLE_BATCH = "graillebien.batch.v1"; // ancien stockage local de la session de batch (migré vers les données synchronisées)
   const etatListe = () => ({ recherche: "", filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, ouvert: false });
   const CLE_RECENTS = "graillebien.recents.v1"; // recettes récemment choisies : enregistrées sur ce téléphone seulement
   let donnees = charger();
@@ -30,6 +30,11 @@
 
   // ---------- synchronisation (Firebase) ----------
   const CLE_SYNC = CLE + ".sync";
+  try { // migration : l'ancienne session de batch (locale) rejoint les données synchronisées
+    const ancien = JSON.parse(localStorage.getItem(CLE_BATCH) || "null");
+    if (ancien && !donnees.batch.items.length) { donnees.batch = L.nettoyerBatch(ancien); ecrireLocal(); }
+    localStorage.removeItem(CLE_BATCH);
+  } catch (e) {}
   const sync = Sync.creer({
     config: window.GRAILLEBIEN_FIREBASE,
     stockage: {
@@ -64,7 +69,7 @@
   }
 
   // ---------- état ----------
-  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), edition: null, liste: etatListe(), selecteur: null, aCreer: false, batch: chargerBatch() };
+  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), edition: null, liste: etatListe(), selecteur: null, aCreer: false, batchOuvert: false, batchOnglet: "choix" };
 
   // ---------- utilitaires DOM ----------
   function h(tag, attrs, ...enfants) {
@@ -101,7 +106,7 @@
 
   // ----- planning -----
   function vuePlanning() {
-    if (etat.batch) return vueBatch();
+    if (etat.batchOuvert) return vueBatch();
     const fin = L.ajouterJours(etat.lundi, 6);
     const racine = h("div", { class: "vue" });
     racine.append(
@@ -111,7 +116,9 @@
           L.iso(etat.lundi) !== L.iso(L.lundiDe(new Date())) ? h("button", { class: "lien", onclick: () => { etat.lundi = L.lundiDe(new Date()); rendre(); } }, "Revenir à cette semaine") : null),
         h("button", { class: "ico", "aria-label": "Semaine suivante", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, 7); rendre(); } }, "›"))
     );
-    racine.append(h("button", { class: "bouton secondaire petit", onclick: () => { etat.batch = nouveauBatch(); batchSauver(); rendre(); } }, "🍳 Préparer en lot (batch cooking)"));
+    const nbBatch = donnees.batch.items.length;
+    racine.append(h("button", { class: "bouton secondaire petit", onclick: () => { etat.batchOuvert = true; etat.batchOnglet = nbBatch ? "cuisine" : "choix"; rendre(); } },
+      nbBatch ? `🍳 Reprendre la session de batch cooking (${nbBatch} recette${nbBatch > 1 ? "s" : ""})` : "🍳 Préparer en lot (batch cooking)"));
     if (!Object.keys(donnees.recettes).length) {
       racine.append(h("div", { class: "vide" }, h("p", {}, "Commencez par créer quelques recettes."),
         h("button", { class: "bouton", onclick: () => { etat.vue = "recettes"; etat.edition = nouvelleRecette(); rendre(); } }, "Créer une recette")));
@@ -126,34 +133,23 @@
     return racine;
   }
   // ----- batch cooking -----
-  function chargerBatch() {
-    try {
-      const b = JSON.parse(localStorage.getItem(CLE_BATCH) || "null");
-      if (b && Array.isArray(b.items)) return { onglet: "choix", depart: "09:00", coches: {}, faits: {}, ...b };
-    } catch (e) {}
-    return null;
-  }
-  function batchSauver() {
-    try { if (etat.batch) localStorage.setItem(CLE_BATCH, JSON.stringify(etat.batch)); else localStorage.removeItem(CLE_BATCH); } catch (e) {}
-  }
-  const nouveauBatch = () => ({ onglet: "choix", items: [], depart: "09:00", coches: {}, faits: {} });
   const heureTexte = (depart, plus) => {
     const [h0, m0] = String(depart || "09:00").split(":").map((x) => parseInt(x, 10) || 0);
     const t = (h0 * 60 + m0 + plus) % 1440;
     return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
   };
   function vueBatch() {
-    const b = etat.batch;
+    const b = donnees.batch;
     b.items = b.items.filter((it) => donnees.recettes[it.recette]);
     const plan = L.planBatch(donnees, b.items, { exclus: b.exclus || {} });
-    const majBatch = () => { batchSauver(); rendre(); };
+    const majBatch = () => { sauver(); rendre(); };
     const onglets = h("div", { class: "onglets" }, ...[["choix", "Recettes"], ["courses", "Courses"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
-      h("button", { class: "puce" + (b.onglet === k ? " actif" : ""), "aria-pressed": String(b.onglet === k), onclick: () => { b.onglet = k; majBatch(); } }, t)));
+      h("button", { class: "puce" + (etat.batchOnglet === k ? " actif" : ""), "aria-pressed": String(etat.batchOnglet === k), onclick: () => { etat.batchOnglet = k; majBatch(); } }, t)));
     const entete = h("div", { class: "entete" },
-      h("button", { class: "lien retour", onclick: () => { etat.batch = null; batchSauver(); rendre(); } }, "‹ Planning"),
-      h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ?")) { etat.batch = nouveauBatch(); majBatch(); } } }, "Recommencer"));
+      h("button", { class: "lien retour", onclick: () => { etat.batchOuvert = false; rendre(); } }, "‹ Planning"),
+      h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ?")) { donnees.batch = L.batchVide(); majBatch(); } } }, "Recommencer"));
     const racine = h("div", { class: "vue" }, entete, h("h3", {}, "🍳 Session de batch cooking"), onglets);
-    if (b.onglet === "choix") {
+    if (etat.batchOnglet === "choix") {
       const semaine = [];
       for (let j = 0; j < 7; j++) for (let r = 0; r < 2; r++) {
         const slot = donnees.planning[L.cleRepas(etat.lundi, j, r)];
@@ -180,13 +176,13 @@
       } }, unique.length ? `Ajouter les repas de la semaine (${unique.length})` : "Repas de la semaine déjà ajoutés"));
       racine.append(h("button", { class: "bouton secondaire", onclick: () => ouvrirSelecteur({
         titre: "Ajouter à la session",
-        choisir: (id) => { b.items.push({ recette: id, portions: donnees.convives_defaut }); batchSauver(); fermerSelecteur(); },
+        choisir: (id) => { b.items.push({ recette: id, portions: donnees.convives_defaut }); sauver(); fermerSelecteur(); },
       }) }, "+ Ajouter une recette"));
       if (plan.taches.length) racine.append(resumeBatch(plan));
       return racine;
     }
     if (!plan.taches.length) { racine.append(h("p", { class: "vide" }, "Ajoutez d'abord des recettes dans l'onglet Recettes.")); return racine; }
-    if (b.onglet === "courses") {
+    if (etat.batchOnglet === "courses") {
       racine.append(h("p", { class: "aide" }, "Tous les ingrédients de la session, additionnés."));
       for (const { rayon, items } of plan.courses) {
         racine.append(h("section", { class: "rayon" }, h("h3", {}, rayon),

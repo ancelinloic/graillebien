@@ -8,8 +8,21 @@
   const CATEGORIES = ["Plat", "Entrée", "Accompagnement", "Dessert", "Goûter"];
   const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
 
+  /** Session de batch cooking (partagée entre les appareils) : recettes choisies et cases cochées. */
+  const batchVide = () => ({ items: [], depart: "09:00", coches: {}, faits: {}, exclus: {} });
+  function nettoyerBatch(b) {
+    const n = batchVide();
+    if (!b || typeof b !== "object") return n;
+    if (Array.isArray(b.items)) n.items = b.items.filter((it) => it && typeof it.recette === "string")
+      .map((it) => ({ recette: it.recette, portions: Math.max(1, Math.min(100, parseInt(it.portions, 10) || 4)) })).slice(0, 100);
+    if (/^\d{2}:\d{2}$/.test(b.depart)) n.depart = b.depart;
+    for (const k of ["coches", "faits", "exclus"]) {
+      if (b[k] && typeof b[k] === "object") for (const [cle, v] of Object.entries(b[k])) if (v) n[k][cle] = true;
+    }
+    return n;
+  }
   function donneesVides() {
-    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {}, a_creer: {} };
+    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {}, a_creer: {}, batch: batchVide() };
   }
 
   function nouvelId() {
@@ -348,10 +361,11 @@
       }
     }
     if (obj.courses_cochees && typeof obj.courses_cochees === "object") d.courses_cochees = obj.courses_cochees;
+    d.batch = nettoyerBatch(obj.batch);
     return d;
   }
 
-  const API = { JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+  const API = { batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
     convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;
