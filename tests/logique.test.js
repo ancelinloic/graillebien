@@ -251,8 +251,10 @@ test("catégories maîtresses et migration du pack vers « Apéritif »", () => 
     { ...base, id: "d-ancienne-recette-supprimee", nom: "Supprimée", categorie: "Apéritif" },
     { ...base, id: "d-tarte", nom: "Tarte", categorie: "Plat" },
     { ...base, id: "d-fe-buche", nom: "Bûche", categorie: "Dessert" },
+    { ...base, id: "d-x-baeckeoffe", nom: "Baeckeoffe", categorie: "Plat" },
   ];
-  assert.equal(L.majPack(d, pack), 3);
+  assert.equal(L.majPack(d, pack), 4);
+  assert.equal(d.recettes["d-x-baeckeoffe"].nom, "Baeckeoffe");
   assert.equal(d.recettes["d-fe-buche"].categorie, "Dessert");
   assert.equal(d.recettes["d-gougeres"].categorie, "Apéritif");
   assert.equal(d.recettes["d-ap-guacamole"].categorie, "Apéritif");

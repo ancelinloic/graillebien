@@ -412,7 +412,7 @@
         if (brut.categorie === "Apéritif" && (ex.categorie === "Entrée" || ex.categorie === "Plat")) { ex.categorie = "Apéritif"; n++; }
         continue;
       }
-      if (!/^d-(ap|fe)-/.test(brut.id)) continue;
+      if (!/^d-(ap|fe|x)-/.test(brut.id)) continue;
       const r = nettoyerRecette(brut);
       if (r && !noms.has(r.nom.trim().toLowerCase())) { donnees.recettes[brut.id] = r; noms.add(r.nom.trim().toLowerCase()); n++; }
     }

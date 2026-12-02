@@ -1,5 +1,5 @@
 """Sélecteur de recette du planning (recherche, filtres, récentes, retrait, défilement). python3 tests/e2e_selecteur.py"""
-import http.server, os, socketserver, threading
+import http.server, os, re, socketserver, threading
 from playwright.sync_api import sync_playwright
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     ok(page.locator(".liste .carte").count() > 400, "le sélecteur montre toute la bibliothèque")
     ok(page.locator(".recents").is_hidden(), "pas de récentes au départ")
     page.fill("input[type=search]", "pot-au-feu")
-    page.locator(".liste .item-choix", has_text="Pot-au-feu").first.locator(".choisir").click()
+    page.locator(".liste .item-choix", has_text=re.compile(r"^(?![\s\S]*Hachis)[\s\S]*Pot-au-feu")).first.locator(".choisir").click()
     ok("Pot-au-feu" in page.locator(".choix-recette").first.inner_text(), "recette choisie affichée dans le repas")
     # 2) défilement conservé : repas du jeudi soir
     page.locator(".choix-recette").nth(7).scroll_into_view_if_needed()
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     page.select_option(".filtres label:has-text('Temps') select", "30")
     page.click(".puce:has-text('enfants')")
     n = page.locator(".liste .carte").count()
-    ok(0 < n < 150, f"filtres dans le sélecteur ({n} résultats)")
+    ok(0 < n < 300, f"filtres dans le sélecteur ({n} résultats)")
     page.locator(".liste .carte").first.click()
     ok(page.locator(".liste .detail:visible").count() == 1 and page.locator(".liste .detail:visible li").count() > 2, "clic sur la recette : détails dépliés")
     page.locator(".liste .choisir").first.click()

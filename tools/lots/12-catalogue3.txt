@@ -1,0 +1,69 @@
+# Ingrédients supplémentaires (cuisines du monde, régions, végétarien, pâtisserie)
+@Tofu ferme|g|C
+@Edamame|g|S
+@Kimchi|g|C
+@Gochujang|c. à s.|E
+@Nouilles udon|g|E
+@Riz à sushi|g|E
+@Feuilles de nori||E
+@Galettes de riz||E
+@Citronnelle||F
+@Pâte de tamarin|c. à s.|E
+@Garam masala|c. à c.|E
+@Cardamome|c. à c.|E
+@Graines de moutarde|c. à c.|E
+@Paneer|g|C
+@Naan||P
+@Citron confit||E
+@Dattes|g|E
+@Pâte filo||C
+@Za'atar|c. à c.|E
+@Sumac|c. à c.|E
+@Tortillas de maïs||E
+@Piment jalapeño||F
+@Plantains||F
+@Beurre de cacahuète|c. à s.|E
+@Mirin|c. à s.|E
+@Sauce d'huître|c. à s.|E
+@Pecorino|g|C
+@Gorgonzola|g|C
+@Burrata||C
+@Morue dessalée|g|B
+@Choucroute|g|E
+@Saucisse de Morteau||B
+@Tomme|g|C
+@Aneth|bouquet|F
+@Pâte d'amande|g|E
+@Noix de pécan|g|E
+@Pistaches|g|E
+@Poivre noir en grains|c. à c.|E
+@Pommes de terre nouvelles|g|F
+@Cerfeuil|bouquet|F
+@Estragon|bouquet|F
+@Haricots coco|boîte|E
+@Lait ribot|ml|C
+@Pâte de piment|c. à c.|E
+@Sauce teriyaki|c. à s.|E
+@Bouillon de bœuf||E
+@Fromage de chèvre frais|g|C
+@Courge spaghetti||F
+@Chou kale|g|F
+@Betterave crue||F
+@Topinambours|g|F
+@Cresson de fontaine|bouquet|F
+@Mélasse de grenade|c. à s.|E
+@Yaourt végétal|g|C
+@Lait d'amande|ml|E
+@Levure maigre|c. à s.|E
+@Agar-agar|c. à c.|E
+@Poudre de noisettes|g|E
+@Sucre perlé|g|E
+@Amandes effilées|g|E
+@Rhubarbe en tronçons|g|S
+@Mirabelles|g|F
+@Coings||F
+@Châtaignes en purée|g|E
+@Vermicelles de riz|g|E
+@Sauce sriracha|c. à s.|E
+@Pâte de curry rouge|c. à s.|E
+@Pâte de curry jaune|c. à s.|E

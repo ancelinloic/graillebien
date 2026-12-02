@@ -63,7 +63,9 @@ Au-dessus de la liste (onglet Recettes et sélecteurs), une rangée d'onglets à
 
 Quatre grands onglets en haut de la liste (plus « Tout ») : 🥗 Entrées, 🥂 Apéritifs, 🍽️ Plats (accompagnements inclus) et 🍰 Desserts (goûters inclus). Dans chacun, la rangée de sous-catégories (Express, Fêtes, Terroir français, Cuisine du monde, Petits prix, Végétarien… ) ne montre que ce qui existe dans ce genre, avec ses propres comptes. La catégorie « Apéritif » est choisissable dans l'éditeur. Le pack compte 536 recettes (27 nouveaux apéritifs, tools/lots/10-aperitifs.txt) ; les téléphones qui avaient déjà le pack reçoivent automatiquement les nouveaux apéritifs et le reclassement, une seule fois, sans ressusciter les recettes supprimées.
 
-Fêtes de fin d'année : 50 recettes « d-fe-… » (tools/lots/11-noel-fetes.txt : huîtres, foie gras, chapon, dinde, bûches, vin chaud…), toutes dans la collection « Fêtes & invités », réparties dans les quatre genres. Le pack compte 586 recettes.
+Fêtes de fin d'année : 50 recettes « d-fe-… » (tools/lots/11-noel-fetes.txt : huîtres, foie gras, chapon, dinde, bûches, vin chaud…), toutes dans la collection « Fêtes & invités », réparties dans les quatre genres. Le pack compte 1 065 recettes.
+
+Catalogue élargi : environ 480 recettes « d-x-… » (lots 13 à 21 de tools/lots : régions de France, Asie, Méditerranée et Amériques, végétarien, express, batch et congélation, enfants, pâtisserie, plats variés). Les téléphones déjà installés les reçoivent une seule fois au prochain lancement (migration `graillebien.pack.maj3`), sans toucher à vos recettes ni ressusciter celles que vous avez supprimées. Temps et quantités sont indicatifs : à relire en cuisinant.
 
 ## Synchro : coût en lectures Firebase
 
