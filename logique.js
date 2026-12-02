@@ -400,16 +400,21 @@
   }
 
   /** Mise à jour du pack pour les téléphones qui l'ont déjà : les recettes reclassées en « Apéritif »
-   *  changent de catégorie (si elles étaient encore en Entrée/Plat) et les nouveaux apéritifs (id « d-ap-… ») s'ajoutent. */
-  function migrerAperitifs(donnees, pack) {
+   *  changent de catégorie (si elles étaient encore en Entrée/Plat) et les nouveautés (ids « d-ap-… », « d-fe-… ») s'ajoutent.
+   *  Les anciennes recettes supprimées par l'utilisateur ne reviennent pas. */
+  function majPack(donnees, pack) {
     const noms = new Set(Object.values(donnees.recettes).map((r) => r.nom.trim().toLowerCase()));
     let n = 0;
     for (const brut of pack) {
-      if (!brut || brut.categorie !== "Apéritif" || typeof brut.id !== "string") continue;
+      if (!brut || typeof brut.id !== "string") continue;
       const ex = donnees.recettes[brut.id];
-      if (ex) { if (ex.categorie === "Entrée" || ex.categorie === "Plat") { ex.categorie = "Apéritif"; n++; } continue; }
+      if (ex) {
+        if (brut.categorie === "Apéritif" && (ex.categorie === "Entrée" || ex.categorie === "Plat")) { ex.categorie = "Apéritif"; n++; }
+        continue;
+      }
+      if (!/^d-(ap|fe)-/.test(brut.id)) continue;
       const r = nettoyerRecette(brut);
-      if (r && brut.id.startsWith("d-ap-") && !noms.has(r.nom.trim().toLowerCase())) { donnees.recettes[brut.id] = r; noms.add(r.nom.trim().toLowerCase()); n++; }
+      if (r && !noms.has(r.nom.trim().toLowerCase())) { donnees.recettes[brut.id] = r; noms.add(r.nom.trim().toLowerCase()); n++; }
     }
     return n;
   }
@@ -440,7 +445,7 @@
     return d;
   }
 
-  const API = { GENRES, genreDe, migrerAperitifs, COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+  const API = { GENRES, genreDe, majPack, COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
     convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;

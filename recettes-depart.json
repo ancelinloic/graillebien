@@ -28621,7 +28621,7 @@
    },
    {
     "nom": "Anchois",
-    "qte": 4,
+    "qte": 1,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -29734,5 +29734,2563 @@
    }
   ],
   "notes": "Couper les feuilles de brick en bandes.\nPoser une cuillerée de chèvre émietté, de miel et de menthe, plier en triangle.\nCuire 10 minutes à 200 °C, badigeonner d'un peu d'huile."
+ },
+ {
+  "id": "d-fe-foie-gras-toasts",
+  "nom": "Toasts de foie gras et chutney de figues",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 15,
+  "cuisson": 5,
+  "attente": 0,
+  "emoji": "🍞",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Foie gras",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pain d'épices",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Figues",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Confiture",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre balsamique",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Griller les tranches de pain d'épices et les couper en deux.\nCuire les figues coupées en dés avec la confiture et le vinaigre 5 minutes pour obtenir un chutney.\nPoser une lamelle de foie gras sur chaque toast, couvrir d'une cuillerée de chutney."
+ },
+ {
+  "id": "d-fe-huitres",
+  "nom": "Huîtres et mignonnette à l'échalote",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🦪",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Huîtres",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Vinaigre",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Ouvrir les huîtres ou les faire ouvrir par le poissonnier le jour même.\nMignonnette : mélanger les échalotes ciselées finement et le vinaigre.\nServir sur de la glace avec citron, pain de campagne tranché et beurre."
+ },
+ {
+  "id": "d-fe-verrines-avocat-saumon",
+  "nom": "Verrines avocat, saumon fumé et citron vert",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🥑",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Avocat",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Saumon fumé",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron vert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Écraser les avocats avec le jus du citron vert.\nRépartir dans des verrines, ajouter une couche de fromage frais mélangé à la ciboulette.\nCouvrir de lanières de saumon fumé, réfrigérer 1 heure."
+ },
+ {
+  "id": "d-fe-saint-jacques-celeri",
+  "nom": "Saint-Jacques poêlées et purée de céleri",
+  "categorie": "Entrée",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 25,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🐚",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Coquilles Saint-Jacques",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Céleri-rave",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Éplucher le céleri, le cuire 20 minutes dans le lait allongé d'eau.\nMixer avec la crème et la moitié du beurre pour obtenir une purée lisse.\nSaisir les noix de Saint-Jacques 1 minute et demie par face dans le reste de beurre.\nDresser sur la purée."
+ },
+ {
+  "id": "d-fe-veloute-chataignes",
+  "nom": "Velouté de châtaignes",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "🌰",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Marrons cuits",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Bouillon de volaille",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Faire fondre l'oignon émincé dans le beurre.\nAjouter les marrons et le bouillon dilué dans 600 ml d'eau, cuire 20 minutes.\nMixer avec la crème, rectifier l'assaisonnement."
+ },
+ {
+  "id": "d-fe-gambas-flambees",
+  "nom": "Gambas flambées au cognac",
+  "categorie": "Entrée",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 15,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🦐",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Gambas",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Cognac",
+    "qte": 4,
+    "unite": "cl",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Faire revenir l'échalote dans le beurre, ajouter les gambas et les saisir 3 minutes.\nVerser le cognac et flamber hors du feu.\nAjouter la crème, laisser réduire 3 minutes."
+ },
+ {
+  "id": "d-fe-mousse-foies-volaille",
+  "nom": "Mousse de foies de volaille au porto",
+  "categorie": "Apéritif",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 10,
+  "attente": 240,
+  "emoji": "🫕",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Foies de volaille",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Porto",
+    "qte": 50,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Cognac",
+    "qte": 2,
+    "unite": "cl",
+    "rayon": "Boissons"
+   }
+  ],
+  "notes": "Faire revenir les échalotes, puis les foies 5 minutes.\nDéglacer au porto et au cognac, laisser réduire.\nMixer avec le beurre mou, verser dans une terrine, réfrigérer 4 heures. Servir sur des toasts."
+ },
+ {
+  "id": "d-fe-tartare-saumon",
+  "nom": "Tartare de saumon à l'avocat",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 0,
+  "attente": 30,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pavés de saumon",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Avocat",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Citron vert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper le saumon très frais en petits dés.\nAjouter l'avocat en dés, l'échalote ciselée, le jus du citron vert, l'huile et la ciboulette.\nDresser à l'aide d'un emporte-pièce, réfrigérer 30 minutes."
+ },
+ {
+  "id": "d-fe-carpaccio-boeuf",
+  "nom": "Carpaccio de bœuf, roquette et parmesan",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Rôti de bœuf",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Parmesan",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Roquette",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Mettre le bœuf 1 heure au congélateur pour le trancher très finement.\nDisposer les tranches sur les assiettes, ajouter la roquette.\nArroser d'huile et de jus de citron, parsemer de copeaux de parmesan."
+ },
+ {
+  "id": "d-fe-salade-gesiers",
+  "nom": "Salade de gésiers confits et noix",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 5,
+  "attente": 0,
+  "emoji": "🥗",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Gésiers de canard confits",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Mâche",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Noix",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre balsamique",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Réchauffer les gésiers à la poêle 5 minutes.\nAssaisonner la mâche avec l'huile et le vinaigre.\nDresser avec les gésiers tièdes et les noix concassées."
+ },
+ {
+  "id": "d-fe-veloute-cepes",
+  "nom": "Velouté de champignons et de cèpes",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "🍄",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Champignons de Paris",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Cèpes",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Bouillon de légumes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Faire suer l'oignon dans le beurre, ajouter les champignons et les cèpes.\nVerser le bouillon dilué dans 500 ml d'eau, cuire 20 minutes.\nMixer avec la crème."
+ },
+ {
+  "id": "d-fe-bouchees-reine",
+  "nom": "Bouchées à la reine",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 30,
+  "cuisson": 35,
+  "attente": 0,
+  "emoji": "🥧",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Blancs de poulet",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Champignons de Paris",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Farine",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Cuire les poulets en dés avec les champignons émincés dans une poêle avec le beurre.\nSaupoudrer de farine, mouiller avec le vin blanc puis la crème, laisser épaissir.\nDécouper des disques dans la pâte, en évider la moitié pour former le couvercle, cuire 15 minutes à 200 °C.\nGarnir de la préparation."
+ },
+ {
+  "id": "d-fe-cocktail-crevettes",
+  "nom": "Cocktail de crevettes à l'avocat",
+  "categorie": "Entrée",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🍤",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Crevettes",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Avocat",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Mayonnaise",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ketchup",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Salade verte",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Mélanger la mayonnaise, le ketchup et le jus du citron.\nDisposer de la salade ciselée au fond de verrines, ajouter l'avocat en dés et les crevettes.\nNapper de sauce."
+ },
+ {
+  "id": "d-fe-mont-dor",
+  "nom": "Mont d'Or au four, pommes de terre et jambon cru",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 35,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Mont d'Or",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 50,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Jambon cru",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   }
+  ],
+  "notes": "Cuire les pommes de terre à l'eau 20 minutes.\nPiquer le Mont d'Or, y verser le vin blanc et glisser l'ail.\nEnfourner 25 minutes à 200 °C. Servir à la cuillère avec les pommes de terre et le jambon."
+ },
+ {
+  "id": "d-fe-chapon-marrons",
+  "nom": "Chapon rôti aux marrons",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 30,
+  "cuisson": 150,
+  "attente": 20,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Chapon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Marrons cuits",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Thym",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Badigeonner le chapon de beurre mou, saler, poivrer, glisser du thym à l'intérieur.\nDisposer dans un plat avec les oignons coupés en quartiers.\nCuire 2 h 30 à 180 °C en arrosant souvent avec le vin blanc.\nAjouter les marrons les 30 dernières minutes.\nLaisser reposer 20 minutes avant de découper."
+ },
+ {
+  "id": "d-fe-dinde-farcie",
+  "nom": "Dinde de Noël farcie aux marrons",
+  "categorie": "Plat",
+  "difficulte": 3,
+  "budget": 3,
+  "prep": 40,
+  "cuisson": 210,
+  "attente": 30,
+  "emoji": "🦃",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Dinde entière",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Chair à saucisse",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Marrons cuits",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Pain de mie",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Mélanger la chair à saucisse, les marrons émiettés, l'oignon revenu, le persil et le pain de mie trempé dans un peu de lait.\nFarcir la dinde, la fermer et la badigeonner de beurre.\nCuire 3 h 30 à 170 °C en arrosant avec le vin blanc.\nLaisser reposer 30 minutes sous du papier d'aluminium."
+ },
+ {
+  "id": "d-fe-poulet-farci-foie-gras",
+  "nom": "Poulet rôti farci au foie gras et aux champignons",
+  "categorie": "Plat",
+  "difficulte": 3,
+  "budget": 3,
+  "prep": 30,
+  "cuisson": 100,
+  "attente": 15,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Poulet entier",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Foie gras",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Champignons de Paris",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Faire revenir échalotes et champignons hachés dans un peu de beurre.\nMélanger avec le foie gras en petits dés, farcir le poulet.\nBadigeonner de beurre, cuire 1 h 40 à 180 °C.\nLaisser reposer 15 minutes."
+ },
+ {
+  "id": "d-fe-boeuf-wellington",
+  "nom": "Bœuf Wellington",
+  "categorie": "Plat",
+  "difficulte": 3,
+  "budget": 3,
+  "prep": 45,
+  "cuisson": 40,
+  "attente": 30,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Rôti de bœuf",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Champignons de Paris",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Jambon cru",
+    "qte": 6,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Saisir le rôti 2 minutes par face, le badigeonner de moutarde, laisser refroidir.\nHacher les champignons et les échalotes, les cuire jusqu'à évaporation de l'eau.\nÉtaler une pâte, poser le jambon cru, la duxelles, le bœuf. Refermer avec la seconde pâte, souder les bords, dorer à l'œuf.\nRéfrigérer 30 minutes puis cuire 40 minutes à 200 °C."
+ },
+ {
+  "id": "d-fe-filet-boeuf-cepes",
+  "nom": "Filet de bœuf, sauce aux cèpes",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 30,
+  "attente": 10,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Rôti de bœuf",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Cèpes",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Porto",
+    "qte": 50,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Saisir le rôti dans le beurre sur toutes ses faces, le cuire 25 minutes à 200 °C.\nFaire revenir les échalotes et les cèpes réhydratés, déglacer au porto.\nAjouter la crème, laisser réduire, servir avec le bœuf tranché."
+ },
+ {
+  "id": "d-fe-gigot-sept-heures",
+  "nom": "Gigot d'agneau de sept heures",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 420,
+  "attente": 0,
+  "emoji": "🍖",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "se congèle"
+  ],
+  "ingredients": [
+   {
+    "nom": "Gigot d'agneau",
+    "qte": 2000,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 300,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Carottes",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Thym",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Piquer le gigot de gousses d'ail, le poser dans une cocotte avec les carottes, les oignons et le thym.\nVerser le vin blanc, couvrir.\nCuire 7 heures à 120 °C. La viande se détache à la cuillère."
+ },
+ {
+  "id": "d-fe-carre-agneau-herbes",
+  "nom": "Côtes d'agneau en croûte d'herbes",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🍖",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Côtes d'agneau",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Faire dorer les côtes 2 minutes par face.\nLes badigeonner de moutarde, les enrober d'un mélange de chapelure, persil et ail hachés, beurre mou.\nCuire 15 minutes à 200 °C."
+ },
+ {
+  "id": "d-fe-saumon-croute",
+  "nom": "Saumon en croûte aux épinards",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 30,
+  "cuisson": 35,
+  "attente": 0,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pavés de saumon",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Épinards",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Faire tomber les épinards, les mélanger au fromage frais.\nÉtaler une pâte, poser la moitié des épinards, les pavés, le reste des épinards.\nRecouvrir de la seconde pâte, souder, dorer à l'œuf.\nCuire 35 minutes à 190 °C."
+ },
+ {
+  "id": "d-fe-cabillaud-noisettes",
+  "nom": "Filet de cabillaud en croûte de noisettes",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 15,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Filets de cabillaud",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Noisettes",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mixer grossièrement les noisettes avec la chapelure et le beurre mou.\nPoser les filets dans un plat, recouvrir de ce mélange, arroser de jus de citron.\nCuire 20 minutes à 190 °C."
+ },
+ {
+  "id": "d-fe-saint-jacques-gratinees",
+  "nom": "Coquilles Saint-Jacques gratinées",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 25,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🐚",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Coquilles Saint-Jacques",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Poireaux",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Faire fondre la fondue de poireaux, déglacer au vin blanc.\nPocher les noix 2 minutes, les poser sur les poireaux.\nNapper de crème, parsemer de gruyère et chapelure.\nGratiner 10 minutes à 220 °C."
+ },
+ {
+  "id": "d-fe-risotto-cepes",
+  "nom": "Risotto aux cèpes et au parmesan",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 3,
+  "prep": 15,
+  "cuisson": 30,
+  "attente": 0,
+  "emoji": "🍚",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Riz à risotto",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cèpes",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Champignons de Paris",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Parmesan",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Vin blanc",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Bouillon de légumes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Faire revenir l'oignon, ajouter le riz et le nacrer 2 minutes.\nDéglacer au vin blanc, ajouter le bouillon chaud louche par louche pendant 20 minutes.\nPoêler les champignons et les cèpes, les incorporer avec le parmesan en fin de cuisson."
+ },
+ {
+  "id": "d-fe-fondue-bourguignonne",
+  "nom": "Fondue bourguignonne",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 20,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🫕",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Rôti de bœuf",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Huile",
+    "qte": 30,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mayonnaise",
+    "qte": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cornichons",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ketchup",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper la viande en cubes de 2 cm.\nChauffer l'huile dans le caquelon.\nFaire cuire les cubes de viande à la table, au gré de chacun.\nServir avec des pommes de terre vapeur et un assortiment de sauces et de cornichons."
+ },
+ {
+  "id": "d-fe-ballotins-poulet",
+  "nom": "Ballotins de poulet au jambon cru et au fromage frais",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 25,
+  "cuisson": 30,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Blancs de poulet",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Jambon cru",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Échalotes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Ouvrir les blancs en deux, garnir de fromage frais et d'échalote, rouler.\nEnvelopper de jambon cru, maintenir avec de la ficelle.\nFaire dorer dans le beurre, cuire 25 minutes à 180 °C. Napper de crème chaude."
+ },
+ {
+  "id": "d-fe-filet-mignon-croute",
+  "nom": "Filet mignon en croûte",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 25,
+  "cuisson": 40,
+  "attente": 10,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Filet mignon de porc",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Saisir les filets 2 minutes par face, les badigeonner de moutarde.\nLes envelopper de jambon puis de pâte, souder, dorer à l'œuf.\nCuire 40 minutes à 190 °C, laisser reposer 10 minutes."
+ },
+ {
+  "id": "d-fe-pommes-terre-duchesse",
+  "nom": "Pommes de terre duchesse",
+  "categorie": "Accompagnement",
+  "difficulte": 2,
+  "budget": 1,
+  "prep": 30,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🥔",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes de terre",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Muscade",
+    "qte": 1,
+    "unite": "pincée",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Cuire les pommes de terre à l'eau, les écraser en purée sèche.\nAjouter beurre, œufs et muscade.\nDresser en rosaces à la poche à douille, cuire 20 minutes à 200 °C."
+ },
+ {
+  "id": "d-fe-puree-marrons",
+  "nom": "Purée de marrons",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🌰",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Marrons cuits",
+    "qte": 500,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Muscade",
+    "qte": 1,
+    "unite": "pincée",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Chauffer les marrons dans le lait 15 minutes.\nMixer avec le beurre et la muscade.\nServir avec les volailles et les gibiers."
+ },
+ {
+  "id": "d-fe-fagots-haricots",
+  "nom": "Fagots de haricots verts au lard",
+  "categorie": "Accompagnement",
+  "difficulte": 2,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🫛",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Haricots verts",
+    "qte": 600,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Poitrine fumée",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Cuire les haricots 8 minutes à l'eau bouillante et les rafraîchir.\nFormer des fagots, les entourer d'une tranche de poitrine fumée.\nDisposer dans un plat avec l'ail et le beurre, cuire 12 minutes à 200 °C."
+ },
+ {
+  "id": "d-fe-endives-braisees",
+  "nom": "Endives braisées à l'orange",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 35,
+  "attente": 0,
+  "emoji": "🥬",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Endives",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Jus d'orange",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Faire dorer les endives dans le beurre.\nAjouter le sucre et le jus d'orange, couvrir.\nCuire 30 minutes à feu doux."
+ },
+ {
+  "id": "d-fe-gratin-celeri-panais",
+  "nom": "Gratin de céleri-rave et de panais",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 45,
+  "attente": 0,
+  "emoji": "🥣",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Céleri-rave",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Panais",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Muscade",
+    "qte": 1,
+    "unite": "pincée",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Éplucher et trancher finement les légumes.\nDisposer en couches dans un plat, verser la crème et la muscade, parsemer de gruyère.\nCuire 45 minutes à 180 °C."
+ },
+ {
+  "id": "d-fe-hasselback",
+  "nom": "Pommes de terre Hasselback",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 50,
+  "attente": 0,
+  "emoji": "🥔",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes de terre",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Thym",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Entailler les pommes de terre en fines tranches sans les couper entièrement.\nBadigeonner de beurre à l'ail et au thym.\nCuire 50 minutes à 200 °C en arrosant."
+ },
+ {
+  "id": "d-fe-tarte-poires-roquefort",
+  "nom": "Tarte fine aux poires et au roquefort",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "🍐",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Poires",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Roquefort",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Noix",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Étaler la pâte, la piquer.\nDisposer les poires en lamelles, le roquefort émietté et les noix.\nCuire 25 minutes à 200 °C, napper de miel à la sortie."
+ },
+ {
+  "id": "d-fe-buche-chocolat",
+  "nom": "Bûche roulée au chocolat",
+  "categorie": "Dessert",
+  "difficulte": 3,
+  "budget": 2,
+  "prep": 45,
+  "cuisson": 10,
+  "attente": 240,
+  "emoji": "🎄",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Œufs",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cacao en poudre",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 300,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Fouetter jaunes et sucre jusqu'à blanchiment, ajouter farine et cacao, incorporer les blancs montés en neige.\nÉtaler sur une plaque, cuire 10 minutes à 200 °C, rouler dans un torchon humide.\nGanache : chauffer la crème, verser sur le chocolat, ajouter le beurre.\nDérouler, garnir d'un peu de ganache, rouler à nouveau, couvrir du reste. Réfrigérer 4 heures."
+ },
+ {
+  "id": "d-fe-buche-marrons",
+  "nom": "Bûche à la crème de marrons",
+  "categorie": "Dessert",
+  "difficulte": 3,
+  "budget": 2,
+  "prep": 45,
+  "cuisson": 10,
+  "attente": 240,
+  "emoji": "🎄",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Œufs",
+    "qte": 5,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Crème de marrons",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mascarpone",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Réaliser un biscuit roulé (œufs, sucre, farine), cuire 10 minutes à 200 °C.\nMélanger la crème de marrons et le mascarpone.\nGarnir le biscuit refroidi, rouler, couvrir de chocolat fondu. Réfrigérer 4 heures."
+ },
+ {
+  "id": "d-fe-buche-glacee",
+  "nom": "Bûche glacée vanille-framboise",
+  "categorie": "Dessert",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 30,
+  "cuisson": 0,
+  "attente": 360,
+  "emoji": "🍦",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Glace vanille",
+    "qte": 1000,
+    "unite": "ml",
+    "rayon": "Surgelés"
+   },
+   {
+    "nom": "Framboises",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Meringues",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Biscuits à la cuillère",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Chantilly",
+    "qte": 200,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Tapisser un moule à cake de film, garnir de biscuits à la cuillère.\nAlterner glace ramollie, framboises et meringues émiettées.\nCongeler 6 heures, démouler, décorer de chantilly."
+ },
+ {
+  "id": "d-fe-pavlova",
+  "nom": "Pavlova aux fruits rouges",
+  "categorie": "Dessert",
+  "difficulte": 3,
+  "budget": 2,
+  "prep": 30,
+  "cuisson": 90,
+  "attente": 120,
+  "emoji": "🍓",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Œufs",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 300,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Fruits rouges surgelés",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Surgelés"
+   }
+  ],
+  "notes": "Monter les blancs en neige, ajouter le sucre peu à peu, puis maïzena et vinaigre.\nDresser un nid sur la plaque, cuire 1 h 30 à 100 °C, laisser refroidir dans le four.\nGarnir de crème fouettée et de fruits rouges."
+ },
+ {
+  "id": "d-fe-verrines-marrons-speculoos",
+  "nom": "Verrines crème de marrons et spéculoos",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 120,
+  "emoji": "🥄",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Crème de marrons",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mascarpone",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Spéculoos",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Chantilly",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Émietter les spéculoos au fond de verrines.\nMélanger la crème de marrons et le mascarpone, répartir.\nCouvrir de chantilly, réfrigérer 2 heures."
+ },
+ {
+  "id": "d-fe-tarte-chocolat-caramel",
+  "nom": "Tarte au chocolat et au caramel",
+  "categorie": "Dessert",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 25,
+  "attente": 120,
+  "emoji": "🍫",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte sablée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 300,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Caramel liquide",
+    "qte": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Cuire la pâte à blanc 15 minutes à 180 °C.\nVerser le caramel au fond.\nVerser par-dessus la ganache (crème chaude sur le chocolat). Réfrigérer 2 heures."
+ },
+ {
+  "id": "d-fe-pyramide-choux",
+  "nom": "Pyramide de choux à la crème",
+  "categorie": "Dessert",
+  "difficulte": 3,
+  "budget": 2,
+  "prep": 60,
+  "cuisson": 30,
+  "attente": 120,
+  "emoji": "🎄",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Farine",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 500,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Extrait de vanille",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Pâte à choux : porter 250 ml d'eau avec le beurre à ébullition, ajouter la farine, dessécher, incorporer les œufs.\nDresser en petits choux, cuire 25 minutes à 190 °C.\nCrème pâtissière : cuire lait, 100 g de sucre, maïzena et vanille. Garnir les choux.\nCaramel : cuire 150 g de sucre, tremper les choux, monter en pyramide."
+ },
+ {
+  "id": "d-fe-pain-epices",
+  "nom": "Pain d'épices maison",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 45,
+  "attente": 0,
+  "emoji": "🍞",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Farine",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 8,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Levure chimique",
+    "qte": 1,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mélange 4 épices",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre roux",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Chauffer le miel avec le lait et le sucre.\nAjouter farine, levure, épices et œuf.\nCuire 45 minutes à 160 °C dans un moule à cake."
+ },
+ {
+  "id": "d-fe-sables-noel",
+  "nom": "Sablés de Noël à la cannelle",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 12,
+  "attente": 60,
+  "emoji": "⭐",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Farine",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 125,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Mélanger beurre mou, sucre, cannelle, œuf puis farine.\nRéfrigérer 1 heure, étaler, découper à l'emporte-pièce.\nCuire 12 minutes à 170 °C."
+ },
+ {
+  "id": "d-fe-clementines-roties",
+  "nom": "Clémentines rôties au miel et à la cannelle",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🍊",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Clémentines",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Miel",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Peler les clémentines, les disposer dans un plat.\nArroser de miel, parsemer de cannelle, ajouter le beurre.\nRôtir 15 minutes à 180 °C."
+ },
+ {
+  "id": "d-fe-salade-agrumes",
+  "nom": "Salade d'agrumes à la grenade et à la menthe",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🍊",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Orange",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Clémentines",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Grenade",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Menthe",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Peler les agrumes à vif, les couper en rondelles.\nAjouter les grains de grenade, le sucre et la menthe ciselée.\nRéfrigérer 1 heure."
+ },
+ {
+  "id": "d-fe-vin-chaud",
+  "nom": "Vin chaud",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🍷",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Vin rouge",
+    "qte": 750,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Orange",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Clous de girofle",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Anis étoilé",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Chauffer le vin avec le sucre, les oranges en rondelles et les épices.\nLaisser infuser 20 minutes à feu très doux, sans bouillir.\nServir chaud."
+ },
+ {
+  "id": "d-fe-chocolat-chaud",
+  "nom": "Chocolat chaud onctueux",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "☕",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Lait",
+    "qte": 1000,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Chauffer le lait avec le sucre.\nHors du feu, ajouter le chocolat en morceaux et la cannelle, mélanger jusqu'à lisse.\nServir très chaud."
+ },
+ {
+  "id": "d-fe-kir-royal",
+  "nom": "Kir royal",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 2,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🥂",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Champagne",
+    "qte": 600,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Crème de cassis",
+    "qte": 6,
+    "unite": "cl",
+    "rayon": "Boissons"
+   }
+  ],
+  "notes": "Verser 1 cl de crème de cassis au fond de chaque flûte.\nCompléter avec du champagne bien frais."
+ },
+ {
+  "id": "d-fe-cake-marrons-chocolat",
+  "nom": "Cake aux marrons et au chocolat",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 45,
+  "attente": 0,
+  "emoji": "🌰",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "enfants",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Crème de marrons",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Levure chimique",
+    "qte": 1,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Fondre le chocolat avec le beurre.\nMélanger avec la crème de marrons, les œufs, la farine et la levure.\nCuire 45 minutes à 170 °C."
  }
 ]

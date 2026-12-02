@@ -141,7 +141,7 @@ test2("pack : pas de nom en double (accents et casse ignorés), temps et niveaux
   assert2.strictEqual(new Set(pack.map((r) => r.id)).size, pack.length);
   for (const r of pack) {
     assert2.ok([1, 2, 3].includes(r.difficulte) && [1, 2, 3].includes(r.budget), r.nom);
-    assert2.ok(r.prep > 0 && r.prep <= 60 && r.cuisson >= 0 && r.cuisson <= 300, r.nom);
+    assert2.ok(r.prep > 0 && r.prep <= 60 && r.cuisson >= 0 && r.cuisson <= 480, r.nom);
     assert2.ok(r.emoji && r.ingredients.length >= 2, r.nom);
   }
 });
@@ -250,11 +250,13 @@ test("catégories maîtresses et migration du pack vers « Apéritif »", () => 
     { ...base, id: "d-ap-guacamole", nom: "Guacamole", categorie: "Apéritif" },
     { ...base, id: "d-ancienne-recette-supprimee", nom: "Supprimée", categorie: "Apéritif" },
     { ...base, id: "d-tarte", nom: "Tarte", categorie: "Plat" },
+    { ...base, id: "d-fe-buche", nom: "Bûche", categorie: "Dessert" },
   ];
-  assert.equal(L.migrerAperitifs(d, pack), 2);
+  assert.equal(L.majPack(d, pack), 3);
+  assert.equal(d.recettes["d-fe-buche"].categorie, "Dessert");
   assert.equal(d.recettes["d-gougeres"].categorie, "Apéritif");
   assert.equal(d.recettes["d-ap-guacamole"].categorie, "Apéritif");
   assert.equal(d.recettes["d-ancienne-recette-supprimee"], undefined); // une recette supprimée par l'utilisateur ne revient pas
   assert.equal(d.recettes["d-tarte"].categorie, "Plat");
-  assert.equal(L.migrerAperitifs(d, pack), 0);
+  assert.equal(L.majPack(d, pack), 0);
 });

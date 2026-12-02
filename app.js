@@ -35,14 +35,14 @@
     if (ancien && !donnees.batch.items.length) { donnees.batch = L.nettoyerBatch(ancien); ecrireLocal(); }
     localStorage.removeItem(CLE_BATCH);
   } catch (e) {}
-  (async () => { // une seule fois : met le pack de départ à jour (catégorie « Apéritif » + nouveaux apéritifs)
+  (async () => { // une seule fois par version : met le pack de départ à jour (apéritifs, recettes de fêtes…)
     try {
-      if (localStorage.getItem("graillebien.pack.aperitifs")) return;
+      if (localStorage.getItem("graillebien.pack.maj2")) return;
       if (Object.keys(donnees.recettes).some((id) => id.startsWith("d-"))) {
         const r = await fetch("recettes-depart.json"); if (!r.ok) return;
-        if (L.migrerAperitifs(donnees, await r.json())) { sauver(); rendre(); }
+        if (L.majPack(donnees, await r.json())) { sauver(); rendre(); }
       }
-      localStorage.setItem("graillebien.pack.aperitifs", "1");
+      localStorage.setItem("graillebien.pack.maj2", "1");
     } catch (e) {}
   })();
   const sync = Sync.creer({
