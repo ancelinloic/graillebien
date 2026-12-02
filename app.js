@@ -69,7 +69,7 @@
     minuteur = setTimeout(lancerSync, 1500);
   }
   async function lancerSync(manuel) {
-    const r = await sync.synchroniser();
+    const r = await sync.synchroniser(manuel === true);
     if (manuel === true) {
       if (r.ok) toast(r.change ? "Synchronisé : des modifications sont arrivées." : "Synchronisé.");
       else toast(r.erreur || "Synchronisation impossible.");

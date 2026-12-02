@@ -135,20 +135,35 @@
       return r.idToken;
     }
 
-    async function lister(code, tk) {
-      const res = new Map();
+    const lire = (doc, res) => {
+      const fl = doc.fields || {};
+      const cle = fl.cle && fl.cle.stringValue;
+      if (!cle) return;
+      let valeur = null;
+      try { valeur = fl.json && fl.json.stringValue ? JSON.parse(fl.json.stringValue) : null; } catch (_) {}
+      res.map.set(cle, { maj: Number((fl.maj && fl.maj.integerValue) || 0), supprime: !!(fl.supprime && fl.supprime.booleanValue), valeur });
+      const srv = fl.srv && fl.srv.timestampValue;
+      if (srv && (!res.curseur || Date.parse(srv) > Date.parse(res.curseur))) res.curseur = srv;
+    };
+
+    /** Lecture complète (toute la collection) ou, si `depuis` est donné, seulement les éléments écrits depuis
+     *  (date serveur « srv ») : coûte une lecture par élément renvoyé au lieu de toute la collection. */
+    async function lister(code, tk, depuis) {
+      const res = { map: new Map(), curseur: "" };
+      if (depuis) {
+        const r = await http(`${URL_FS}/v1/${RACINE}/familles/${code}:runQuery`, { method: "POST",
+          headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" },
+          body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "items" }],
+            where: { fieldFilter: { field: { fieldPath: "srv" }, op: "GREATER_THAN", value: { timestampValue: depuis } } },
+            orderBy: [{ field: { fieldPath: "srv" }, direction: "ASCENDING" }] } }) });
+        for (const x of r || []) if (x.document) lire(x.document, res);
+        return res;
+      }
       let page = "";
       do {
         const r = await http(`${URL_FS}/v1/${RACINE}/familles/${code}/items?pageSize=300${page ? "&pageToken=" + encodeURIComponent(page) : ""}`,
           { headers: { Authorization: "Bearer " + tk } });
-        for (const doc of r.documents || []) {
-          const fl = doc.fields || {};
-          const cle = fl.cle && fl.cle.stringValue;
-          if (!cle) continue;
-          let valeur = null;
-          try { valeur = fl.json && fl.json.stringValue ? JSON.parse(fl.json.stringValue) : null; } catch (_) {}
-          res.set(cle, { maj: Number((fl.maj && fl.maj.integerValue) || 0), supprime: !!(fl.supprime && fl.supprime.booleanValue), valeur });
-        }
+        for (const doc of r.documents || []) lire(doc, res);
         page = r.nextPageToken || "";
       } while (page);
       return res;
@@ -159,18 +174,25 @@
         const writes = lots.slice(i, i + 400).map(([cle, m, valeur]) => ({
           update: { name: `${RACINE}/familles/${code}/items/${idDoc(cle)}`, fields: {
             cle: { stringValue: cle }, maj: { integerValue: String(m.maj) }, supprime: { booleanValue: !!m.supprime },
-            json: { stringValue: m.supprime ? "" : JSON.stringify(valeur) } } } }));
+            json: { stringValue: m.supprime ? "" : JSON.stringify(valeur) } } },
+          updateTransforms: [{ fieldPath: "srv", setToServerValue: "REQUEST_TIME" }] }));
         await http(`${URL_FS}/v1/${RACINE}:commit`, { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ writes }) });
       }
     }
 
-    async function cycle() {
+    const DOUZE_HEURES = 12 * 3600 * 1000;
+    async function cycle(complet) {
       const code = normaliserCode(etat().code);
       const tk = await jeton();
       const d = o.lireDonnees();
       const meta = etat().meta || {};
       scanner(d, meta, maintenant());
-      const distant = await lister(code, tk);
+      const e0 = etat();
+      // Lecture légère (éléments modifiés depuis la dernière fois) ; lecture complète au premier passage,
+      // sur demande, et au moins toutes les 12 h pour rattraper d'éventuels oublis (anciennes versions, horloges).
+      const lecteComplete = complet || !e0.curseur || !e0.completLe || maintenant() - e0.completLe > DOUZE_HEURES;
+      const lu = await lister(code, tk, lecteComplete ? "" : e0.curseur);
+      const distant = lu.map;
       let change = false;
       for (const [cle, r] of distant) {
         const m = meta[cle];
@@ -191,23 +213,28 @@
       }
       await envoyer(code, tk, lots);
       for (const [cle] of lots) meta[cle].dirty = false;
-      maj((e) => { e.meta = meta; e.derniere = maintenant(); e.erreur = null; });
+      maj((e) => {
+        e.meta = meta; e.derniere = maintenant(); e.erreur = null;
+        e.curseur = lu.curseur || (lecteComplete ? new Date(maintenant() - 120000).toISOString() : e.curseur);
+        if (lecteComplete) e.completLe = maintenant();
+      });
       o.ecrireDonnees(d, change);
       return { ok: true, change, envoyes: lots.length };
     }
 
     function message(e) {
+      if (e.statut === 429) return "Quota gratuit Firebase dépassé pour aujourd'hui : la synchro reprendra d'elle-même (remise à zéro vers 9 h).";
       if (e.statut === 401 || e.statut === 403) return "Accès refusé : vérifiez les règles Firestore et l'authentification anonyme.";
       if (e.statut === 400 || e.statut === 404) return "Configuration Firebase invalide (clé ou projet).";
       return "Pas de connexion : synchronisation reportée.";
     }
 
     /** Une synchronisation à la fois ; les appels simultanés partagent le même cycle. */
-    function synchroniser() {
+    function synchroniser(complet) {
       if (!configure) return Promise.resolve({ ok: false, raison: "non-configuree" });
       if (!codeValide(etat().code)) return Promise.resolve({ ok: false, raison: "pas-de-code" });
       if (!enCours) {
-        enCours = cycle().catch((e) => {
+        enCours = cycle(complet === true).catch((e) => {
           maj((s) => { s.erreur = message(e); });
           return { ok: false, raison: "erreur", erreur: message(e) };
         }).finally(() => { enCours = null; });
@@ -224,8 +251,8 @@
     return {
       configure, synchroniser, noter,
       etat: () => ({ ...etat(), configure }),
-      definirCode(code) { maj((e) => { e.code = normaliserCode(code); e.meta = {}; e.erreur = null; e.derniere = null; }); },
-      desactiver() { maj((e) => { e.code = ""; e.meta = {}; e.erreur = null; e.derniere = null; }); },
+      definirCode(code) { maj((e) => { e.code = normaliserCode(code); e.meta = {}; e.erreur = null; e.derniere = null; e.curseur = null; e.completLe = null; }); },
+      desactiver() { maj((e) => { e.code = ""; e.meta = {}; e.erreur = null; e.derniere = null; e.curseur = null; e.completLe = null; }); },
     };
   }
 

@@ -203,3 +203,55 @@ test("la session de batch cooking se synchronise (recettes, cases cochées, éta
   await b.sync.synchroniser();
   assert.deepStrictEqual(b.donnees.batch, L.batchVide());
 });
+
+test("lecture légère : une fois à jour, la synchro ne relit plus toute la collection", async () => {
+  const faux = creerFaux(), h = { t: 1000 };
+  const a = telephone(faux, h), b = telephone(faux, h);
+  a.modifier((d) => { for (let i = 0; i < 300; i++) d.recettes["r" + i] = L.nettoyerRecette({ ...gratin(), nom: "Recette " + i }); });
+  await a.sync.synchroniser(); h.t += 5000;
+  await b.sync.synchroniser(); // premier passage : lecture complète
+  assert.equal(Object.keys(b.donnees.recettes).length, 300);
+  faux.stats.lus = 0; faux.stats.list = 0;
+  for (let i = 0; i < 10; i++) { h.t += 30000; await a.sync.synchroniser(); await b.sync.synchroniser(); }
+  assert.equal(faux.stats.list, 0, "plus aucune lecture complète");
+  assert.ok(faux.stats.lus <= 300, `lectures après stabilisation : ${faux.stats.lus}`); // seulement les éléments écrits par A au tout début, relus une fois
+  // une modification de B arrive chez A en ne lisant que cet élément
+  faux.stats.lus = 0; h.t += 5000;
+  b.modifier((d) => { d.recettes.r7.nom = "Renommée"; });
+  await b.sync.synchroniser(); h.t += 5000; faux.stats.lus = 0;
+  await a.sync.synchroniser();
+  assert.equal(a.donnees.recettes.r7.nom, "Renommée");
+  assert.ok(faux.stats.lus <= 2, `lectures : ${faux.stats.lus}`);
+});
+
+test("modification faite hors ligne puis envoyée tard : l'autre téléphone la reçoit quand même", async () => {
+  const faux = creerFaux(), h = { t: 1000 };
+  const a = telephone(faux, h), b = telephone(faux, h);
+  a.modifier((d) => { d.recettes.g1 = L.nettoyerRecette(gratin()); });
+  await a.sync.synchroniser(); h.t += 5000; await b.sync.synchroniser();
+  b.modifier((d) => { d.recettes.g1.nom = "Gratin du dimanche"; }); // B hors ligne : date de modification ancienne
+  h.t += 3 * 3600 * 1000;
+  a.modifier((d) => { d.recettes.g2 = L.nettoyerRecette({ ...gratin(), nom: "Autre" }); });
+  await a.sync.synchroniser(); h.t += 5000; await a.sync.synchroniser();
+  await b.sync.synchroniser(); // B revient en ligne et envoie sa modification ancienne
+  await a.sync.synchroniser();
+  assert.equal(a.donnees.recettes.g1.nom, "Gratin du dimanche");
+});
+
+test("synchro manuelle = lecture complète ; quota dépassé : message clair et données intactes", async () => {
+  const faux = creerFaux(), h = { t: 1000 };
+  const a = telephone(faux, h);
+  a.modifier((d) => { d.recettes.g1 = L.nettoyerRecette(gratin()); });
+  await a.sync.synchroniser();
+  faux.stats.list = 0;
+  await a.sync.synchroniser(true);
+  assert.ok(faux.stats.list > 0);
+  faux.stats.quota = true; h.t += 5000;
+  a.modifier((d) => { d.recettes.g1.nom = "X"; });
+  const r = await a.sync.synchroniser();
+  assert.equal(r.ok, false);
+  assert.match(r.erreur, /Quota gratuit Firebase/);
+  assert.equal(a.donnees.recettes.g1.nom, "X");
+  faux.stats.quota = false; h.t += 5000;
+  assert.equal((await a.sync.synchroniser()).ok, true);
+});
