@@ -6,7 +6,7 @@
 
   // ---------- stockage ----------
   const CLE_BATCH = "graillebien.batch.v1"; // ancien stockage local de la session de batch (migré vers les données synchronisées)
-  const etatListe = () => ({ recherche: "", filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, ouvert: false });
+  const etatListe = () => ({ collection: "tout", recherche: "", filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, ouvert: false });
   const CLE_RECENTS = "graillebien.recents.v1"; // recettes récemment choisies : enregistrées sur ce téléphone seulement
   let donnees = charger();
   function charger() {
@@ -273,7 +273,7 @@
 
   // ----- recettes -----
   function nouvelleRecette() {
-    return { id: null, nom: "", emoji: "", image: "", categorie: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
+    return { id: null, nom: "", emoji: "", image: "", categorie: "", cuisine: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
   }
   function vueRecettes() {
     return etat.edition ? vueEditeur() : etat.aCreer ? vueACreer() : vueListeRecettes();
@@ -330,10 +330,11 @@
     const compte = h("p", { class: "aide compte" });
     const f = st.filtres;
     const nbFiltres = () => [f.categorie, f.difficulteMax, f.budgetMax, f.tempsMax].filter(Boolean).length + f.tags.length;
+    const toutesCollections = L.compterCollections(recettesTriees());
     const remplir = () => {
       liste.replaceChildren();
       const toutes = recettesTriees();
-      const items = L.filtrerRecettes(toutes, { ...f, q: st.recherche });
+      const items = L.filtrerRecettes(toutes, { ...f, q: st.recherche, collection: st.collection });
       compte.textContent = toutes.length ? `${items.length} recette${items.length > 1 ? "s" : ""} sur ${toutes.length}` : "";
       const saisie = st.recherche.trim();
       if (!items.length) {
@@ -362,20 +363,39 @@
           onclick: () => { f.tags = f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t]; b.classList.toggle("actif"); b.setAttribute("aria-pressed", String(f.tags.includes(t))); remplir(); majBouton(); } }, t);
         return b;
       })),
-      h("button", { class: "bouton secondaire petit", onclick: () => { Object.assign(f, { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }); rendre(); } }, "Tout réinitialiser"));
+      h("button", { class: "bouton secondaire petit", onclick: () => { Object.assign(f, { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }); st.collection = "tout"; rendre(); } }, "Tout réinitialiser"));
     const bouton = h("button", { class: "bouton secondaire petit", onclick: () => { st.ouvert = !st.ouvert; panneau.hidden = !st.ouvert; } });
     const majBouton = () => { bouton.textContent = nbFiltres() ? `Filtres (${nbFiltres()})` : "Filtres"; };
     majBouton();
     const champ = h("input", { type: "search", placeholder: "Rechercher (nom ou ingrédient)", value: st.recherche, "aria-label": "Rechercher une recette",
       oninput: (e) => { st.recherche = e.target.value; remplir(); } });
+    // onglets de collections (défilement horizontal) + bouton « Surprends-moi »
+    const onglets = h("div", { class: "collections", role: "tablist" });
+    const dessinerOnglets = () => {
+      onglets.replaceChildren(...toutesCollections.map((c) => h("button", { class: "coll" + (st.collection === c.id ? " actif" : ""), role: "tab", "aria-selected": String(st.collection === c.id),
+        onclick: () => { st.collection = c.id; dessinerOnglets(); remplir(); onglets.querySelector(".actif").scrollIntoView({ inline: "center", block: "nearest" }); } },
+        h("span", { "aria-hidden": "true" }, c.emoji), " " + c.nom, h("small", {}, String(c.n)))));
+    };
+    dessinerOnglets();
+    const surprise = h("button", { class: "bouton secondaire petit surprise-btn", onclick: () => {
+      const cartes = [...liste.querySelectorAll(".carte")];
+      if (!cartes.length) { toast("Rien à tirer au sort ici."); return; }
+      const c = cartes[Math.floor(Math.random() * cartes.length)];
+      liste.querySelectorAll(".surprise").forEach((x) => x.classList.remove("surprise"));
+      const item = c.closest(".item-choix") || c;
+      item.classList.add("surprise");
+      item.scrollIntoView({ block: "center", behavior: "smooth" });
+      toast("🎲 Et si on tentait : " + (c.querySelector("strong") || {}).textContent + " ?");
+      if (c.closest(".item-choix") && c.getAttribute("aria-expanded") === "false") c.click();
+    } }, "🎲 Surprends-moi");
     remplir();
-    return { haut: h("div", {}, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte, liste };
+    return { haut: h("div", {}, onglets, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte: h("div", { class: "ligne-compte" }, compte, surprise), liste };
   }
 
   function vueListeRecettes() {
     const st = etat.liste;
     const { haut, compte, liste } = blocListe(st, {
-      clic: (id, r) => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); },
+      clic: (id, r) => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", cuisine: r.cuisine || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); },
       vide: (saisie) => saisie ? [
         h("button", { class: "bouton", onclick: () => {
           const neuf = L.ajouterACreer(donnees, saisie);
@@ -490,6 +510,8 @@
     const sel = (cle, options) => h("select", { onchange: (ev) => (e[cle] = parseInt(ev.target.value, 10) || 0) },
       ...options.map((t, i) => h("option", { value: i, selected: (e[cle] || 0) === i }, t || "—")));
     const minutes = (cle) => h("input", { type: "number", min: 0, max: 1440, inputmode: "numeric", value: e[cle] || "", placeholder: "0", oninput: (ev) => (e[cle] = ev.target.value) });
+    const cuisine = h("select", { onchange: (ev) => (e.cuisine = ev.target.value) },
+      ...[["", "Automatique"], ...L.ORIGINES.map(([id, nom]) => [id, nom])].map(([v, t]) => h("option", { value: v, selected: (e.cuisine || "") === v }, t)));
     const categorie = h("select", { onchange: (ev) => (e.categorie = ev.target.value) },
       ...[["", "—"], ...L.CATEGORIES.map((c) => [c, c])].map(([v, t]) => h("option", { value: v, selected: e.categorie === v }, t)));
     const puces = h("div", { class: "puces" }, ...L.ETIQUETTES.map((t) => {
@@ -524,6 +546,7 @@
       h("label", {}, "Quantités données pour (personnes)", portions),
       h("div", { class: "grille2" },
         h("label", {}, "Type", categorie),
+        h("label", {}, "Cuisine", cuisine),
         h("label", {}, "Difficulté", sel("difficulte", NIV_DIFF)),
         h("label", {}, "Budget", sel("budget", ["", "€ économique", "€€ moyen", "€€€ élevé"])),
         h("label", {}, "Préparation (min)", minutes("prep")),
@@ -542,7 +565,7 @@
     const e = etat.edition;
     if (!e.nom.trim()) { toast("Donnez un nom à la recette."); return; }
     const id = e.id || L.nouvelId();
-    donnees.recettes[id] = L.nettoyerRecette({ nom: e.nom.trim(), emoji: e.emoji, image: e.image, categorie: e.categorie, difficulte: e.difficulte, budget: e.budget, prep: e.prep, cuisson: e.cuisson, attente: e.attente, tags: e.tags, portions: Math.max(1, parseInt(e.portions, 10) || 4), notes: e.notes.trim(), ingredients: e.ingredients });
+    donnees.recettes[id] = L.nettoyerRecette({ nom: e.nom.trim(), emoji: e.emoji, image: e.image, categorie: e.categorie, cuisine: e.cuisine, difficulte: e.difficulte, budget: e.budget, prep: e.prep, cuisson: e.cuisson, attente: e.attente, tags: e.tags, portions: Math.max(1, parseInt(e.portions, 10) || 4), notes: e.notes.trim(), ingredients: e.ingredients });
     sauver(); etat.edition = null; toast("Recette enregistrée."); rendre();
   }
   function supprimerRecette() {

@@ -278,6 +278,7 @@
       emoji: typeof r.emoji === "string" ? r.emoji.slice(0, 8) : "",
       image: typeof r.image === "string" && /^data:image\/jpeg;base64,/.test(r.image) && r.image.length < 300000 ? r.image : "",
       categorie: CATEGORIES.includes(r.categorie) ? r.categorie : "",
+      ...(ORIGINES.some(([id]) => id === r.cuisine) ? { cuisine: r.cuisine } : {}),
       difficulte: niv(r.difficulte),
       budget: niv(r.budget),
       prep: min(r.prep), cuisson: min(r.cuisson), attente: min(r.attente),
@@ -310,9 +311,58 @@
   function tempsTotal(r) { return (r.prep || 0) + (r.cuisson || 0); }
 
   /** Filtre : f = {q, categorie, difficulteMax, budgetMax, tempsMax, tags[]} ; critères vides = ignorés. */
+
+  // ---- Collections (rangement des recettes par « genre ») ----
+  const ORIGINES = [
+    ["fr", "France"], ["it", "Italie"], ["asie", "Asie"], ["orient", "Orient & Méditerranée"], ["ameriques", "Amériques"], ["europe", "Europe & Royaume-Uni"],
+  ];
+  // Origine devinée d'après le nom (sans accent) ; ce qui n'est pas reconnu est classé « France ».
+  const REGLES_ORIGINE = [
+    ["it", /pates (alla|all |al )|carbonara|bolognaise|lasagne|cannelloni|spaghetti|risotto|gnocchi|pizza|calzone|tiramisu|panna cotta|osso|saltimbocca|milanaise|minestrone|bruschetta|polenta|parmigiana|puttanesca|arrabbiata|cacio|pesto|quatre fromages|pissaladiere|pates (au|aux) (chevre|jambon|brocoli|champignons|poulet|saumon|thon|crevettes|courgettes|bœuf|boeuf)/],
+    ["asie", /thai|nems|rouleaux de printemps|bo bun|ramen|gyoza|bibimbap|teriyaki|cantonais|nasi goreng|wok|miso|asiatique|loc lac|general tao|aigre|poke|nouilles|cacahuete|gingembre|curry|tandoori|tikka|masala|korma|biryani|dahl|samoussa|palak|butter chicken|chana/],
+    ["orient", /couscous|tajine|harira|brick|kefta|keftedes|merguez|houmous|falafel|shakshuka|kebab|shawarma|taboule|moussaka|souvlaki|grecque|tzatziki|paella|paëlla|tortilla|gaspacho|chorizo|churros|halloumi|harissa/],
+    ["ameriques", /chili|tacos|burrito|fajita|nachos|quesadilla|enchilada|burger|hamburger|hot-dog|sloppy|pancake|brownie|cookie|cheesecake|banana bread|coleslaw|cesar|effiloche|haricots noirs|a l'americaine/],
+    ["europe", /goulash|stroganoff|carbonnade|waterzooi|welsh|fish and chips|cottage|gaufre|flammekueche|tarte flambee/],
+  ];
+  const FETES = /raclette|fondue|tartiflette|croziflette|cassoulet|magret|gigot|saint-jacques|coq au vin|choucroute|confit|osso|galette des rois|suzette|tatin|profiteroles|paella|paëlla|couscous|papillote|bourguignon|blanquette|poule au pot|pot-au-feu|charlotte|brulee|brûlée|tiramisu|cheesecake|navarin|epaule|filet mignon|roti de bœuf|roti de boeuf|moules|gambas|truite|dorade|lapin|escargot|canard|marrons|pates aux quatre|saumon/;
+
+  /** Origine d'une recette : celle choisie par l'utilisateur, sinon devinée d'après le nom. */
+  function origineDe(r) {
+    if (r.cuisine && ORIGINES.some(([id]) => id === r.cuisine)) return r.cuisine;
+    const n = sansAccent(r.nom);
+    for (const [id, re] of REGLES_ORIGINE) if (re.test(n)) return id;
+    return "fr";
+  }
+  const estSucre = (r) => r.categorie === "Dessert" || r.categorie === "Goûter";
+  /** Collections : id, nom, emoji, critère. Une recette peut appartenir à plusieurs collections. */
+  const COLLECTIONS = [
+    { id: "tout", nom: "Tout", emoji: "🍽️", test: () => true },
+    { id: "express", nom: "Express", emoji: "⚡", test: (r) => tempsTotal(r) > 0 && tempsTotal(r) <= 30 && !estSucre(r) },
+    { id: "fetes", nom: "Fêtes & invités", emoji: "🎉", test: (r) => (r.tags || []).includes("pour recevoir") || FETES.test(sansAccent(r.nom)) },
+    { id: "fr", nom: "Terroir français", emoji: "🇫🇷", test: (r) => !estSucre(r) && origineDe(r) === "fr" },
+    { id: "monde", nom: "Cuisine du monde", emoji: "🌍", test: (r) => origineDe(r) !== "fr" },
+    { id: "it", nom: "Italie", emoji: "🇮🇹", test: (r) => origineDe(r) === "it" },
+    { id: "asie", nom: "Asie", emoji: "🥢", test: (r) => origineDe(r) === "asie" },
+    { id: "orient", nom: "Orient & Méditerranée", emoji: "🥙", test: (r) => origineDe(r) === "orient" },
+    { id: "ameriques", nom: "Amériques", emoji: "🌮", test: (r) => origineDe(r) === "ameriques" },
+    { id: "europe", nom: "Europe & Royaume-Uni", emoji: "🍺", test: (r) => origineDe(r) === "europe" },
+    { id: "sucre", nom: "Sucré", emoji: "🍰", test: estSucre },
+    { id: "prix", nom: "Petits prix", emoji: "💶", test: (r) => r.budget === 1 },
+    { id: "veggie", nom: "Végétarien", emoji: "🥦", test: (r) => (r.tags || []).includes("végétarien") },
+    { id: "leger", nom: "Léger", emoji: "🥗", test: (r) => (r.tags || []).includes("léger") },
+    { id: "enfants", nom: "Pour les enfants", emoji: "👶", test: (r) => (r.tags || []).includes("enfants") },
+    { id: "congel", nom: "À congeler", emoji: "🧊", test: (r) => (r.tags || []).includes("se congèle") },
+  ];
+  /** Nombre de recettes par collection (les collections vides ne sont pas proposées). */
+  function compterCollections(entrees) {
+    return COLLECTIONS.map((c) => ({ ...c, n: entrees.filter(([, r]) => c.test(r)).length })).filter((c) => c.id === "tout" || c.n > 0);
+  }
+
   function filtrerRecettes(recettes, f) {
     const q = (f.q || "").trim().toLowerCase();
+    const coll = f.collection && f.collection !== "tout" ? COLLECTIONS.find((c) => c.id === f.collection) : null;
     return recettes.filter(([, r]) => {
+      if (coll && !coll.test(r)) return false;
       if (q && !r.nom.toLowerCase().includes(q) && !r.ingredients.some((i) => i.nom.toLowerCase().includes(q))) return false;
       if (f.categorie && r.categorie !== f.categorie) return false;
       if (f.difficulteMax && !(r.difficulte && r.difficulte <= f.difficulteMax)) return false;
@@ -365,7 +415,7 @@
     return d;
   }
 
-  const API = { batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+  const API = { COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
     convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;

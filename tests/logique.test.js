@@ -218,3 +218,20 @@ test("une étape est découpée en propositions : seule la partie faite en commu
   assert.deepEqual(e.clauses[1].revenir, []);
   assert.equal(e.clauses.map((c) => c.texte).join(" "), e.texte);
 });
+
+test("collections : origine devinée, choix manuel prioritaire, filtre et comptes", () => {
+  const mk = (nom, extra) => ({ nom, categorie: "Plat", tags: [], ingredients: [], prep: 10, cuisson: 10, ...extra });
+  assert.equal(L.origineDe(mk("Spaghetti bolognaise")), "it");
+  assert.equal(L.origineDe(mk("Poulet tikka masala")), "asie");
+  assert.equal(L.origineDe(mk("Couscous aux sept légumes")), "orient");
+  assert.equal(L.origineDe(mk("Blanquette de veau")), "fr");
+  assert.equal(L.origineDe(mk("Mon plat secret", { cuisine: "asie" })), "asie");
+  assert.equal(L.nettoyerRecette(mk("X", { cuisine: "mars" })).cuisine, undefined);
+  const e = [["a", mk("Spaghetti bolognaise")], ["b", mk("Blanquette de veau", { cuisson: 90 })], ["c", mk("Tarte aux pommes", { categorie: "Dessert" })]];
+  assert.deepEqual(L.filtrerRecettes(e, { collection: "it" }).map(([i]) => i), ["a"]);
+  assert.deepEqual(L.filtrerRecettes(e, { collection: "express" }).map(([i]) => i), ["a"]);
+  assert.deepEqual(L.filtrerRecettes(e, { collection: "sucre" }).map(([i]) => i), ["c"]);
+  assert.equal(L.filtrerRecettes(e, { collection: "tout" }).length, 3);
+  const n = Object.fromEntries(L.compterCollections(e).map((c) => [c.id, c.n]));
+  assert.equal(n.tout, 3); assert.equal(n.monde, 1); assert.equal(n.asie, undefined);
+});

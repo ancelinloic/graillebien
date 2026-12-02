@@ -138,3 +138,14 @@ button.lien{background:none;border:0;color:inherit;text-decoration:underline;pad
 .item-choix .detail { padding: 0 14px 12px; }
 .item-choix .detail ul, .item-choix .detail ol { margin: .3rem 0; padding-left: 1.2rem; }
 .item-choix.ouvert { border-color: var(--accent, #2f6b4f); }
+
+.collections { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; margin: 0 -2px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.collections::-webkit-scrollbar { display: none; }
+.coll { flex: none; border: 1px solid var(--bord); background: #fff1; color: inherit; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .9rem; white-space: nowrap; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 4px; }
+.coll small { opacity: .6; margin-left: 4px; }
+.coll.actif { background: var(--vert); color: #fff; border-color: var(--vert); font-weight: 600; }
+.ligne-compte { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ligne-compte .compte { margin: 0; }
+.surprise-btn { flex: none; width: auto; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 #2f6b4f88; } 100% { box-shadow: 0 0 0 16px #2f6b4f00; } }
+.surprise { animation: pulse 1s ease-out 3; border-color: var(--vert) !important; }
