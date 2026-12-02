@@ -43,7 +43,7 @@ Ouvrir l'adresse de l'appli dans Chrome, menu ⋮ puis « Installer l'applicatio
 
 ## Batch cooking
 
-Planning → « Préparer en lot ». On choisit les recettes (ou on reprend les repas de la semaine), avec un nombre de personnes réglable (×2 pour congeler le surplus). Trois onglets : recettes, liste de courses fusionnée, et « Cuisiner » avec l'ordre de préparation et les horaires. La session est enregistrée sur le téléphone (pas synchronisée). `python3 tests/e2e_batch.py` teste ce parcours.
+Onglet « Batch ». On choisit les recettes (ou on reprend les repas de la semaine), avec un nombre de personnes réglable (×2 pour congeler le surplus). Trois onglets : recettes, liste de courses fusionnée, et « Cuisiner » avec l'ordre de préparation et les horaires. `python3 tests/e2e_batch.py` teste ce parcours.
 
 ## Choisir une recette dans le planning
 
@@ -53,4 +53,4 @@ Chaque repas ouvre un sélecteur plein écran : la même liste que l'onglet Rece
 
 Dans l'onglet « Cuisiner », l'appli repère les préparations partagées par plusieurs recettes (oignon, ail, carottes, pommes de terre, herbes, viandes à dorer, fromage à râper…) : un total à émincer/couper une seule fois, la répartition par recette, et les étapes « faire revenir » déjà faites sont barrées. Le décryptage lit le texte des étapes avec la liste d'ingrédients de la recette (verbes : faire revenir, suer, blondir, dorer), donc il fonctionne aussi pour les recettes écrites à la main ; l'éditeur indique ce qui est reconnu. Un bouton « Ne pas regrouper » permet d'écarter un regroupement. Vérifiez la liste avant de vous lancer : tout regroupement peut être écarté. Les durées ne sont pas recalculées.
 
-La session de batch cooking est enregistrée et synchronisée comme le reste : recettes choisies, portions, heure de départ, cases cochées (courses, étapes, étapes communes). Quitter l'écran ne l'efface plus ; le bouton du planning devient « Reprendre la session ». Seul « Recommencer » la vide (sur tous les téléphones). En cas de modification simultanée de la liste des recettes, la plus récente l'emporte.
+La session de batch cooking est enregistrée et synchronisée comme le reste : recettes choisies, portions, heure de départ, cases cochées (courses, étapes, étapes communes). Elle vit dans son propre onglet : changer d'onglet ne l'efface pas. Seul « Recommencer » la vide (sur tous les téléphones). En cas de modification simultanée de la liste des recettes, la plus récente l'emporte.

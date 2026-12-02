@@ -1,6 +1,6 @@
 // Service worker : met l'appli en cache pour qu'elle marche hors ligne.
 // Changer VERSION à chaque mise à jour des fichiers pour forcer le rafraîchissement.
-const VERSION = "graillebien-v15";
+const VERSION = "graillebien-v16";
 const FICHIERS = ["./", "index.html", "style.css", "firebase-config.js", "logique.js", "sync.js", "app.js", "recettes-depart.json", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 

@@ -69,7 +69,7 @@
   }
 
   // ---------- état ----------
-  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), edition: null, liste: etatListe(), selecteur: null, aCreer: false, batchOuvert: false, batchOnglet: "choix" };
+  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), edition: null, liste: etatListe(), selecteur: null, aCreer: false, batchOnglet: "choix" };
 
   // ---------- utilitaires DOM ----------
   function h(tag, attrs, ...enfants) {
@@ -99,14 +99,13 @@
   const main = document.getElementById("vue");
   function rendre() {
     document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.vue === etat.vue ? "page" : "false"));
-    main.replaceChildren(etat.selecteur ? vueSelecteur() : ({ planning: vuePlanning, recettes: vueRecettes, courses: vueCourses, reglages: vueReglages })[etat.vue]());
+    main.replaceChildren(etat.selecteur ? vueSelecteur() : ({ planning: vuePlanning, recettes: vueRecettes, courses: vueCourses, batch: vueBatch, reglages: vueReglages })[etat.vue]());
     main.scrollTop = etat.selecteur ? 0 : (rendre.defiler || 0);
     rendre.defiler = 0;
   }
 
   // ----- planning -----
   function vuePlanning() {
-    if (etat.batchOuvert) return vueBatch();
     const fin = L.ajouterJours(etat.lundi, 6);
     const racine = h("div", { class: "vue" });
     racine.append(
@@ -116,9 +115,6 @@
           L.iso(etat.lundi) !== L.iso(L.lundiDe(new Date())) ? h("button", { class: "lien", onclick: () => { etat.lundi = L.lundiDe(new Date()); rendre(); } }, "Revenir à cette semaine") : null),
         h("button", { class: "ico", "aria-label": "Semaine suivante", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, 7); rendre(); } }, "›"))
     );
-    const nbBatch = donnees.batch.items.length;
-    racine.append(h("button", { class: "bouton secondaire petit", onclick: () => { etat.batchOuvert = true; etat.batchOnglet = nbBatch ? "cuisine" : "choix"; rendre(); } },
-      nbBatch ? `🍳 Reprendre la session de batch cooking (${nbBatch} recette${nbBatch > 1 ? "s" : ""})` : "🍳 Préparer en lot (batch cooking)"));
     if (!Object.keys(donnees.recettes).length) {
       racine.append(h("div", { class: "vide" }, h("p", {}, "Commencez par créer quelques recettes."),
         h("button", { class: "bouton", onclick: () => { etat.vue = "recettes"; etat.edition = nouvelleRecette(); rendre(); } }, "Créer une recette")));
@@ -146,7 +142,6 @@
     const onglets = h("div", { class: "onglets" }, ...[["choix", "Recettes"], ["courses", "Courses"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
       h("button", { class: "puce" + (etat.batchOnglet === k ? " actif" : ""), "aria-pressed": String(etat.batchOnglet === k), onclick: () => { etat.batchOnglet = k; majBatch(); } }, t)));
     const entete = h("div", { class: "entete" },
-      h("button", { class: "lien retour", onclick: () => { etat.batchOuvert = false; rendre(); } }, "‹ Planning"),
       h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ?")) { donnees.batch = L.batchVide(); majBatch(); } } }, "Recommencer"));
     const racine = h("div", { class: "vue" }, entete, h("h3", {}, "🍳 Session de batch cooking"), onglets);
     if (etat.batchOnglet === "choix") {
