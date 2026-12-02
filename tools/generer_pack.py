@@ -230,7 +230,7 @@ RECETTES = [
 
 import glob, unicodedata
 RAYON_ABR = {"F": FL, "B": BO, "C": CR, "E": EP, "P": BL, "S": SU, "D": BS}
-CAT_ABR = {"P": "Plat", "E": "Entrée", "A": "Accompagnement", "D": "Dessert", "G": "Goûter"}
+CAT_ABR = {"P": "Plat", "E": "Entrée", "A": "Accompagnement", "D": "Dessert", "G": "Goûter", "O": "Apéritif"}
 TAG_ABR = {"v": VEG, "l": LEG, "e": ENF, "r": REC, "f": FOUR, "u": UNE, "c": CONG}
 
 def sans_accents(t):

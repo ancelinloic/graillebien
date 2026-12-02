@@ -8136,7 +8136,7 @@
  {
   "id": "d-rillettes-tartines",
   "nom": "Tartines de rillettes et cornichons",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 5,
@@ -8176,7 +8176,7 @@
  {
   "id": "d-pate-croute-salade",
   "nom": "Pâté de campagne et salade",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 5,
@@ -11528,7 +11528,7 @@
  {
   "id": "d-saumon-fume-blinis",
   "nom": "Tartines de saumon fumé et fromage frais",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 3,
   "prep": 10,
@@ -13734,7 +13734,7 @@
  {
   "id": "d-rillettes-saumon",
   "nom": "Rillettes de saumon",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 3,
   "prep": 15,
@@ -16448,7 +16448,7 @@
  {
   "id": "d-feuilletes-saucisse",
   "nom": "Feuilletés à la saucisse",
-  "categorie": "Plat",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -16490,7 +16490,7 @@
  {
   "id": "d-friands-jambon-fromage",
   "nom": "Friands au jambon et au fromage",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -18307,7 +18307,7 @@
  {
   "id": "d-houmous-crudites",
   "nom": "Houmous maison et crudités",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -21370,7 +21370,7 @@
  {
   "id": "d-bruschetta-tomate",
   "nom": "Bruschettas tomate-basilic",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 10,
@@ -21418,7 +21418,7 @@
  {
   "id": "d-cake-sale-jambon-olives",
   "nom": "Cake salé jambon-olives",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -21485,7 +21485,7 @@
  {
   "id": "d-cake-sale-chevre-courgettes",
   "nom": "Cake salé chèvre-courgettes",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -21546,7 +21546,7 @@
  {
   "id": "d-muffins-sales-lardons",
   "nom": "Muffins salés aux lardons",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -21607,7 +21607,7 @@
  {
   "id": "d-gougeres",
   "nom": "Gougères au fromage",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 2,
   "budget": 1,
   "prep": 20,
@@ -21656,7 +21656,7 @@
  {
   "id": "d-crudites-sauce-yaourt",
   "nom": "Crudités et sauce au yaourt",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -24470,7 +24470,7 @@
  {
   "id": "d-samoussas-viande",
   "nom": "Samoussas au bœuf",
-  "categorie": "Entrée",
+  "categorie": "Apéritif",
   "difficulte": 2,
   "budget": 2,
   "prep": 30,
@@ -24898,7 +24898,7 @@
  {
   "id": "d-nachos-gratines",
   "nom": "Nachos gratinés",
-  "categorie": "Plat",
+  "categorie": "Apéritif",
   "difficulte": 1,
   "budget": 1,
   "prep": 15,
@@ -28480,5 +28480,1259 @@
    }
   ],
   "notes": "Porter la crème à ébullition, verser sur le chocolat haché, mélanger.\nRéfrigérer 2 heures.\nFormer des boules, les rouler dans le cacao."
+ },
+ {
+  "id": "d-ap-guacamole",
+  "nom": "Guacamole",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🥑",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Avocat",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Citron vert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignons rouges",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Tomates",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Coriandre",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Piment en poudre",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Écraser les avocats à la fourchette avec le jus du citron vert.\nAjouter l'oignon rouge, la tomate en petits dés, la coriandre ciselée et le piment.\nServir aussitôt avec des chips ou des crudités."
+ },
+ {
+  "id": "d-ap-tzatziki",
+  "nom": "Tzatziki",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🥒",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Yaourt grec",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Concombre",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Menthe",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Râper le concombre, le saler et l'essorer.\nMélanger avec le yaourt, l'ail écrasé, la menthe ciselée, l'huile et le jus de citron.\nRéserver 1 heure au frais."
+ },
+ {
+  "id": "d-ap-tapenade",
+  "nom": "Tapenade noire",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🫒",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Olives",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Câpres",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Anchois",
+    "qte": 4,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Mixer les olives dénoyautées avec les câpres, les anchois et l'ail.\nAjouter l'huile en filet et le jus de citron.\nServir sur des toasts ou avec des crudités."
+ },
+ {
+  "id": "d-ap-allumettes-fromage",
+  "nom": "Allumettes au fromage",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Dérouler la pâte, la badigeonner d'œuf battu, la couvrir de gruyère et de paprika.\nDécouper des bandes de 2 cm.\nCuire 15 minutes à 200 °C jusqu'à ce qu'elles soient dorées."
+ },
+ {
+  "id": "d-ap-roules-jambon",
+  "nom": "Roulés feuilletés au jambon et au fromage frais",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🥐",
+  "portions": 4,
+  "tags": [
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Dérouler la pâte, la tartiner de fromage frais, couvrir de jambon.\nRouler serré, réfrigérer 15 minutes, couper en tranches de 1,5 cm.\nDorer à l'œuf, cuire 20 minutes à 200 °C."
+ },
+ {
+  "id": "d-ap-mini-croque",
+  "nom": "Mini croque-monsieur apéro",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🥪",
+  "portions": 4,
+  "tags": [
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pain de mie",
+    "qte": 8,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Garnir quatre tranches de jambon et de gruyère, refermer.\nBeurrer l'extérieur, dorer à la poêle ou au four 10 minutes à 200 °C.\nCouper en quatre petits carrés."
+ },
+ {
+  "id": "d-ap-toasts-chevre-miel",
+  "nom": "Toasts au chèvre, miel et noix",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 8,
+  "attente": 0,
+  "emoji": "🍯",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Chèvre en bûche",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Noix",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper la baguette en rondelles et la faire griller.\nPoser une rondelle de chèvre sur chaque toast.\nPasser 5 minutes au four à 200 °C, napper de miel, parsemer de noix concassées."
+ },
+ {
+  "id": "d-ap-toasts-figues",
+  "nom": "Toasts figues, chèvre et jambon cru",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 5,
+  "attente": 0,
+  "emoji": "🍈",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Chèvre en bûche",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Figues",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Jambon cru",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Faire griller des tranches de baguette.\nTartiner de chèvre, ajouter un morceau de jambon cru et des quartiers de figue.\nTerminer par un filet de miel."
+ },
+ {
+  "id": "d-ap-brochettes-mozza",
+  "nom": "Brochettes tomates cerises et mozzarella",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🍅",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Tomates cerises",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Mozzarella",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Basilic",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre balsamique",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Égoutter et couper les mozzarellas en billes ou en dés.\nPiquer en alternance tomates, mozzarella et feuilles de basilic.\nArroser d'huile et de vinaigre balsamique."
+ },
+ {
+  "id": "d-ap-feta-rotie",
+  "nom": "Feta rôtie au miel et au thym",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 5,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Feta",
+    "qte": 2,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Poser la feta dans un plat, l'arroser d'huile et de miel, parsemer de thym.\nCuire 15 minutes à 200 °C.\nServir tiède avec du pain."
+ },
+ {
+  "id": "d-ap-camembert-roti",
+  "nom": "Camembert rôti à l'ail et au romarin",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "pour recevoir",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Camembert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Romarin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Piquer le camembert dans sa boîte en bois, y glisser l'ail et le romarin, napper de miel.\nCuire 20 minutes à 180 °C.\nServir à tremper avec des mouillettes de baguette grillée."
+ },
+ {
+  "id": "d-ap-houmous-betterave",
+  "nom": "Houmous de betterave",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🟣",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Betteraves cuites",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pois chiches",
+    "qte": 1,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Tahini",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Égoutter les pois chiches.\nMixer avec les betteraves, le tahini, l'ail, le jus de citron et l'huile jusqu'à obtenir une crème lisse.\nServir avec du pain pita ou des crudités."
+ },
+ {
+  "id": "d-ap-caviar-aubergine",
+  "nom": "Caviar d'aubergine",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 40,
+  "attente": 0,
+  "emoji": "🍆",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Aubergine",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Fendre les aubergines, les cuire 40 minutes à 200 °C.\nRécupérer la chair, la hacher avec l'ail, le jus de citron, l'huile et le persil.\nServir froid sur des toasts."
+ },
+ {
+  "id": "d-ap-rillettes-thon",
+  "nom": "Rillettes de thon au citron",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Thon en boîte",
+    "qte": 2,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Égoutter et émietter le thon.\nMélanger avec le fromage frais, le jus de citron et la ciboulette.\nRéfrigérer 1 heure, servir sur des toasts."
+ },
+ {
+  "id": "d-ap-pois-chiches-grilles",
+  "nom": "Pois chiches grillés au paprika",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 30,
+  "attente": 0,
+  "emoji": "🌶️",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pois chiches",
+    "qte": 1,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Égoutter et sécher soigneusement les pois chiches.\nLes mélanger avec l'huile, le paprika et le cumin.\nCuire 30 minutes à 200 °C en remuant à mi-cuisson."
+ },
+ {
+  "id": "d-ap-noix-grillees",
+  "nom": "Amandes et noix de cajou grillées aux épices",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 5,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🥜",
+  "portions": 4,
+  "tags": [
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Amandes",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Noix de cajou",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mélanger les fruits secs avec l'huile et le paprika.\nLes griller 10 minutes à 180 °C en remuant à mi-cuisson.\nLaisser refroidir avant de servir."
+ },
+ {
+  "id": "d-ap-mini-pizzas",
+  "nom": "Mini-pizzas apéro",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🍕",
+  "portions": 4,
+  "tags": [
+   "enfants",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte à pizza",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Tomates concassées",
+    "qte": 200,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mozzarella",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 2,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Origan",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Étaler la pâte, découper des disques avec un verre.\nGarnir de sauce tomate, de jambon, de mozzarella et d'origan.\nCuire 12 minutes à 220 °C."
+ },
+ {
+  "id": "d-ap-tarte-soleil",
+  "nom": "Tarte soleil au pesto et au jambon cru",
+  "categorie": "Apéritif",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "☀️",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "au four"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sauce pesto",
+    "qte": 4,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Jambon cru",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   }
+  ],
+  "notes": "Tartiner une pâte de pesto, ajouter jambon et gruyère, couvrir de la seconde pâte.\nPoser un verre au centre, couper en rayons jusqu'au verre, vriller chaque rayon par deux.\nCuire 25 minutes à 190 °C."
+ },
+ {
+  "id": "d-ap-roules-wraps",
+  "nom": "Roulés de wraps au saumon fumé",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 60,
+  "emoji": "🌯",
+  "portions": 4,
+  "tags": [
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Wraps",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Saumon fumé",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Tartiner les wraps de fromage frais et de ciboulette, couvrir de saumon fumé.\nRouler serré, envelopper de film, réfrigérer 1 heure.\nCouper en tronçons de 2 cm."
+ },
+ {
+  "id": "d-ap-planche-charcuterie",
+  "nom": "Planche de charcuterie et fromages",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Jambon cru",
+    "qte": 6,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Rillettes",
+    "qte": 1,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pâté de campagne",
+    "qte": 1,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Comté",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Cornichons",
+    "qte": 1,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Trancher le jambon cru, le comté, le pâté et la baguette.\nDisposer sur une planche avec les rillettes et les cornichons.\nServir à température ambiante."
+ },
+ {
+  "id": "d-ap-plateau-fromages",
+  "nom": "Plateau de fromages, noix et raisin",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🍇",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Camembert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Comté",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Roquefort",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Noix",
+    "qte": 50,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Raisin",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Sortir les fromages 1 heure avant.\nLes disposer sur un plateau avec le raisin et les noix.\nAccompagner de pain."
+ },
+ {
+  "id": "d-ap-mini-saucisses",
+  "nom": "Mini-saucisses au miel et à la moutarde",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🌭",
+  "portions": 4,
+  "tags": [
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Knacks",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Moutarde en grains",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les knacks en tronçons.\nLes faire dorer à la poêle 5 minutes.\nAjouter miel et moutarde, caraméliser 3 minutes, piquer de piques à apéritif."
+ },
+ {
+  "id": "d-ap-boulettes-apero",
+  "nom": "Boulettes de bœuf apéro",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🍢",
+  "portions": 4,
+  "tags": [
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Viande hachée de bœuf",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 3,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ketchup",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mélanger la viande avec l'oignon haché, le persil, la chapelure et l'œuf.\nFormer de petites boulettes.\nLes faire dorer 12 minutes à la poêle, servir avec du ketchup."
+ },
+ {
+  "id": "d-ap-oeufs-farcis-thon",
+  "nom": "Œufs farcis au thon",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🥚",
+  "portions": 4,
+  "tags": [
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Œufs",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Thon en boîte",
+    "qte": 1,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mayonnaise",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Cuire les œufs 10 minutes à l'eau bouillante, les écaler, les couper en deux.\nÉcraser les jaunes avec le thon égoutté, la mayonnaise et la ciboulette.\nGarnir les blancs de cette farce."
+ },
+ {
+  "id": "d-ap-tomates-cerises-farcies",
+  "nom": "Tomates cerises farcies au fromage frais",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🍅",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Tomates cerises",
+    "qte": 24,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Fromage frais",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper un chapeau aux tomates et les évider.\nMélanger le fromage frais avec la ciboulette et l'ail écrasé.\nGarnir les tomates, réfrigérer avant de servir."
+ },
+ {
+  "id": "d-ap-radis-beurre",
+  "nom": "Radis et beurre demi-sel",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 0,
+  "attente": 0,
+  "emoji": "🌸",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Radis",
+    "qte": 2,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Laver les radis en gardant un peu de fanes.\nServir avec du beurre et de la baguette tranchée.\nTremper les radis dans le beurre."
+ },
+ {
+  "id": "d-ap-briouates-chevre",
+  "nom": "Briouates au chèvre et au miel",
+  "categorie": "Apéritif",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🥟",
+  "portions": 4,
+  "tags": [
+   "végétarien",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Feuilles de brick",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Chèvre en bûche",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Menthe",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper les feuilles de brick en bandes.\nPoser une cuillerée de chèvre émietté, de miel et de menthe, plier en triangle.\nCuire 10 minutes à 200 °C, badigeonner d'un peu d'huile."
  }
 ]

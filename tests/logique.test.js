@@ -229,9 +229,32 @@ test("collections : origine devinée, choix manuel prioritaire, filtre et compte
   assert.equal(L.nettoyerRecette(mk("X", { cuisine: "mars" })).cuisine, undefined);
   const e = [["a", mk("Spaghetti bolognaise")], ["b", mk("Blanquette de veau", { cuisson: 90 })], ["c", mk("Tarte aux pommes", { categorie: "Dessert" })]];
   assert.deepEqual(L.filtrerRecettes(e, { collection: "it" }).map(([i]) => i), ["a"]);
-  assert.deepEqual(L.filtrerRecettes(e, { collection: "express" }).map(([i]) => i), ["a"]);
-  assert.deepEqual(L.filtrerRecettes(e, { collection: "sucre" }).map(([i]) => i), ["c"]);
+  assert.deepEqual(L.filtrerRecettes(e, { collection: "express" }).map(([i]) => i), ["a", "c"]);
+  assert.deepEqual(L.filtrerRecettes(e, { genre: "dessert" }).map(([i]) => i), ["c"]);
+  assert.deepEqual(L.filtrerRecettes(e, { genre: "plat", collection: "express" }).map(([i]) => i), ["a"]);
   assert.equal(L.filtrerRecettes(e, { collection: "tout" }).length, 3);
   const n = Object.fromEntries(L.compterCollections(e).map((c) => [c.id, c.n]));
   assert.equal(n.tout, 3); assert.equal(n.monde, 1); assert.equal(n.asie, undefined);
+});
+
+test("catégories maîtresses et migration du pack vers « Apéritif »", () => {
+  const g = (categorie) => L.genreDe({ categorie });
+  assert.deepEqual(["Entrée", "Apéritif", "Plat", "Accompagnement", "Dessert", "Goûter", ""].map(g), ["entree", "aperitif", "plat", "plat", "dessert", "dessert", "plat"]);
+  const d = L.donneesVides();
+  const base = { portions: 4, notes: "x", ingredients: [{ nom: "Olives", qte: 1, unite: "g", rayon: "x" }] };
+  d.recettes["d-gougeres"] = L.nettoyerRecette({ ...base, nom: "Gougères", categorie: "Entrée" });
+  d.recettes["d-tarte"] = L.nettoyerRecette({ ...base, nom: "Tarte", categorie: "Plat" });
+  d.recettes["perso"] = L.nettoyerRecette({ ...base, nom: "Mon apéro", categorie: "Dessert" });
+  const pack = [
+    { ...base, id: "d-gougeres", nom: "Gougères", categorie: "Apéritif" },
+    { ...base, id: "d-ap-guacamole", nom: "Guacamole", categorie: "Apéritif" },
+    { ...base, id: "d-ancienne-recette-supprimee", nom: "Supprimée", categorie: "Apéritif" },
+    { ...base, id: "d-tarte", nom: "Tarte", categorie: "Plat" },
+  ];
+  assert.equal(L.migrerAperitifs(d, pack), 2);
+  assert.equal(d.recettes["d-gougeres"].categorie, "Apéritif");
+  assert.equal(d.recettes["d-ap-guacamole"].categorie, "Apéritif");
+  assert.equal(d.recettes["d-ancienne-recette-supprimee"], undefined); // une recette supprimée par l'utilisateur ne revient pas
+  assert.equal(d.recettes["d-tarte"].categorie, "Plat");
+  assert.equal(L.migrerAperitifs(d, pack), 0);
 });

@@ -6,7 +6,7 @@
 
   // ---------- stockage ----------
   const CLE_BATCH = "graillebien.batch.v1"; // ancien stockage local de la session de batch (migré vers les données synchronisées)
-  const etatListe = () => ({ collection: "tout", recherche: "", filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, ouvert: false });
+  const etatListe = () => ({ genre: "tout", collection: "tout", recherche: "", filtres: { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }, ouvert: false });
   const CLE_RECENTS = "graillebien.recents.v1"; // recettes récemment choisies : enregistrées sur ce téléphone seulement
   let donnees = charger();
   function charger() {
@@ -35,6 +35,16 @@
     if (ancien && !donnees.batch.items.length) { donnees.batch = L.nettoyerBatch(ancien); ecrireLocal(); }
     localStorage.removeItem(CLE_BATCH);
   } catch (e) {}
+  (async () => { // une seule fois : met le pack de départ à jour (catégorie « Apéritif » + nouveaux apéritifs)
+    try {
+      if (localStorage.getItem("graillebien.pack.aperitifs")) return;
+      if (Object.keys(donnees.recettes).some((id) => id.startsWith("d-"))) {
+        const r = await fetch("recettes-depart.json"); if (!r.ok) return;
+        if (L.migrerAperitifs(donnees, await r.json())) { sauver(); rendre(); }
+      }
+      localStorage.setItem("graillebien.pack.aperitifs", "1");
+    } catch (e) {}
+  })();
   const sync = Sync.creer({
     config: window.GRAILLEBIEN_FIREBASE,
     stockage: {
@@ -281,8 +291,8 @@
   const NIV_DIFF = ["", "Facile", "Moyen", "Difficile"];
   const NIV_BUDGET = ["", "€", "€€", "€€€"];
   const dureeTexte = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`);
-  const EMOJI_CAT = { Plat: "🍽️", Entrée: "🥗", Accompagnement: "🥔", Dessert: "🍰", Goûter: "🍪" };
-  const TEINTES = { Plat: "#f4d9b8", Entrée: "#cfe6c4", Accompagnement: "#e8e2b5", Dessert: "#f3c9d2", Goûter: "#e5d3f0", "": "#e3e0d6" };
+  const EMOJI_CAT = { Plat: "🍽️", Entrée: "🥗", Apéritif: "🥂", Accompagnement: "🥔", Dessert: "🍰", Goûter: "🍪" };
+  const TEINTES = { Plat: "#f4d9b8", Entrée: "#cfe6c4", Apéritif: "#f6e3b0", Accompagnement: "#e8e2b5", Dessert: "#f3c9d2", Goûter: "#e5d3f0", "": "#e3e0d6" };
   function vignette(r, grande) {
     const cl = "vignette" + (grande ? " grande" : "");
     if (r.image) return h("img", { class: cl, src: r.image, alt: "" });
@@ -330,11 +340,11 @@
     const compte = h("p", { class: "aide compte" });
     const f = st.filtres;
     const nbFiltres = () => [f.categorie, f.difficulteMax, f.budgetMax, f.tempsMax].filter(Boolean).length + f.tags.length;
-    const toutesCollections = L.compterCollections(recettesTriees());
+    const collectionsDuGenre = () => L.compterCollections(recettesTriees().filter(([, r]) => st.genre === "tout" || L.genreDe(r) === st.genre));
     const remplir = () => {
       liste.replaceChildren();
       const toutes = recettesTriees();
-      const items = L.filtrerRecettes(toutes, { ...f, q: st.recherche, collection: st.collection });
+      const items = L.filtrerRecettes(toutes, { ...f, q: st.recherche, collection: st.collection, genre: st.genre });
       compte.textContent = toutes.length ? `${items.length} recette${items.length > 1 ? "s" : ""} sur ${toutes.length}` : "";
       const saisie = st.recherche.trim();
       if (!items.length) {
@@ -363,16 +373,25 @@
           onclick: () => { f.tags = f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t]; b.classList.toggle("actif"); b.setAttribute("aria-pressed", String(f.tags.includes(t))); remplir(); majBouton(); } }, t);
         return b;
       })),
-      h("button", { class: "bouton secondaire petit", onclick: () => { Object.assign(f, { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }); st.collection = "tout"; rendre(); } }, "Tout réinitialiser"));
+      h("button", { class: "bouton secondaire petit", onclick: () => { Object.assign(f, { categorie: "", difficulteMax: 0, budgetMax: 0, tempsMax: 0, tags: [] }); st.collection = "tout"; st.genre = "tout"; rendre(); } }, "Tout réinitialiser"));
     const bouton = h("button", { class: "bouton secondaire petit", onclick: () => { st.ouvert = !st.ouvert; panneau.hidden = !st.ouvert; } });
     const majBouton = () => { bouton.textContent = nbFiltres() ? `Filtres (${nbFiltres()})` : "Filtres"; };
     majBouton();
     const champ = h("input", { type: "search", placeholder: "Rechercher (nom ou ingrédient)", value: st.recherche, "aria-label": "Rechercher une recette",
       oninput: (e) => { st.recherche = e.target.value; remplir(); } });
     // onglets de collections (défilement horizontal) + bouton « Surprends-moi »
+    const genres = h("div", { class: "genres", role: "tablist" });
     const onglets = h("div", { class: "collections", role: "tablist" });
     const dessinerOnglets = () => {
-      onglets.replaceChildren(...toutesCollections.map((c) => h("button", { class: "coll" + (st.collection === c.id ? " actif" : ""), role: "tab", "aria-selected": String(st.collection === c.id),
+      const toutes = recettesTriees();
+      if (!collectionsDuGenre().some((c) => c.id === st.collection)) st.collection = "tout";
+      genres.replaceChildren(...[{ id: "tout", nom: "Tout", emoji: "" }, ...L.GENRES].map((g) => {
+        const n = g.id === "tout" ? toutes.length : toutes.filter(([, r]) => L.genreDe(r) === g.id).length;
+        return h("button", { class: "genre" + (st.genre === g.id ? " actif" : ""), role: "tab", "aria-selected": String(st.genre === g.id),
+          onclick: () => { st.genre = g.id; dessinerOnglets(); remplir(); } },
+          g.emoji ? h("span", { class: "g-emoji", "aria-hidden": "true" }, g.emoji) : null, h("strong", {}, g.nom), h("small", {}, String(n)));
+      }));
+      onglets.replaceChildren(...collectionsDuGenre().map((c) => h("button", { class: "coll" + (st.collection === c.id ? " actif" : ""), role: "tab", "aria-selected": String(st.collection === c.id),
         onclick: () => { st.collection = c.id; dessinerOnglets(); remplir(); onglets.querySelector(".actif").scrollIntoView({ inline: "center", block: "nearest" }); } },
         h("span", { "aria-hidden": "true" }, c.emoji), " " + c.nom, h("small", {}, String(c.n)))));
     };
@@ -389,7 +408,7 @@
       if (c.closest(".item-choix") && c.getAttribute("aria-expanded") === "false") c.click();
     } }, "🎲 Surprends-moi");
     remplir();
-    return { haut: h("div", {}, onglets, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte: h("div", { class: "ligne-compte" }, compte, surprise), liste };
+    return { haut: h("div", {}, genres, onglets, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte: h("div", { class: "ligne-compte" }, compte, surprise), liste };
   }
 
   function vueListeRecettes() {

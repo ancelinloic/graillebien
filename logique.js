@@ -5,7 +5,7 @@
   const RAYONS = ["Fruits et légumes", "Boucherie / poisson", "Crèmerie", "Épicerie", "Boulangerie",
     "Surgelés", "Boissons", "Hygiène / maison", "Autre"];
   const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet", "bouquet", "tranche"];
-  const CATEGORIES = ["Plat", "Entrée", "Accompagnement", "Dessert", "Goûter"];
+  const CATEGORIES = ["Plat", "Entrée", "Apéritif", "Accompagnement", "Dessert", "Goûter"];
   const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
 
   /** Session de batch cooking (partagée entre les appareils) : recettes choisies et cases cochées. */
@@ -326,6 +326,15 @@
   ];
   const FETES = /raclette|fondue|tartiflette|croziflette|cassoulet|magret|gigot|saint-jacques|coq au vin|choucroute|confit|osso|galette des rois|suzette|tatin|profiteroles|paella|paëlla|couscous|papillote|bourguignon|blanquette|poule au pot|pot-au-feu|charlotte|brulee|brûlée|tiramisu|cheesecake|navarin|epaule|filet mignon|roti de bœuf|roti de boeuf|moules|gambas|truite|dorade|lapin|escargot|canard|marrons|pates aux quatre|saumon/;
 
+  /** Les 4 catégories maîtresses ; accompagnements → plats, goûters → desserts. */
+  const GENRES = [
+    { id: "entree", nom: "Entrées", emoji: "🥗" }, { id: "aperitif", nom: "Apéritifs", emoji: "🥂" },
+    { id: "plat", nom: "Plats", emoji: "🍽️" }, { id: "dessert", nom: "Desserts", emoji: "🍰" },
+  ];
+  function genreDe(r) {
+    return { "Entrée": "entree", "Apéritif": "aperitif", Dessert: "dessert", "Goûter": "dessert" }[r.categorie] || "plat";
+  }
+
   /** Origine d'une recette : celle choisie par l'utilisateur, sinon devinée d'après le nom. */
   function origineDe(r) {
     if (r.cuisine && ORIGINES.some(([id]) => id === r.cuisine)) return r.cuisine;
@@ -333,20 +342,20 @@
     for (const [id, re] of REGLES_ORIGINE) if (re.test(n)) return id;
     return "fr";
   }
-  const estSucre = (r) => r.categorie === "Dessert" || r.categorie === "Goûter";
-  /** Collections : id, nom, emoji, critère. Une recette peut appartenir à plusieurs collections. */
+    /** Collections : id, nom, emoji, critère. Une recette peut appartenir à plusieurs collections. */
   const COLLECTIONS = [
     { id: "tout", nom: "Tout", emoji: "🍽️", test: () => true },
-    { id: "express", nom: "Express", emoji: "⚡", test: (r) => tempsTotal(r) > 0 && tempsTotal(r) <= 30 && !estSucre(r) },
+    { id: "express", nom: "Express", emoji: "⚡", test: (r) => tempsTotal(r) > 0 && tempsTotal(r) <= 30 },
     { id: "fetes", nom: "Fêtes & invités", emoji: "🎉", test: (r) => (r.tags || []).includes("pour recevoir") || FETES.test(sansAccent(r.nom)) },
-    { id: "fr", nom: "Terroir français", emoji: "🇫🇷", test: (r) => !estSucre(r) && origineDe(r) === "fr" },
+    { id: "fr", nom: "Terroir français", emoji: "🇫🇷", test: (r) => origineDe(r) === "fr" },
     { id: "monde", nom: "Cuisine du monde", emoji: "🌍", test: (r) => origineDe(r) !== "fr" },
     { id: "it", nom: "Italie", emoji: "🇮🇹", test: (r) => origineDe(r) === "it" },
     { id: "asie", nom: "Asie", emoji: "🥢", test: (r) => origineDe(r) === "asie" },
     { id: "orient", nom: "Orient & Méditerranée", emoji: "🥙", test: (r) => origineDe(r) === "orient" },
     { id: "ameriques", nom: "Amériques", emoji: "🌮", test: (r) => origineDe(r) === "ameriques" },
     { id: "europe", nom: "Europe & Royaume-Uni", emoji: "🍺", test: (r) => origineDe(r) === "europe" },
-    { id: "sucre", nom: "Sucré", emoji: "🍰", test: estSucre },
+    { id: "accomp", nom: "Accompagnements", emoji: "🥔", test: (r) => r.categorie === "Accompagnement" },
+    { id: "gouter", nom: "Goûters", emoji: "🍪", test: (r) => r.categorie === "Goûter" },
     { id: "prix", nom: "Petits prix", emoji: "💶", test: (r) => r.budget === 1 },
     { id: "veggie", nom: "Végétarien", emoji: "🥦", test: (r) => (r.tags || []).includes("végétarien") },
     { id: "leger", nom: "Léger", emoji: "🥗", test: (r) => (r.tags || []).includes("léger") },
@@ -362,6 +371,7 @@
     const q = (f.q || "").trim().toLowerCase();
     const coll = f.collection && f.collection !== "tout" ? COLLECTIONS.find((c) => c.id === f.collection) : null;
     return recettes.filter(([, r]) => {
+      if (f.genre && f.genre !== "tout" && genreDe(r) !== f.genre) return false;
       if (coll && !coll.test(r)) return false;
       if (q && !r.nom.toLowerCase().includes(q) && !r.ingredients.some((i) => i.nom.toLowerCase().includes(q))) return false;
       if (f.categorie && r.categorie !== f.categorie) return false;
@@ -385,6 +395,21 @@
       if (r && ex && !ex.emoji && r.emoji) ex.emoji = r.emoji; // les recettes de départ déjà ajoutées gagnent leur emoji
       if (!r || donnees.recettes[id] || noms.has(r.nom.trim().toLowerCase())) continue;
       donnees.recettes[id] = r; noms.add(r.nom.trim().toLowerCase()); n++;
+    }
+    return n;
+  }
+
+  /** Mise à jour du pack pour les téléphones qui l'ont déjà : les recettes reclassées en « Apéritif »
+   *  changent de catégorie (si elles étaient encore en Entrée/Plat) et les nouveaux apéritifs (id « d-ap-… ») s'ajoutent. */
+  function migrerAperitifs(donnees, pack) {
+    const noms = new Set(Object.values(donnees.recettes).map((r) => r.nom.trim().toLowerCase()));
+    let n = 0;
+    for (const brut of pack) {
+      if (!brut || brut.categorie !== "Apéritif" || typeof brut.id !== "string") continue;
+      const ex = donnees.recettes[brut.id];
+      if (ex) { if (ex.categorie === "Entrée" || ex.categorie === "Plat") { ex.categorie = "Apéritif"; n++; } continue; }
+      const r = nettoyerRecette(brut);
+      if (r && brut.id.startsWith("d-ap-") && !noms.has(r.nom.trim().toLowerCase())) { donnees.recettes[brut.id] = r; noms.add(r.nom.trim().toLowerCase()); n++; }
     }
     return n;
   }
@@ -415,7 +440,7 @@
     return d;
   }
 
-  const API = { COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+  const API = { GENRES, genreDe, migrerAperitifs, COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
     convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;

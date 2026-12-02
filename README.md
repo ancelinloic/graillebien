@@ -58,3 +58,7 @@ La session de batch cooking est enregistrée et synchronisée comme le reste : r
 ## Collections de recettes
 
 Au-dessus de la liste (onglet Recettes et sélecteurs), une rangée d'onglets à faire défiler : Express, Fêtes & invités, Terroir français, Cuisine du monde (Italie, Asie, Orient & Méditerranée, Amériques, Europe), Sucré, Petits prix, Végétarien, Léger, Pour les enfants, À congeler. Une recette peut figurer dans plusieurs collections ; les onglets vides sont masqués et le nombre de recettes est affiché. Ils se combinent avec la recherche et les filtres. Le bouton « 🎲 Surprends-moi » tire une recette au hasard dans la sélection affichée. L'origine d'une recette est devinée d'après son nom ; le champ « Cuisine » de l'éditeur permet de la corriger. Les collections sont calculées : rien à étiqueter à la main.
+
+## Catégories maîtresses
+
+Quatre grands onglets en haut de la liste (plus « Tout ») : 🥗 Entrées, 🥂 Apéritifs, 🍽️ Plats (accompagnements inclus) et 🍰 Desserts (goûters inclus). Dans chacun, la rangée de sous-catégories (Express, Fêtes, Terroir français, Cuisine du monde, Petits prix, Végétarien… ) ne montre que ce qui existe dans ce genre, avec ses propres comptes. La catégorie « Apéritif » est choisissable dans l'éditeur. Le pack compte 536 recettes (27 nouveaux apéritifs, tools/lots/10-aperitifs.txt) ; les téléphones qui avaient déjà le pack reçoivent automatiquement les nouveaux apéritifs et le reclassement, une seule fois, sans ressusciter les recettes supprimées.
