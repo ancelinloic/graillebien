@@ -3,6 +3,19 @@ name: Publier l'appli (GitHub Pages)
 on:
   push:
     branches: [main]
+    # Ne publier que si un fichier de l'appli change (README, tests et outils ne déclenchent rien)
+    paths:
+      - index.html
+      - style.css
+      - firebase-config.js
+      - logique.js
+      - sync.js
+      - app.js
+      - recettes-depart.json
+      - sw.js
+      - manifest.webmanifest
+      - "icon-*.png"
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
