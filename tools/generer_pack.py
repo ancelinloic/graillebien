@@ -289,6 +289,9 @@ def verifier():
                 if VIANDE.search(i["nom"]): erreurs.append(f"{r['nom']}: étiquette végétarien avec {i['nom']}")
     return erreurs
 
+# Recettes dont les quantités ne sont pas données pour 4 personnes.
+PORTIONS = {"d-x-pulled-beef": 6}
+
 # Quantité maximale plausible par unité (repère les « 500 » saisis en grammes pour un ingrédient compté à la pièce).
 PLAFONDS = {"": 16, "g": 3000, "ml": 2000, "cl": 75, "boîte": 6, "tranche": 16, "bouquet": 3, "c. à s.": 12, "c. à c.": 6, "pincée": 5, "sachet": 3}
 GROS = {"Biscuits à la cuillère", "Pâte à raviolis", "Gambas", "Huîtres", "Meringues"}
@@ -296,6 +299,7 @@ VIANDE = re.compile(r"lardon|jambon|poulet|volaille|bœuf|porc|\bveau|agneau|din
 
 if __name__ == "__main__":
     RECETTES.extend(charger_lots())
+    for r in RECETTES: r["portions"] = PORTIONS.get(r["id"], r["portions"])
     err = verifier()
     # empreinte de l'ancienne version des recettes corrigées : permet de les remplacer sur les téléphones si elles n'y ont pas été modifiées
     marques = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.json")

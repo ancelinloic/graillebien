@@ -57644,15 +57644,15 @@
  },
  {
   "id": "d-x-pulled-beef",
-  "nom": "Pulled beef (effiloché de bœuf)",
+  "nom": "Pulled beef fumé à la bière brune",
   "categorie": "Plat",
   "difficulte": 2,
   "budget": 2,
-  "prep": 30,
-  "cuisson": 255,
+  "prep": 40,
+  "cuisson": 215,
   "attente": 60,
   "emoji": "🥩",
-  "portions": 4,
+  "portions": 6,
   "tags": [
    "pour recevoir",
    "se congèle"
@@ -57660,13 +57660,13 @@
   "ingredients": [
    {
     "nom": "Paleron en un morceau",
-    "qte": 1000,
+    "qte": 1500,
     "unite": "g",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Paprika fumé",
-    "qte": 2,
+    "qte": 3,
     "unite": "c. à c.",
     "rayon": "Épicerie"
    },
@@ -57683,12 +57683,6 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Sucre roux",
-    "qte": 20,
-    "unite": "g",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Huile",
     "qte": 2,
     "unite": "c. à s.",
@@ -57696,9 +57690,15 @@
    },
    {
     "nom": "Oignon",
-    "qte": 2,
+    "qte": 4,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Sucre roux",
+    "qte": 15,
+    "unite": "g",
+    "rayon": "Épicerie"
    },
    {
     "nom": "Ail",
@@ -57708,21 +57708,15 @@
    },
    {
     "nom": "Concentré de tomates",
-    "qte": 2,
+    "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
    {
     "nom": "Bière",
-    "qte": 250,
+    "qte": 500,
     "unite": "ml",
     "rayon": "Boissons"
-   },
-   {
-    "nom": "Bouillon de bœuf",
-    "qte": 1,
-    "unite": "",
-    "rayon": "Épicerie"
    },
    {
     "nom": "Sauce soja",
@@ -57731,8 +57725,8 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Vinaigre de cidre",
-    "qte": 2,
+    "nom": "Moutarde",
+    "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -57741,8 +57735,15 @@
     "qte": 2,
     "unite": "",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre de cidre",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger 2 cuillères à café de sel, paprika fumé, cumin, poivre moulu et la moitié du sucre roux. En frotter le paleron, laisser reposer 1 heure au frais, ou toute la nuit.\nPréchauffer le four à 150 °C. Dans une cocotte allant au four, dorer la viande dans l'huile 3 à 4 minutes par face, puis la réserver.\nDans la cocotte, faire fondre les oignons émincés 10 minutes. Ajouter ail et concentré de tomates, 1 minute. Verser la bière en grattant le fond, puis le bouillon délayé dans 200 ml d'eau, la sauce soja, la moitié du vinaigre et le laurier.\nRemettre la viande : le liquide doit arriver à mi-hauteur. Couvrir et cuire 3 h 30 au four en la retournant une fois. Elle est prête quand une fourchette y tourne sans résistance (environ 95 °C à cœur), sinon prolonger par tranches de 30 minutes.\nSortir la viande et la laisser reposer 20 minutes, couverte.\nRetirer laurier et excès de gras. Faire bouillir le jus avec le reste du sucre 10 à 15 minutes, jusqu'à ce qu'il soit sirupeux, puis ajouter le reste du vinaigre.\nEffilocher la viande à la fourchette et la mélanger au jus petit à petit. Goûter avant de resaler.\nServir en burger, en tacos ou sur une purée. Se congèle très bien avec son jus."
+  "notes": "Couper le paleron en 3 gros morceaux. Mélanger paprika fumé, cumin, poivre moulu et du sel (2 cuillères à café rases pour 1,5 kg de viande), en frotter la viande. Laisser reposer 1 heure au frais, ou toute la nuit.\nPréchauffer le four à 150 °C. Dans une cocotte allant au four, dorer la viande dans l'huile 3 minutes par face, à feu moyen pour ne pas brûler le paprika. Réserver.\nDans la même cocotte, faire fondre les oignons émincés 15 à 20 minutes à feu doux, jusqu'à ce qu'ils blondissent. Ajouter le sucre roux (cassonade), l'ail écrasé et le concentré de tomates, remuer 2 minutes.\nVerser la bière brune, douce et peu amère (type abbaye), en grattant le fond. Laisser bouillir 5 minutes à découvert. Y délayer la sauce soja salée classique et la moutarde, ajouter le laurier.\nRemettre la viande et son jus : le liquide doit arriver à mi-hauteur, sinon compléter avec un peu d'eau. Couvrir et cuire au four 3 heures à 3 h 30, jusqu'à ce que la fourchette tourne sans résistance.\nSortir la viande et la laisser reposer 20 minutes, couverte. Pendant ce temps, retirer le laurier, dégraisser et faire réduire la sauce 15 à 20 minutes, jusqu'à ce qu'elle nappe la cuillère. Ajouter le vinaigre.\nEffilocher la viande, la mélanger petit à petit à la sauce et aux oignons. Goûter avant de resaler.\nServir en burger (pain brioché, coleslaw, pickles) ou avec des frites ou une purée. Se garde 3 jours au frais et se congèle bien avec sa sauce.",
+  "ancienne": "bh9vgt1q2"
  }
 ]
