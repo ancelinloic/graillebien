@@ -1,5 +1,5 @@
 """Session de batch cooking en navigateur. Lancer : python3 tests/e2e_batch.py"""
-import http.server, json, os, socketserver, threading
+import http.server, json, os, re, socketserver, threading
 from playwright.sync_api import sync_playwright
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,17 +24,15 @@ with sync_playwright() as p:
     page.goto(URL)
     page.click("nav [data-vue=reglages]"); page.click("text=Ajouter les recettes de départ")
     page.wait_for_selector("text=recettes ajoutées")
-    # planifier deux repas (même recette sur 2 repas) pour tester la fusion
-    page.click("nav [data-vue=planning]")
-    def choisir(i, nom):
-        page.locator(".choix-recette").nth(i).click()
-        page.fill("input[type=search]", nom)
-        page.locator(".liste .item-choix", has_text=nom).first.locator(".choisir").click()
-    choisir(0, "Chili con carne"); choisir(1, "Chili con carne"); choisir(2, "Gratin dauphinois")
     page.click("nav [data-vue=batch]")
-    page.click("text=Ajouter les repas de la semaine (2)")
-    ok(page.locator(".lot").count() == 2, "2 recettes ajoutées depuis la semaine (fusion du chili)")
-    ok("8 pers." in page.locator(".lot").filter(has_text="Chili").inner_text(), "chili : 4 + 4 = 8 personnes")
+    def choisir(nom):
+        page.click("text=+ Ajouter une recette")
+        page.fill("input[type=search]", nom)
+        page.locator(".liste .item-choix").filter(has=page.locator("strong", has_text=re.compile("^" + nom + "$"))).first.locator(".choisir").click()
+    choisir("Chili con carne"); choisir("Gratin dauphinois")
+    ok(page.locator(".lot").count() == 2, "2 recettes ajoutées")
+    page.locator(".lot").filter(has_text="Chili").locator("[aria-label=Doubler]").click()
+    ok("8 pers." in page.locator(".lot").filter(has_text="Chili").inner_text(), "chili doublé : 8 personnes")
     page.locator(".lot").filter(has_text="Chili").locator("[aria-label=Doubler]").click()
     ok("16 pers." in page.locator(".lot").filter(has_text="Chili").inner_text(), "bouton ×2")
     page.click("text=+ Ajouter une recette")
@@ -46,9 +44,10 @@ with sync_playwright() as p:
     page.locator(".liste .item-choix", has_text="Hachis parmentier").first.locator(".choisir").click()
     ok("Durée estimée" in page.inner_text(".resume"), "résumé de durée")
     page.screenshot(path=f"{SORTIE}/batch-choix.png")
-    page.click(".onglets >> text=Courses")
-    ok(page.locator(".article").count() > 10, "liste de courses fusionnée")
+    page.click("text=Voir la liste de courses")
+    ok(page.locator(".article").count() > 10, "liste de courses liée au batch")
     page.locator(".article input").first.check()
+    page.click("nav [data-vue=batch]")
     page.click(".onglets >> text=Cuisiner")
     ok(page.locator(".tache:not(.commun)").count() == 4, "4 tâches")
     ok(page.locator(".commun").count() == 1 and "oignon" in page.inner_text(".commun"), "étapes communes : oignon regroupé (chili + hachis)")
@@ -67,8 +66,8 @@ with sync_playwright() as p:
     page.reload()
     page.click("nav [data-vue=batch]")
     ok(page.locator(".lot, .tache:not(.commun)").count() >= 4, "la session survit au rechargement")
-    page.click("nav [data-vue=planning]")
-    ok(page.locator(".jour").count() == 7, "retour au planning")
+    page.click("nav [data-vue=courses]")
+    ok(page.locator(".article.fait").count() == 1, "coche gardée")
     page.click("nav [data-vue=batch]")
     ok(page.locator(".onglets").count() == 1 and page.locator(".tache:not(.commun), .lot").count() >= 4, "changer d'onglet n'efface pas la session")
     ok(not logs, f"aucune erreur JS {logs}")

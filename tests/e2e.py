@@ -48,15 +48,16 @@ with sync_playwright() as p:
     page.click("text=Enregistrer")
     ok(page.locator(".carte").count() == 1, "recette dans la liste")
 
-    # planifier : lundi midi
-    page.click("nav [data-vue=planning]")
-    page.locator(".choix-recette").first.click()
+    # batch
+    ok(page.locator("nav button").count() == 4 and page.locator("nav [data-vue=planning]").count() == 0, "plus d'onglet Planning")
+    page.click("nav [data-vue=batch]")
+    page.click("text=+ Ajouter une recette")
     page.locator(".item-choix", has_text="Gratin de pâtes").first.locator(".choisir").click()
-    ok("4" in page.locator(".repas .pas span").first.inner_text(), "4 convives par défaut")
+    ok("4 pers." in page.locator(".lot").first.inner_text(), "4 personnes par défaut")
     for _ in range(2):
-        page.locator(".repas .pas button").nth(1).click()
-    ok("6" in page.locator(".repas .pas span").first.inner_text(), "6 convives après 2 clics")
-    page.screenshot(path=f"{SORTIE}/3-planning.png", full_page=False)
+        page.locator(".lot [aria-label=Plus]").click()
+    ok("6 pers." in page.locator(".lot").first.inner_text(), "6 personnes après 2 clics")
+    page.screenshot(path=f"{SORTIE}/3-batch.png", full_page=False)
 
     # courses : 200 g pour 2 -> 600 g pour 6
     page.click("nav [data-vue=courses]")
@@ -65,7 +66,27 @@ with sync_playwright() as p:
     ok(txt.index("Fruits et légumes") < txt.index("Épicerie"), "rayons dans l'ordre")
     page.locator(".article input").first.check()
     ok(page.locator(".article.fait").count() == 1, "article coché")
+    # articles ajoutés à la main
+    page.click("text=+ Ajouter un article")
+    page.fill("#dlg-article input[name=nom]", "lessive"); page.fill("#dlg-article input[name=qte]", "1 bidon")
+    ok(page.input_value("#dlg-article select[name=rayon]") == "Entretien", "rayon de la lessive deviné")
+    page.click("#dlg-article button[value=suite]")
+    ok(page.locator("#dlg-article[open]").count() == 1 and page.input_value("#dlg-article input[name=nom]") == "", "« Valider et continuer » enchaîne")
+    page.fill("#dlg-article input[name=nom]", "Couches"); page.click("#dlg-article button[value=ok]")
+    page.click("text=+ Ajouter un article"); page.fill("#dlg-article input[name=nom]", "Zut"); page.click("#dlg-article button[value=annuler]")
+    txt = page.locator(".vue").inner_text()
+    ok("Lessive" in txt and "1 bidon" in txt and "Bébé" in txt and "Zut" not in txt, "articles ménagers dans la liste")
+    page.click("[aria-label='Modifier Lessive']"); page.fill("#dlg-article input[name=qte]", "2 bidons"); page.click("#dlg-article button[value=ok]")
+    ok("2 bidons" in page.locator(".vue").inner_text(), "article modifié")
+    page.locator(".article", has_text="Couches").locator("input").check()
     page.screenshot(path=f"{SORTIE}/4-courses.png")
+    page.click("text=Vider mes ajouts cochés (1)")
+    ok("Couches" not in page.locator(".vue").inner_text() and page.locator(".article.fait").count() == 1, "seuls mes ajouts cochés sont retirés")
+    page.click("nav [data-vue=batch]"); page.click("text=Recommencer"); page.click("nav [data-vue=courses]")
+    ok(page.locator(".article").count() == 1 and "Lessive" in page.locator(".vue").inner_text(), "ajouts manuels gardés quand on recommence un batch")
+    page.click("nav [data-vue=batch]"); page.click("text=+ Ajouter une recette")
+    page.locator(".liste .choisir").first.click()
+    page.click("nav [data-vue=courses]"); page.locator(".article", has_text="Tomates").locator("input").check()
 
     # persistance après rechargement
     page.reload()
@@ -97,12 +118,12 @@ with sync_playwright() as p:
     ok(True, "fichier invalide refusé sans casser les données")
     page.screenshot(path=f"{SORTIE}/5-reglages.png")
 
-    # suppression d'une recette -> retirée du planning
+    # suppression d'une recette -> retirée du batch
     page.click("nav [data-vue=recettes]")
     page.click(".carte")
     page.click("text=Supprimer")
-    page.click("nav [data-vue=planning]")
-    ok("Choisir une recette" in page.locator(".choix-recette").first.inner_text(), "repas retiré du planning après suppression")
+    page.click("nav [data-vue=batch]")
+    ok(page.locator(".lot").count() == 0, "recette retirée du batch après suppression")
 
     # hors ligne
     page.evaluate("navigator.serviceWorker.ready")

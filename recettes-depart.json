@@ -613,7 +613,7 @@
    },
    {
     "nom": "Farine",
-    "qte": 2,
+    "qte": 20,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -642,7 +642,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire dorer la viande en morceaux avec les lardons, saupoudrer de farine.\nAjouter oignons, ail, carottes, concentré, thym, puis le vin.\nMijoter 3 heures à feu très doux, couvert. Ajouter les champignons en fin de cuisson.\nServir avec des pommes de terre vapeur. Encore meilleur réchauffé le lendemain."
+  "notes": "Faire dorer la viande en morceaux avec les lardons, saupoudrer de farine.\nAjouter oignons, ail, carottes, concentré, thym, puis le vin.\nMijoter 3 heures à feu très doux, couvert. Ajouter les champignons en fin de cuisson.\nServir avec des pommes de terre vapeur. Encore meilleur réchauffé le lendemain.",
+  "ancienne": "1mnzrb6vv"
  },
  {
   "id": "d-chili-con-carne",
@@ -3083,7 +3084,7 @@
    },
    {
     "nom": "Farine",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -3112,7 +3113,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer la viande en cubes dans une cocotte, ajouter oignons et ail.\nSaupoudrer de farine, ajouter concentré, bouillon dilué dans 500 ml d'eau, thym et laurier.\nMijoter 1 h 30 à couvert, ajouter carottes et pommes de terre, cuire encore 45 minutes."
+  "notes": "Dorer la viande en cubes dans une cocotte, ajouter oignons et ail.\nSaupoudrer de farine, ajouter concentré, bouillon dilué dans 500 ml d'eau, thym et laurier.\nMijoter 1 h 30 à couvert, ajouter carottes et pommes de terre, cuire encore 45 minutes.",
+  "ancienne": "6kmpv3rn"
  },
  {
   "id": "d-daube-provencale",
@@ -6048,7 +6050,7 @@
   "ingredients": [
    {
     "nom": "Filet mignon de porc",
-    "qte": 700,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -6083,7 +6085,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer le filet entier avec l'oignon.\nAjouter les champignons, la moutarde et la crème.\nCuire 30 minutes à couvert à feu doux. Trancher et napper de sauce. Servir avec du riz."
+  "notes": "Dorer le filet entier avec l'oignon.\nAjouter les champignons, la moutarde et la crème.\nCuire 30 minutes à couvert à feu doux. Trancher et napper de sauce. Servir avec du riz.",
+  "ancienne": "tmrt7bhx"
  },
  {
   "id": "d-filet-mignon-miel-moutarde",
@@ -6103,7 +6106,7 @@
   "ingredients": [
    {
     "nom": "Filet mignon de porc",
-    "qte": 700,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -6138,7 +6141,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Badigeonner le filet de miel et de moutarde.\nLe poser dans un plat avec pommes de terre et carottes en morceaux, filet d'huile.\nCuire 35 minutes à 200 °C en arrosant."
+  "notes": "Badigeonner le filet de miel et de moutarde.\nLe poser dans un plat avec pommes de terre et carottes en morceaux, filet d'huile.\nCuire 35 minutes à 200 °C en arrosant.",
+  "ancienne": "1ldrhmnil"
  },
  {
   "id": "d-travers-porc-barbecue",
@@ -7268,7 +7272,7 @@
    },
    {
     "nom": "Farine",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -7279,7 +7283,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer l'agneau, saupoudrer de farine.\nAjouter oignons, tomate, thym et 500 ml d'eau, mijoter 1 h.\nAjouter carottes, navets, pommes de terre 30 minutes, puis petits pois 10 minutes."
+  "notes": "Dorer l'agneau, saupoudrer de farine.\nAjouter oignons, tomate, thym et 500 ml d'eau, mijoter 1 h.\nAjouter carottes, navets, pommes de terre 30 minutes, puis petits pois 10 minutes.",
+  "ancienne": "tom9nwnu"
  },
  {
   "id": "d-cotes-agneau-herbes",
@@ -8669,7 +8674,7 @@
    },
    {
     "nom": "Farine",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -8686,7 +8691,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer le poulet et les lardons.\nAjouter oignons, carottes, ail, farine puis le vin et le thym.\nMijoter 1 h 30, ajouter les champignons en fin de cuisson. Servir avec des pommes de terre vapeur."
+  "notes": "Dorer le poulet et les lardons.\nAjouter oignons, carottes, ail, farine puis le vin et le thym.\nMijoter 1 h 30, ajouter les champignons en fin de cuisson. Servir avec des pommes de terre vapeur.",
+  "ancienne": "czs071pk"
  },
  {
   "id": "d-poule-au-pot",
@@ -10217,7 +10223,7 @@
   "ingredients": [
    {
     "nom": "Ailes de poulet",
-    "qte": 1000,
+    "qte": 12,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -10252,7 +10258,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger les épices, miel, soja et huile.\nEnrober les ailes.\nCuire 40 minutes à 200 °C en retournant à mi-cuisson."
+  "notes": "Mélanger les épices, miel, soja et huile.\nEnrober les ailes.\nCuire 40 minutes à 200 °C en retournant à mi-cuisson.",
+  "ancienne": "1x3f9k7fx"
  },
  {
   "id": "d-poulet-roti-barbecue",
@@ -11759,7 +11766,7 @@
   "ingredients": [
    {
     "nom": "Filets de cabillaud",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -11794,7 +11801,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pocher le poisson dans le lait avec l'ail 10 minutes.\nÉcraser pommes de terre cuites avec le poisson émietté, l'huile et le lait de cuisson.\nGratiner avec du fromage 20 minutes à 200 °C."
+  "notes": "Pocher le poisson dans le lait avec l'ail 10 minutes.\nÉcraser pommes de terre cuites avec le poisson émietté, l'huile et le lait de cuisson.\nGratiner avec du fromage 20 minutes à 200 °C.",
+  "ancienne": "1yyms77ib"
  },
  {
   "id": "d-parmentier-poisson",
@@ -11814,7 +11822,7 @@
   "ingredients": [
    {
     "nom": "Filets de lieu",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -11849,7 +11857,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pocher le poisson dans le lait, l'émietter.\nFaire fondre les poireaux au beurre, mélanger avec le poisson.\nRecouvrir de purée au lait et fromage, gratiner 30 minutes à 200 °C."
+  "notes": "Pocher le poisson dans le lait, l'émietter.\nFaire fondre les poireaux au beurre, mélanger avec le poisson.\nRecouvrir de purée au lait et fromage, gratiner 30 minutes à 200 °C.",
+  "ancienne": "1gcdj94hq"
  },
  {
   "id": "d-filet-merlu-sauce-beurre-blanc",
@@ -13231,13 +13240,13 @@
   "ingredients": [
    {
     "nom": "Filets de merlu",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Filets de lieu",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -13290,7 +13299,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Faire revenir oignon, fenouil et ail, ajouter tomate, safran, 1,5 L d'eau et pommes de terre.\nCuire 20 minutes, ajouter le poisson coupé 8 minutes puis les moules 5 minutes.\nServir avec du pain grillé."
+  "notes": "Faire revenir oignon, fenouil et ail, ajouter tomate, safran, 1,5 L d'eau et pommes de terre.\nCuire 20 minutes, ajouter le poisson coupé 8 minutes puis les moules 5 minutes.\nServir avec du pain grillé.",
+  "ancienne": "156j46hqz"
  },
  {
   "id": "d-fish-and-chips",
@@ -13423,7 +13433,7 @@
   "ingredients": [
    {
     "nom": "Filets de lieu",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -13452,7 +13462,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Disposer épinards et poisson en morceaux dans un plat.\nVerser crème battue avec l'œuf, fromage.\nCuire 30 minutes à 190 °C."
+  "notes": "Disposer épinards et poisson en morceaux dans un plat.\nVerser crème battue avec l'œuf, fromage.\nCuire 30 minutes à 190 °C.",
+  "ancienne": "1tv2b5web"
  },
  {
   "id": "d-lasagnes-saumon-epinards",
@@ -13634,7 +13645,7 @@
   "ingredients": [
    {
     "nom": "Filets de lieu",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -13675,7 +13686,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Couper poisson et légumes en cubes.\nMariner 30 minutes avec huile, citron et herbes.\nEnfiler sur des piques, griller 8 à 10 minutes."
+  "notes": "Couper poisson et légumes en cubes.\nMariner 30 minutes avec huile, citron et herbes.\nEnfiler sur des piques, griller 8 à 10 minutes.",
+  "ancienne": "amysooj4"
  },
  {
   "id": "d-poisson-sauce-tomate-riz",
@@ -15323,13 +15335,14 @@
     "rayon": "Crèmerie"
    },
    {
-    "nom": "Bouillon de volaille",
+    "nom": "Bouillon de légumes",
     "qte": 1,
     "unite": "",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire suer l'oignon au beurre, ajouter le riz et le nacrer.\nAjouter 600 ml d'eau et le bouillon, cuire 12 minutes à couvert à feu doux."
+  "notes": "Faire suer l'oignon au beurre, ajouter le riz et le nacrer.\nAjouter 600 ml d'eau et le bouillon, cuire 12 minutes à couvert à feu doux.",
+  "ancienne": "k4chvch"
  },
  {
   "id": "d-riz-jambon-petits-pois",
@@ -15917,7 +15930,6 @@
   "emoji": "🧅",
   "portions": 4,
   "tags": [
-   "végétarien",
    "au four"
   ],
   "ingredients": [
@@ -15958,7 +15970,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire fondre les oignons émincés 30 minutes à l'huile à feu doux.\nÉtaler sur la pâte, décorer d'anchois et d'olives.\nCuire 20 minutes à 210 °C."
+  "notes": "Faire fondre les oignons émincés 30 minutes à l'huile à feu doux.\nÉtaler sur la pâte, décorer d'anchois et d'olives.\nCuire 20 minutes à 210 °C.",
+  "ancienne": "1it0v2ig1"
  },
  {
   "id": "d-tarte-tomates-moutarde",
@@ -18989,7 +19002,6 @@
   "emoji": "🫘",
   "portions": 4,
   "tags": [
-   "végétarien",
    "une seule casserole",
    "se congèle"
   ],
@@ -19031,7 +19043,8 @@
     "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Faire revenir oignon et ail.\nAjouter tomate, haricots et thym, cuire 20 minutes.\nServir avec des saucisses grillées."
+  "notes": "Faire revenir oignon et ail.\nAjouter tomate, haricots et thym, cuire 20 minutes.\nServir avec des saucisses grillées.",
+  "ancienne": "1el9grsh1"
  },
  {
   "id": "d-flageolets-saucisses",
@@ -19271,7 +19284,7 @@
    },
    {
     "nom": "Farine",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -19282,7 +19295,7 @@
     "rayon": "Boissons"
    },
    {
-    "nom": "Bouillon de volaille",
+    "nom": "Bouillon de légumes",
     "qte": 2,
     "unite": "",
     "rayon": "Épicerie"
@@ -19300,7 +19313,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Faire dorer les oignons émincés au beurre 20 minutes, saupoudrer de farine.\nAjouter vin et 1 L d'eau avec le bouillon, cuire 20 minutes.\nVerser dans des bols avec tranches de pain et fromage, gratiner 5 minutes."
+  "notes": "Faire dorer les oignons émincés au beurre 20 minutes, saupoudrer de farine.\nAjouter vin et 1 L d'eau avec le bouillon, cuire 20 minutes.\nVerser dans des bols avec tranches de pain et fromage, gratiner 5 minutes.",
+  "ancienne": "2nqf1hjy"
  },
  {
   "id": "d-minestrone",
@@ -19443,7 +19457,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 600,
+    "qte": 5,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -19472,7 +19486,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Faire revenir l'oignon, ajouter carottes en rondelles et cumin.\nAjouter bouillon et 800 ml d'eau, cuire 25 minutes.\nMixer avec la crème."
+  "notes": "Faire revenir l'oignon, ajouter carottes en rondelles et cumin.\nAjouter bouillon et 800 ml d'eau, cuire 25 minutes.\nMixer avec la crème.",
+  "ancienne": "1tni2m8f3"
  },
  {
   "id": "d-veloute-courgettes-chevre",
@@ -20080,7 +20095,7 @@
   "ingredients": [
    {
     "nom": "Betteraves cuites",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -20109,7 +20124,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Faire revenir l'oignon.\nAjouter betteraves, pomme de terre, bouillon, 600 ml d'eau, cuire 15 minutes.\nMixer, servir avec une cuillère de yaourt."
+  "notes": "Faire revenir l'oignon.\nAjouter betteraves, pomme de terre, bouillon, 600 ml d'eau, cuire 15 minutes.\nMixer, servir avec une cuillère de yaourt.",
+  "ancienne": "19owreefn"
  },
  {
   "id": "d-soupe-chou-lardons",
@@ -21856,7 +21872,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 800,
+    "qte": 7,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -21879,7 +21895,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire carottes et pomme de terre 25 minutes.\nÉcraser avec beurre et lait."
+  "notes": "Cuire carottes et pomme de terre 25 minutes.\nÉcraser avec beurre et lait.",
+  "ancienne": "muolmfbe"
  },
  {
   "id": "d-puree-celeri",
@@ -21940,7 +21957,7 @@
   "ingredients": [
    {
     "nom": "Panais",
-    "qte": 600,
+    "qte": 4,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -21963,7 +21980,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire panais et pommes de terre 25 minutes.\nÉcraser avec beurre et lait."
+  "notes": "Cuire panais et pommes de terre 25 minutes.\nÉcraser avec beurre et lait.",
+  "ancienne": "1abioqdam"
  },
  {
   "id": "d-frites-four",
@@ -22192,7 +22210,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 700,
+    "qte": 6,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -22215,7 +22233,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire les carottes en rondelles à couvert avec beurre, sucre, un peu d'eau 20 minutes.\nLaisser réduire jusqu'à glaçage."
+  "notes": "Cuire les carottes en rondelles à couvert avec beurre, sucre, un peu d'eau 20 minutes.\nLaisser réduire jusqu'à glaçage.",
+  "ancienne": "7djndubt"
  },
  {
   "id": "d-petits-pois-carottes",
@@ -23174,7 +23193,6 @@
   "emoji": "🫑",
   "portions": 4,
   "tags": [
-   "végétarien",
    "une seule casserole"
   ],
   "ingredients": [
@@ -23221,7 +23239,8 @@
     "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Faire fondre oignons et poivrons 15 minutes.\nAjouter tomates, ail et piment, cuire 15 minutes.\nVerser les œufs battus, remuer à feu doux. Servir avec du jambon cru."
+  "notes": "Faire fondre oignons et poivrons 15 minutes.\nAjouter tomates, ail et piment, cuire 15 minutes.\nVerser les œufs battus, remuer à feu doux. Servir avec du jambon cru.",
+  "ancienne": "1ndj6pqja"
  },
  {
   "id": "d-waterzooi-poulet",
@@ -26982,7 +27001,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -27006,7 +27025,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 100,
+    "qte": 7,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -27029,7 +27048,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger œufs, sucre, huile, puis farine, levure, cannelle.\nAjouter carottes râpées et noix.\nCuire 40 minutes à 180 °C."
+  "notes": "Mélanger œufs, sucre, huile, puis farine, levure, cannelle.\nAjouter carottes râpées et noix.\nCuire 40 minutes à 180 °C.",
+  "ancienne": "i9z1g1ix"
  },
  {
   "id": "d-gateau-noix-coco",
@@ -28603,7 +28623,6 @@
   "emoji": "🫒",
   "portions": 4,
   "tags": [
-   "végétarien",
    "léger"
   ],
   "ingredients": [
@@ -28644,7 +28663,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mixer les olives dénoyautées avec les câpres, les anchois et l'ail.\nAjouter l'huile en filet et le jus de citron.\nServir sur des toasts ou avec des crudités."
+  "notes": "Mixer les olives dénoyautées avec les câpres, les anchois et l'ail.\nAjouter l'huile en filet et le jus de citron.\nServir sur des toasts ou avec des crudités.",
+  "ancienne": "yf2tcogh"
  },
  {
   "id": "d-ap-allumettes-fromage",
@@ -28931,7 +28951,7 @@
   "ingredients": [
    {
     "nom": "Feta",
-    "qte": 2,
+    "qte": 400,
     "unite": "g",
     "rayon": "Crèmerie"
    },
@@ -28954,7 +28974,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Poser la feta dans un plat, l'arroser d'huile et de miel, parsemer de thym.\nCuire 15 minutes à 200 °C.\nServir tiède avec du pain."
+  "notes": "Poser la feta dans un plat, l'arroser d'huile et de miel, parsemer de thym.\nCuire 15 minutes à 200 °C.\nServir tiède avec du pain.",
+  "ancienne": "1r4v38lci"
  },
  {
   "id": "d-ap-camembert-roti",
@@ -29261,7 +29282,7 @@
    },
    {
     "nom": "Tomates concassées",
-    "qte": 200,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -29284,7 +29305,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Étaler la pâte, découper des disques avec un verre.\nGarnir de sauce tomate, de jambon, de mozzarella et d'origan.\nCuire 12 minutes à 220 °C."
+  "notes": "Étaler la pâte, découper des disques avec un verre.\nGarnir de sauce tomate, de jambon, de mozzarella et d'origan.\nCuire 12 minutes à 220 °C.",
+  "ancienne": "uqd8toez"
  },
  {
   "id": "d-ap-tarte-soleil",
@@ -29394,13 +29416,13 @@
    },
    {
     "nom": "Rillettes",
-    "qte": 1,
+    "qte": 150,
     "unite": "g",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Pâté de campagne",
-    "qte": 1,
+    "qte": 150,
     "unite": "g",
     "rayon": "Boucherie / poisson"
    },
@@ -29412,7 +29434,7 @@
    },
    {
     "nom": "Cornichons",
-    "qte": 1,
+    "qte": 60,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -29423,7 +29445,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Trancher le jambon cru, le comté, le pâté et la baguette.\nDisposer sur une planche avec les rillettes et les cornichons.\nServir à température ambiante."
+  "notes": "Trancher le jambon cru, le comté, le pâté et la baguette.\nDisposer sur une planche avec les rillettes et les cornichons.\nServir à température ambiante.",
+  "ancienne": "5xbpfhhg"
  },
  {
   "id": "d-ap-plateau-fromages",
@@ -29551,7 +29574,7 @@
    },
    {
     "nom": "Chapelure",
-    "qte": 3,
+    "qte": 30,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -29568,7 +29591,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger la viande avec l'oignon haché, le persil, la chapelure et l'œuf.\nFormer de petites boulettes.\nLes faire dorer 12 minutes à la poêle, servir avec du ketchup."
+  "notes": "Mélanger la viande avec l'oignon haché, le persil, la chapelure et l'œuf.\nFormer de petites boulettes.\nLes faire dorer 12 minutes à la poêle, servir avec du ketchup.",
+  "ancienne": "vrwr4ch7"
  },
  {
   "id": "d-ap-oeufs-farcis-thon",
@@ -29964,7 +29988,7 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Bouillon de volaille",
+    "nom": "Bouillon de légumes",
     "qte": 1,
     "unite": "",
     "rayon": "Épicerie"
@@ -29982,7 +30006,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Faire fondre l'oignon émincé dans le beurre.\nAjouter les marrons et le bouillon dilué dans 600 ml d'eau, cuire 20 minutes.\nMixer avec la crème, rectifier l'assaisonnement."
+  "notes": "Faire fondre l'oignon émincé dans le beurre.\nAjouter les marrons et le bouillon dilué dans 600 ml d'eau, cuire 20 minutes.\nMixer avec la crème, rectifier l'assaisonnement.",
+  "ancienne": "h95aeft"
  },
  {
   "id": "d-fe-gambas-flambees",
@@ -31079,7 +31104,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 30,
+    "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -31114,7 +31139,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Couper la viande en cubes de 2 cm.\nChauffer l'huile dans le caquelon.\nFaire cuire les cubes de viande à la table, au gré de chacun.\nServir avec des pommes de terre vapeur et un assortiment de sauces et de cornichons."
+  "notes": "Couper la viande en cubes de 2 cm.\nChauffer l'huile dans le caquelon.\nFaire cuire les cubes de viande à la table, au gré de chacun.\nServir avec des pommes de terre vapeur et un assortiment de sauces et de cornichons.",
+  "ancienne": "cdedgml2"
  },
  {
   "id": "d-fe-ballotins-poulet",
@@ -32364,7 +32390,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire mariner les viandes coupées en cubes dans le vin blanc avec légumes et thym pendant une nuit.\nDisposer en couches avec les pommes de terre en rondelles dans une cocotte.\nCouvrir, cuire 3 heures à 160 °C."
+  "notes": "Faire mariner une nuit les viandes en cubes dans le vin blanc avec oignon, carottes, poireaux et thym.\nDisposer en couches avec les pommes de terre en rondelles dans une cocotte.\nCouvrir, cuire 3 heures à 160 °C.",
+  "ancienne": "1fe36k0pd"
  },
  {
   "id": "d-x-tarte-oignon-alsacienne",
@@ -32784,12 +32811,6 @@
     "rayon": "Boucherie / poisson"
    },
    {
-    "nom": "Maquereaux en boîte",
-    "qte": 2,
-    "unite": "boîte",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Pommes de terre",
     "qte": 800,
     "unite": "g",
@@ -32806,9 +32827,16 @@
     "qte": 40,
     "unite": "g",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Pain de campagne",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
    }
   ],
-  "notes": "Faire revenir les oignons dans le beurre, ajouter les pommes de terre en rondelles et 1 litre d'eau.\nCuire 15 minutes, ajouter les poissons en morceaux.\nCuire 10 minutes, servir avec du pain."
+  "notes": "Faire revenir les oignons dans le beurre, ajouter les pommes de terre en rondelles et 1 litre d'eau.\nCuire 15 minutes, ajouter les poissons en morceaux.\nCuire 10 minutes, servir avec du pain.",
+  "ancienne": "aapwczim"
  },
  {
   "id": "d-x-galette-saucisse",
@@ -33370,7 +33398,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pocher les filets dans le vin blanc 8 minutes.\nFaire revenir les champignons, ajouter les crevettes et la crème, réduire.\nNapper les filets."
+  "notes": "Pocher les filets dans le vin blanc 8 minutes, réserver au chaud.\nFaire revenir les champignons dans le beurre 10 minutes, ajouter les crevettes, le jus de cuisson et la crème, laisser réduire 5 minutes.\nNapper les filets.",
+  "ancienne": "16qyqmuh3"
  },
  {
   "id": "d-x-teurgoule",
@@ -33512,7 +33541,8 @@
     "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Cuire les pommes de terre en rondelles 10 minutes.\nLes alterner avec l'oignon, les lardons et le camembert en tranches.\nVerser la crème, cuire 30 minutes à 190 °C."
+  "notes": "Cuire les pommes de terre en rondelles 10 minutes à l'eau.\nLes alterner avec l'oignon, les lardons et le camembert en tranches.\nVerser la crème, cuire 30 minutes à 190 °C.",
+  "ancienne": "9774hign"
  },
  {
   "id": "d-x-camembert-pane",
@@ -33640,14 +33670,8 @@
   ],
   "ingredients": [
    {
-    "nom": "Poulet entier",
-    "qte": 1,
-    "unite": "",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Lapin",
-    "qte": 1,
+    "qte": 0.5,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -33674,9 +33698,22 @@
     "qte": 1,
     "unite": "c. à c.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cuisses de poulet",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Frites",
+    "qte": 600,
+    "unite": "g",
+    "rayon": "Surgelés"
    }
   ],
-  "notes": "Cuire les viandes avec oignons et thym 2 heures dans l'eau vinaigrée.\nDésosser, tasser dans une terrine, couvrir de bouillon filtré.\nLaisser prendre en gelée 4 heures, servir avec des frites."
+  "notes": "Cuire les viandes avec oignons et thym 2 heures dans l'eau vinaigrée.\nDésosser, tasser dans une terrine, couvrir de bouillon filtré.\nLaisser prendre en gelée 4 heures, servir avec des frites.",
+  "ancienne": "tbxnn2is"
  },
  {
   "id": "d-x-hochepot",
@@ -33801,7 +33838,7 @@
   "budget": 1,
   "prep": 15,
   "cuisson": 25,
-  "attente": 0,
+  "attente": 60,
   "emoji": "🥧",
   "portions": 4,
   "tags": [
@@ -33852,7 +33889,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pétrir farine, levure, œufs, lait et beurre, laisser lever 1 heure.\nÉtaler, parsemer de sucre roux, de beurre et de crème.\nCuire 25 minutes à 200 °C."
+  "notes": "Pétrir farine, levure, œufs, lait et beurre, laisser lever 1 heure.\nÉtaler, parsemer de sucre roux, de beurre et de crème.\nCuire 25 minutes à 200 °C.",
+  "ancienne": "fb7c93i1"
  },
  {
   "id": "d-x-lapin-biere",
@@ -34025,9 +34063,16 @@
     "qte": 1,
     "unite": "bouquet",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Crème liquide",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mariner les viandes hachées au vin blanc avec échalotes et persil.\nGarnir une pâte, couvrir de la seconde, dorer.\nCuire 1 heure à 190 °C, verser un mélange œuf-crème par la cheminée."
+  "notes": "Couper le porc et le veau en petits morceaux, les mariner au moins 4 heures au vin blanc avec échalotes et persil.\nÉgoutter, répartir sur une pâte en laissant un bord, couvrir de la seconde pâte, souder et dorer avec un peu d'œuf battu. Percer une cheminée.\nCuire 45 minutes à 190 °C, verser le mélange œuf et crème par la cheminée, cuire encore 15 minutes.",
+  "ancienne": "10tq0najr"
  },
  {
   "id": "d-x-tarte-mirabelles",
@@ -34143,12 +34188,6 @@
   ],
   "ingredients": [
    {
-    "nom": "Poitrine de porc",
-    "qte": 600,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Persil",
     "qte": 2,
     "unite": "bouquet",
@@ -34177,9 +34216,16 @@
     "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Jambon demi-sel",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Cuire le jambon 2 heures avec vin blanc, ail et échalotes.\nEffilocher, mélanger avec le persil haché, tasser dans un moule.\nCouvrir de bouillon gélifié, réfrigérer une nuit."
+  "notes": "Cuire le jambon 2 heures à petits frémissements, couvert d'eau, avec vin blanc, ail et échalotes.\nEffilocher, mélanger avec le persil haché, tasser dans une terrine.\nFaire fondre la gélatine ramollie dans 400 ml de bouillon filtré, verser dessus, réfrigérer une nuit.",
+  "ancienne": "8z1830il"
  },
  {
   "id": "d-x-oeufs-meurette",
@@ -34237,9 +34283,16 @@
     "qte": 1,
     "unite": "",
     "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Vinaigre",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir lardons, échalotes et champignons, mouiller au vin rouge, réduire de moitié.\nPocher les œufs 3 minutes dans l'eau vinaigrée.\nServir sur du pain grillé, nappés de sauce."
+  "notes": "Faire revenir lardons, échalotes et champignons dans le beurre, mouiller au vin rouge et réduire de moitié, environ 15 minutes.\nPocher les œufs 3 minutes dans l'eau vinaigrée.\nServir sur des tranches de baguette grillées, nappés de sauce.",
+  "ancienne": "19el6iuj7"
  },
  {
   "id": "d-x-poulet-gaston-gerard",
@@ -34351,7 +34404,7 @@
   "difficulte": 1,
   "budget": 2,
   "prep": 15,
-  "cuisson": 45,
+  "cuisson": 50,
   "attente": 0,
   "emoji": "🥔",
   "portions": 4,
@@ -34392,7 +34445,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire la saucisse 20 minutes à l'eau et la trancher.\nAlterner dans un plat avec pommes de terre en rondelles, oignon, comté.\nVerser la crème, cuire 30 minutes à 190 °C."
+  "notes": "Cuire la saucisse 20 minutes à l'eau frémissante, ajouter les pommes de terre en rondelles pour les 10 dernières minutes. Trancher la saucisse.\nAlterner dans un plat pommes de terre, saucisse, oignon et comté.\nVerser la crème, cuire 30 minutes à 190 °C.",
+  "ancienne": "17livieh0"
  },
  {
   "id": "d-x-fondue-comtoise",
@@ -34511,7 +34565,7 @@
   "budget": 2,
   "prep": 20,
   "cuisson": 25,
-  "attente": 0,
+  "attente": 120,
   "emoji": "🍰",
   "portions": 4,
   "tags": [
@@ -34532,25 +34586,14 @@
     "rayon": "Crèmerie"
    },
    {
-    "nom": "Sucre",
-    "qte": 60,
-    "unite": "g",
-    "rayon": "Épicerie"
-   },
-   {
-    "nom": "Œufs",
-    "qte": 1,
-    "unite": "",
-    "rayon": "Crèmerie"
-   },
-   {
-    "nom": "Amandes",
-    "qte": 80,
+    "nom": "Pralines roses",
+    "qte": 200,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire la pâte à blanc 15 minutes.\nMixer les amandes caramélisées avec la crème chaude.\nVerser, cuire 10 minutes à 180 °C."
+  "notes": "Cuire la pâte à blanc 15 minutes à 180 °C.\nConcasser les pralines, les faire fondre à feu doux dans la crème 10 minutes, jusqu'à ce que le mélange épaississe.\nVerser sur la pâte, laisser prendre 2 heures au frais.",
+  "ancienne": "gzdq13dk"
  },
  {
   "id": "d-x-gratin-ravioles",
@@ -34772,7 +34815,7 @@
   "difficulte": 1,
   "budget": 2,
   "prep": 15,
-  "cuisson": 35,
+  "cuisson": 40,
   "attente": 0,
   "emoji": "🌽",
   "portions": 4,
@@ -34812,7 +34855,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire la polenta dans le lait et l'eau 10 minutes.\nÉtaler, ajouter saucisses en rondelles et oignon, couvrir de reblochon.\nGratiner 20 minutes à 200 °C."
+  "notes": "Dorer les saucisses avec l'oignon 15 minutes, puis les couper en rondelles.\nCuire la polenta 10 minutes dans le lait et 500 ml d'eau en remuant.\nÉtaler la polenta dans un plat, ajouter saucisses et oignon, couvrir de reblochon. Gratiner 15 minutes à 200 °C.",
+  "ancienne": "tkms4tes"
  },
  {
   "id": "d-x-soupe-savoyarde",
@@ -34973,7 +35017,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Frotter un plat d'ail, alterner pommes de terre en rondelles, oignon et lardons.\nVerser la crème, couvrir de reblochon en tranches.\nCuire 45 minutes à 190 °C."
+  "notes": "Cuire les pommes de terre en rondelles 10 minutes à l'eau.\nFrotter un plat d'ail, alterner pommes de terre, oignon et lardons revenus.\nVerser la crème, couvrir de reblochon en tranches. Cuire 35 minutes à 190 °C.",
+  "ancienne": "iewehti7"
  },
  {
   "id": "d-x-garbure",
@@ -34982,7 +35027,7 @@
   "difficulte": 2,
   "budget": 2,
   "prep": 25,
-  "cuisson": 150,
+  "cuisson": 120,
   "attente": 0,
   "emoji": "🍲",
   "portions": 4,
@@ -35034,7 +35079,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire la poitrine 30 minutes dans l'eau avec légumes en morceaux.\nAjouter haricots et pommes de terre.\nAjouter les cuisses de canard confites 20 minutes avant la fin."
+  "notes": "Cuire la poitrine fumée 1 heure à petits frémissements dans 2 litres d'eau, avec carottes et navets en morceaux.\nAjouter le chou émincé et les pommes de terre, cuire 40 minutes.\nAjouter les haricots blancs et les cuisses de canard confites, cuire 20 minutes.",
+  "ancienne": "641153ks"
  },
  {
   "id": "d-x-magret-cepes",
@@ -35059,13 +35105,13 @@
    },
    {
     "nom": "Cèpes",
-    "qte": 50,
+    "qte": 200,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
    {
     "nom": "Champignons de Paris",
-    "qte": 200,
+    "qte": 100,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -35088,7 +35134,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Quadriller et saisir les magrets côté peau 8 minutes, côté chair 4 minutes.\nFaire revenir les champignons avec ail et persil, ajouter la crème.\nTrancher les magrets, napper."
+  "notes": "Quadriller la peau des magrets, les saisir côté peau 8 minutes puis côté chair 4 minutes.\nFaire revenir cèpes et champignons avec ail et persil, ajouter la crème.\nTrancher les magrets, napper.",
+  "ancienne": "kjhttwie"
  },
  {
   "id": "d-x-salade-landaise",
@@ -35257,7 +35304,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Préparer une pâte sablée (farine, beurre, sucre, 1 œuf).\nCrème pâtissière : cuire lait, 2 jaunes, maïzena et vanille.\nGarnir la pâte, couvrir d'un disque de pâte, dorer, cuire 45 minutes à 170 °C."
+  "notes": "Préparer une pâte avec farine, beurre, sucre et 1 œuf, la laisser 2 heures au frais.\nCrème pâtissière : cuire lait, 2 jaunes, maïzena et vanille en fouettant.\nGarnir la moitié de la pâte étalée avec la crème, couvrir du reste, dorer. Cuire 45 minutes à 170 °C.",
+  "ancienne": "14aknuzj8"
  },
  {
   "id": "d-x-tourin-ail",
@@ -35294,19 +35342,20 @@
     "rayon": "Crèmerie"
    },
    {
-    "nom": "Bouillon de volaille",
+    "nom": "Baguette",
+    "qte": 0.5,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Bouillon de légumes",
     "qte": 1,
     "unite": "",
     "rayon": "Épicerie"
-   },
-   {
-    "nom": "Baguette",
-    "qte": 4,
-    "unite": "",
-    "rayon": "Boulangerie"
    }
   ],
-  "notes": "Cuire les gousses d'ail avec les pommes de terre dans 1 litre d'eau et le bouillon 20 minutes.\nMixer, ajouter les œufs battus hors du feu.\nServir sur du pain grillé."
+  "notes": "Cuire les gousses d'ail avec les pommes de terre dans 1 litre d'eau et le bouillon 20 minutes.\nMixer, ajouter les œufs battus hors du feu.\nServir sur du pain grillé.",
+  "ancienne": "1y27us7fe"
  },
  {
   "id": "d-x-haricots-tarbais",
@@ -35536,9 +35585,16 @@
     "qte": 600,
     "unite": "g",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
    }
   ],
-  "notes": "Faire revenir oignons et fenouil, ajouter tomates, safran et 1 litre d'eau.\nCuire les pommes de terre 15 minutes dans le bouillon.\nAjouter poissons et fruits de mer, cuire 8 minutes. Servir avec du pain."
+  "notes": "Faire revenir oignons et fenouil, ajouter tomates, safran et 1 litre d'eau.\nCuire les pommes de terre 15 minutes dans le bouillon.\nAjouter poissons et fruits de mer, cuire 8 minutes. Servir avec du pain.",
+  "ancienne": "1602voioy"
  },
  {
   "id": "d-x-soupe-pistou",
@@ -35677,19 +35733,20 @@
   ],
   "ingredients": [
    {
-    "nom": "Pois chiches",
-    "qte": 1,
-    "unite": "boîte",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Huile d'olive",
     "qte": 4,
     "unite": "c. à s.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine de pois chiches",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire 150 g de farine de pois chiches mixés avec 500 ml d'eau en remuant 10 minutes.\nCouler en plaque, laisser prendre 2 heures.\nCouper en frites, dorer dans l'huile d'olive."
+  "notes": "Porter à ébullition 1 litre d'eau salée avec 1 cuillère d'huile d'olive, verser la farine de pois chiches en pluie et remuer 10 minutes à feu doux.\nCouler en plaque huilée, laisser prendre 2 heures.\nCouper en bâtonnets, dorer dans le reste de l'huile d'olive.",
+  "ancienne": "13a956v9z"
  },
  {
   "id": "d-x-socca",
@@ -35708,19 +35765,20 @@
   ],
   "ingredients": [
    {
-    "nom": "Pois chiches",
-    "qte": 1,
-    "unite": "boîte",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Huile d'olive",
     "qte": 4,
     "unite": "c. à s.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine de pois chiches",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mixer les pois chiches avec 200 ml d'eau et 2 cuillères d'huile, reposer 1 heure.\nVerser en couche fine dans une poêle huilée.\nCuire 10 minutes sous le gril."
+  "notes": "Fouetter la farine de pois chiches avec 400 ml d'eau, 2 cuillères d'huile d'olive et du sel, reposer 1 heure.\nVerser en couche fine dans une grande plaque huilée et bien chaude.\nCuire 10 minutes sous le gril du four, poivrer généreusement.",
+  "ancienne": "13co97u9u"
  },
  {
   "id": "d-x-poulet-provencal",
@@ -35789,13 +35847,12 @@
   "emoji": "🥕",
   "portions": 4,
   "tags": [
-   "végétarien",
    "léger"
   ],
   "ingredients": [
    {
     "nom": "Anchois",
-    "qte": 2,
+    "qte": 1,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -35836,7 +35893,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Écraser les anchois avec l'ail, monter à l'huile d'olive, ajouter le vinaigre.\nServir avec des bâtonnets de légumes."
+  "notes": "Écraser les anchois avec l'ail, monter à l'huile d'olive, ajouter le vinaigre.\nServir avec des bâtonnets de légumes.",
+  "ancienne": "ivuij6ht"
  },
  {
   "id": "d-x-fougasse-olives",
@@ -36048,9 +36106,16 @@
     "qte": 80,
     "unite": "g",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir les lardons et l'oignon.\nAjouter légumes en dés et 1,5 litre d'eau, cuire 35 minutes.\nAjouter pâtes et haricots, cuire 10 minutes."
+  "notes": "Faire revenir les lardons et l'oignon.\nAjouter légumes en dés et 1,5 litre d'eau, cuire 35 minutes.\nAjouter pâtes et haricots, cuire 10 minutes.",
+  "ancienne": "prgxb1hh"
  },
  {
   "id": "d-x-fiadone",
@@ -36136,13 +36201,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Huile",
-    "qte": 6,
-    "unite": "c. à s.",
+    "nom": "Huile de friture",
+    "qte": 500,
+    "unite": "ml",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger ricotta, œufs, farine et sucre.\nFormer des boulettes à la cuillère.\nLes faire dorer 2 minutes dans l'huile chaude."
+  "notes": "Mélanger ricotta, œufs, farine et sucre.\nFormer des boulettes à la cuillère.\nLes faire dorer 2 minutes dans l'huile chaude.",
+  "ancienne": "161w7swdd"
  },
  {
   "id": "d-x-rillettes-porc",
@@ -36243,9 +36309,16 @@
     "qte": 50,
     "unite": "ml",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Pocher le poisson 10 minutes dans l'eau citronnée.\nRéduire échalotes, vinaigre et vin blanc, monter au beurre froid en fouettant.\nNapper les filets."
+  "notes": "Pocher le poisson 10 minutes dans l'eau citronnée frémissante.\nRéduire presque à sec échalotes, vinaigre et vin blanc, ajouter la crème, puis incorporer le beurre froid en fouettant hors du feu.\nNapper les filets.",
+  "ancienne": "11ayyrtgs"
  },
  {
   "id": "d-x-mogettes-jambon",
@@ -36530,7 +36603,7 @@
  },
  {
   "id": "d-x-quenelles-nantua",
-  "nom": "Quenelles gratinées sauce tomate-crème",
+  "nom": "Quenelles de semoule gratinées à la tomate",
   "categorie": "Plat",
   "difficulte": 1,
   "budget": 2,
@@ -36581,7 +36654,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire la semoule dans le lait, ajouter beurre et œufs.\nFormer des quenelles à la cuillère, les pocher 10 minutes.\nNapper de sauce tomate, gruyère, gratiner."
+  "notes": "Cuire la semoule dans le lait en remuant, ajouter hors du feu beurre et œufs.\nFormer des quenelles à la cuillère, les pocher 10 minutes.\nNapper de sauce tomate, parsemer de gruyère, gratiner 20 minutes à 200 °C.",
+  "ancienne": "1vr7jmwgq"
  },
  {
   "id": "d-x-gratin-endives-saumon",
@@ -36667,7 +36741,7 @@
    },
    {
     "nom": "Baguette",
-    "qte": 4,
+    "qte": 0.5,
     "unite": "",
     "rayon": "Boulangerie"
    },
@@ -36684,7 +36758,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Rissoler les lardons, les ajouter à la salade.\nPocher les œufs 3 minutes.\nDresser avec croûtons et vinaigrette."
+  "notes": "Rissoler les lardons, les ajouter à la salade.\nPocher les œufs 3 minutes.\nDresser avec croûtons et vinaigrette.",
+  "ancienne": "1e28u4cfn"
  },
  {
   "id": "d-x-carottes-vichy",
@@ -36704,7 +36779,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 600,
+    "qte": 5,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -36727,7 +36802,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire les carottes en rondelles à l'eau avec beurre et sucre.\nLaisser l'eau s'évaporer pour glacer.\nParsemer de persil."
+  "notes": "Cuire les carottes en rondelles à l'eau avec beurre et sucre.\nLaisser l'eau s'évaporer pour glacer.\nParsemer de persil.",
+  "ancienne": "1d7wwwqc1"
  },
  {
   "id": "d-x-poireaux-gratines",
@@ -36794,12 +36870,6 @@
   ],
   "ingredients": [
    {
-    "nom": "Steak haché",
-    "qte": 4,
-    "unite": "",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Œufs",
     "qte": 4,
     "unite": "",
@@ -36834,9 +36904,22 @@
     "qte": 1,
     "unite": "bouquet",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Bœuf à griller",
+    "qte": 600,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Frites",
+    "qte": 600,
+    "unite": "g",
+    "rayon": "Surgelés"
    }
   ],
-  "notes": "Hacher câpres, cornichons, échalotes et persil.\nMélanger avec la viande, moutarde et jaunes d'œufs.\nFormer des galettes, servir avec des frites."
+  "notes": "Hacher câpres, cornichons, échalotes et persil.\nHacher au couteau, juste avant de servir, une viande achetée le jour même.\nMélanger avec moutarde, condiments et jaunes d'œufs, servir aussitôt bien froid, avec des frites.",
+  "ancienne": "1ezun68i0"
  },
  {
   "id": "d-x-tete-veau-sauce-gribiche",
@@ -36853,12 +36936,6 @@
    "pour recevoir"
   ],
   "ingredients": [
-   {
-    "nom": "Veau à blanquette",
-    "qte": 700,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
    {
     "nom": "Chair à saucisse",
     "qte": 300,
@@ -36894,9 +36971,16 @@
     "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Poitrine de veau",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Mélanger chair à saucisse, oignon, persil et œuf.\nFarcir la viande, rouler et ficeler.\nCuire 2 heures avec carottes et vin blanc à couvert."
+  "notes": "Mélanger chair à saucisse, oignon, persil et œuf.\nFarcir la viande, rouler et ficeler.\nCuire 2 heures avec carottes et vin blanc à couvert.",
+  "ancienne": "skxe9oix"
  },
  {
   "id": "d-x-os-moelle",
@@ -36949,9 +37033,16 @@
     "qte": 2,
     "unite": "",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cornichons",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire la viande 1 h 30 avec oignon piqué de clous.\nAjouter les légumes, cuire 30 minutes.\nServir avec du gros sel et des cornichons."
+  "notes": "Cuire la viande 1 h 30 avec oignon piqué de clous.\nAjouter les légumes, cuire 30 minutes.\nServir avec du gros sel et des cornichons.",
+  "ancienne": "3sw4i9h3"
  },
  {
   "id": "d-x-gratin-macaronis-jambon",
@@ -36969,12 +37060,6 @@
    "au four"
   ],
   "ingredients": [
-   {
-    "nom": "Coquillettes",
-    "qte": 400,
-    "unite": "g",
-    "rayon": "Épicerie"
-   },
    {
     "nom": "Jambon blanc",
     "qte": 6,
@@ -36998,9 +37083,16 @@
     "qte": 1,
     "unite": "pincée",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Pâtes",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les pâtes.\nMélanger avec jambon, crème et muscade.\nGratiner avec le gruyère 10 minutes."
+  "notes": "Cuire les pâtes.\nMélanger avec jambon, crème et muscade.\nGratiner avec le gruyère 10 minutes.",
+  "ancienne": "1xar8xve4"
  },
  {
   "id": "d-x-tarte-poires-amandes",
@@ -37132,12 +37224,6 @@
   "tags": [],
   "ingredients": [
    {
-    "nom": "Vermicelles de riz",
-    "qte": 250,
-    "unite": "g",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Crevettes",
     "qte": 250,
     "unite": "g",
@@ -37184,9 +37270,16 @@
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Nouilles de riz",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire tremper les vermicelles.\nFaire sauter oignon et crevettes, pousser sur le côté et brouiller les œufs.\nAjouter nouilles, soja, tamarin, pousses, cacahuètes concassées et citron vert."
+  "notes": "Faire tremper les nouilles.\nFaire sauter oignon et crevettes, pousser sur le côté et brouiller les œufs.\nAjouter nouilles, soja, tamarin, pousses, cacahuètes concassées et citron vert.",
+  "ancienne": "od2g92nb"
  },
  {
   "id": "d-x-curry-vert-thai",
@@ -37203,7 +37296,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37244,7 +37337,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir la pâte de curry dans un peu de lait de coco épais.\nAjouter poulet en lamelles, légumes et le reste du lait de coco.\nMijoter 15 minutes, servir avec du riz."
+  "notes": "Faire revenir la pâte de curry dans un peu de lait de coco épais.\nAjouter poulet en lamelles, légumes et le reste du lait de coco.\nMijoter 15 minutes, servir avec du riz.",
+  "ancienne": "5fl7w5jj"
  },
  {
   "id": "d-x-curry-rouge-thai",
@@ -37327,7 +37421,7 @@
    },
    {
     "nom": "Filets de cabillaud",
-    "qte": 500,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37350,7 +37444,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon et pâte de curry.\nAjouter lait de coco et pommes de terre en dés, cuire 10 minutes.\nAjouter le poisson en cubes, cuire 6 minutes."
+  "notes": "Faire revenir oignon et pâte de curry.\nAjouter lait de coco et pommes de terre en dés, cuire 10 minutes.\nAjouter le poisson en cubes, cuire 6 minutes. Servir avec le riz.",
+  "ancienne": "1vqlp1bh4"
  },
  {
   "id": "d-x-tom-kha-gai",
@@ -37367,7 +37462,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37391,7 +37486,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -37402,13 +37497,14 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire frémir lait de coco, citronnelle et gingembre 5 minutes.\nAjouter poulet et champignons, cuire 10 minutes.\nAssaisonner de sauce de poisson et citron vert."
+  "notes": "Faire frémir lait de coco, citronnelle et gingembre 5 minutes.\nAjouter poulet et champignons, cuire 10 minutes.\nAssaisonner de sauce de poisson et citron vert.",
+  "ancienne": "uaez4ujm"
  },
  {
   "id": "d-x-larb-poulet",
@@ -37454,7 +37550,7 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
@@ -37466,7 +37562,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire le poulet haché dans un peu d'eau.\nMélanger avec échalotes, herbes, citron vert et sauce de poisson.\nServir dans des feuilles de salade."
+  "notes": "Cuire le poulet haché dans un peu d'eau.\nMélanger avec échalotes, herbes, citron vert et sauce de poisson.\nServir dans des feuilles de salade.",
+  "ancienne": "7may96iy"
  },
  {
   "id": "d-x-salade-papaye",
@@ -37479,9 +37576,7 @@
   "attente": 0,
   "emoji": "🥒",
   "portions": 4,
-  "tags": [
-   "végétarien"
-  ],
+  "tags": [],
   "ingredients": [
    {
     "nom": "Concombre",
@@ -37508,14 +37603,14 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -37526,7 +37621,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Râper carottes et concombre.\nMélanger citron vert, sauce de poisson, sucre, piment.\nAssaisonner, parsemer de cacahuètes."
+  "notes": "Râper carottes et concombre.\nMélanger citron vert, sauce de poisson, sucre, piment.\nAssaisonner, parsemer de cacahuètes.",
+  "ancienne": "pzxswnhq"
  },
  {
   "id": "d-x-satay-poulet",
@@ -37543,7 +37639,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 600,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37578,7 +37674,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mariner le poulet en cubes avec soja et coco 30 minutes.\nGriller 12 minutes.\nSauce : chauffer beurre de cacahuète, coco et citron vert."
+  "notes": "Mariner le poulet en cubes avec soja et coco 30 minutes.\nGriller 12 minutes.\nSauce : chauffer beurre de cacahuète, coco et citron vert. Servir avec le riz.",
+  "ancienne": "1nf65mlgm"
  },
  {
   "id": "d-x-riz-saute-thai",
@@ -37601,7 +37698,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37636,7 +37733,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire sauter ail, piment et poulet haché.\nAjouter riz cuit, soja, basilic.\nServir avec un œuf au plat."
+  "notes": "Faire sauter ail, piment et poulet haché.\nAjouter riz cuit, soja, basilic.\nServir avec un œuf au plat.",
+  "ancienne": "1uldj8zgx"
  },
  {
   "id": "d-x-ramen-poulet",
@@ -37665,7 +37763,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37695,12 +37793,13 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Chauffer bouillon avec soja et mirin, pocher le poulet 12 minutes.\nCuire les nouilles à part, les œufs 7 minutes.\nServir avec poulet tranché, œuf, maïs et oignons."
+  "notes": "Chauffer bouillon avec soja et mirin, pocher le poulet 12 minutes.\nCuire les nouilles à part, les œufs 7 minutes.\nServir avec poulet tranché, œuf, maïs et oignons.",
+  "ancienne": "fwh7hrkq"
  },
  {
   "id": "d-x-udon-legumes",
@@ -37763,7 +37862,7 @@
   "difficulte": 2,
   "budget": 1,
   "prep": 25,
-  "cuisson": 0,
+  "cuisson": 15,
   "attente": 0,
   "emoji": "🍙",
   "portions": 4,
@@ -37802,7 +37901,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire le riz.\nMélanger thon, mayonnaise et soja.\nFaçonner des triangles avec une farce, entourer de nori."
+  "notes": "Cuire le riz.\nMélanger thon, mayonnaise et soja.\nFaçonner des triangles avec une farce, entourer de nori.",
+  "ancienne": "ks6vcrdg"
  },
  {
   "id": "d-x-maki-concombre",
@@ -37811,7 +37911,7 @@
   "difficulte": 3,
   "budget": 2,
   "prep": 40,
-  "cuisson": 0,
+  "cuisson": 15,
   "attente": 0,
   "emoji": "🍣",
   "portions": 4,
@@ -37831,7 +37931,7 @@
    },
    {
     "nom": "Saumon fumé",
-    "qte": 150,
+    "qte": 4,
     "unite": "tranche",
     "rayon": "Boucherie / poisson"
    },
@@ -37848,7 +37948,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire le riz, l'assaisonner de vinaigre.\nÉtaler sur le nori, garnir de saumon et concombre.\nRouler serré, trancher."
+  "notes": "Cuire le riz, l'assaisonner de vinaigre.\nÉtaler sur le nori, garnir de saumon et concombre.\nRouler serré, trancher.",
+  "ancienne": "1ky75fwec"
  },
  {
   "id": "d-x-katsu-curry",
@@ -37929,7 +38030,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -37964,7 +38065,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire oignons et poulet dans soja, mirin et eau 8 minutes.\nVerser les œufs battus, couvrir 2 minutes.\nServir sur le riz."
+  "notes": "Cuire oignons et poulet dans soja, mirin et eau 8 minutes.\nVerser les œufs battus, couvrir 2 minutes.\nServir sur le riz.",
+  "ancienne": "16n78wpet"
  },
  {
   "id": "d-x-gyozas",
@@ -37980,7 +38082,7 @@
   "tags": [],
   "ingredients": [
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 300,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -37999,7 +38101,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -38014,9 +38116,16 @@
     "qte": 30,
     "unite": "",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger porc, chou haché, ail, gingembre et soja.\nGarnir les pâtes, replier.\nDorer d'un côté, ajouter un peu d'eau, couvrir 5 minutes."
+  "notes": "Mélanger porc, chou haché, ail, gingembre et soja.\nGarnir les pâtes, replier.\nDorer d'un côté, ajouter un peu d'eau, couvrir 5 minutes.",
+  "ancienne": "1k20vo6g4"
  },
  {
   "id": "d-x-kimchi-jjigae",
@@ -38068,7 +38177,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir porc et kimchi.\nAjouter 600 ml d'eau et gochujang, cuire 15 minutes.\nAjouter le tofu en cubes, cuire 5 minutes."
+  "notes": "Faire revenir porc et kimchi.\nAjouter 600 ml d'eau et gochujang, cuire 15 minutes.\nAjouter le tofu en cubes, cuire 5 minutes. Servir avec le riz.",
+  "ancienne": "pt9123fk"
  },
  {
   "id": "d-x-bulgogi",
@@ -38097,7 +38207,7 @@
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -38126,7 +38236,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mariner le bœuf en lamelles 1 heure avec soja, sucre, ail et sésame.\nSaisir vivement avec l'oignon.\nServir avec du riz."
+  "notes": "Mariner le bœuf en lamelles 1 heure avec soja, sucre, ail et sésame.\nSaisir vivement avec l'oignon.\nServir avec du riz.",
+  "ancienne": "1ssno8rgx"
  },
  {
   "id": "d-x-japchae",
@@ -38209,7 +38320,7 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 50,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -38226,13 +38337,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Huile",
-    "qte": 500,
-    "unite": "c. à s.",
+    "nom": "Huile de friture",
+    "qte": 750,
+    "unite": "ml",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Fariner les pilons, frire 15 minutes.\nMélanger gochujang et sirop.\nNapper le poulet."
+  "notes": "Enrober les pilons du mélange farine et maïzena, laisser reposer 30 minutes au frais.\nFrire 15 minutes à 170 °C, jusqu'à ce que la chair soit cuite jusqu'à l'os.\nMélanger gochujang et sirop, napper le poulet.",
+  "ancienne": "16srsxwes"
  },
  {
   "id": "d-x-pho-boeuf",
@@ -38267,7 +38379,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -38296,7 +38408,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Chauffer le bouillon avec gingembre, anis et oignon 30 minutes.\nCuire les vermicelles.\nVerser le bouillon sur le bœuf cru en fines tranches, servir avec herbes."
+  "notes": "Chauffer le bouillon dans 1,5 litre d'eau avec gingembre, anis et oignon 30 minutes.\nCuire les vermicelles.\nRépartir vermicelles, pousses de soja et bœuf cru en tranches très fines, verser le bouillon bouillant, servir avec la coriandre.",
+  "ancienne": "1oiiuffkx"
  },
  {
   "id": "d-x-nems",
@@ -38346,9 +38459,16 @@
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile de friture",
+    "qte": 500,
+    "unite": "ml",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger poulet, vermicelles, carottes râpées, oignon.\nGarnir les galettes, rouler.\nFrire 8 minutes."
+  "notes": "Mélanger poulet, vermicelles trempés, carotte râpée, oignon et sauce soja.\nHumidifier les galettes, garnir, rouler serré.\nFrire 8 minutes.",
+  "ancienne": "1kuiegwf7"
  },
  {
   "id": "d-x-bo-bun",
@@ -38406,13 +38526,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mariner et saisir le bœuf en lamelles.\nCuire les vermicelles.\nDresser en bol avec crudités, herbes, cacahuètes et sauce."
+  "notes": "Mariner et saisir le bœuf en lamelles.\nCuire les vermicelles.\nDresser en bol avec crudités, herbes, cacahuètes et sauce.",
+  "ancienne": "1uyr03pjw"
  },
  {
   "id": "d-x-banh-mi",
@@ -38434,7 +38555,7 @@
     "rayon": "Boulangerie"
    },
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 300,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -38470,7 +38591,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Façonner des boulettes de porc, les cuire 12 minutes.\nFaire pickler les carottes dans le vinaigre.\nGarnir les baguettes."
+  "notes": "Façonner des boulettes de porc, les cuire 12 minutes.\nFaire pickler les carottes dans le vinaigre.\nGarnir les baguettes.",
+  "ancienne": "nyz63ahm"
  },
  {
   "id": "d-x-caramel-porc",
@@ -38493,12 +38615,12 @@
    },
    {
     "nom": "Sucre",
-    "qte": 3,
+    "qte": 40,
     "unite": "g",
     "rayon": "Épicerie"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 3,
     "unite": "c. à s.",
     "rayon": "Épicerie"
@@ -38522,7 +38644,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire un caramel clair, ajouter le porc en cubes et les aromates.\nMouiller à l'eau et sauce de poisson.\nMijoter 40 minutes."
+  "notes": "Faire un caramel clair, ajouter le porc en cubes et les aromates.\nMouiller à l'eau et sauce de poisson.\nMijoter 40 minutes. Servir avec le riz.",
+  "ancienne": "1he1a1fq"
  },
  {
   "id": "d-x-butter-chicken",
@@ -38539,7 +38662,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 600,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -38580,7 +38703,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Faire revenir poulet en cubes avec ail dans le beurre.\nAjouter tomates et garam masala, cuire 15 minutes.\nTerminer à la crème."
+  "notes": "Faire revenir poulet en cubes avec ail dans le beurre.\nAjouter tomates et garam masala, cuire 15 minutes.\nTerminer à la crème. Servir avec les naans.",
+  "ancienne": "lsm8luhe"
  },
  {
   "id": "d-x-dal-lentilles",
@@ -38640,7 +38764,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon, ail et épices.\nAjouter lentilles et 700 ml d'eau, cuire 20 minutes.\nAjouter le lait de coco."
+  "notes": "Faire revenir oignon, ail et épices.\nAjouter lentilles et 700 ml d'eau, cuire 20 minutes.\nAjouter le lait de coco. Servir avec le riz.",
+  "ancienne": "1bhjs42h2"
  },
  {
   "id": "d-x-palak-paneer",
@@ -38700,7 +38825,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Blanchir et mixer les épinards.\nFaire revenir oignon, ail, épices, ajouter la purée.\nAjouter paneer en cubes et crème, cuire 8 minutes."
+  "notes": "Blanchir et mixer les épinards.\nFaire revenir oignon, ail, épices, ajouter la purée.\nAjouter paneer en cubes et crème, cuire 8 minutes. Servir avec les naans.",
+  "ancienne": "1ugz5mthg"
  },
  {
   "id": "d-x-chana-masala",
@@ -38760,7 +38886,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon, ail et garam masala.\nAjouter tomates et pois chiches, cuire 20 minutes.\nParsemer de coriandre."
+  "notes": "Faire revenir oignon, ail et garam masala.\nAjouter tomates et pois chiches, cuire 20 minutes.\nParsemer de coriandre. Servir avec le riz.",
+  "ancienne": "dtxlrahn"
  },
  {
   "id": "d-x-aloo-gobi",
@@ -38809,7 +38936,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -38820,7 +38947,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir oignon et épices.\nAjouter pommes de terre en dés, chou-fleur, un peu d'eau.\nCuire 25 minutes à couvert."
+  "notes": "Faire revenir oignon et épices.\nAjouter pommes de terre en dés, chou-fleur, un peu d'eau.\nCuire 25 minutes à couvert.",
+  "ancienne": "7e7xkwhs"
  },
  {
   "id": "d-x-biryani-poulet",
@@ -38843,13 +38971,13 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Yaourt nature",
-    "qte": 150,
+    "qte": 1,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -38872,7 +39000,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mariner le poulet dans le yaourt et les épices.\nFaire dorer les oignons, cuire poulet dessus 15 minutes.\nCouvrir de riz demi-cuit, cuire 20 minutes à couvert."
+  "notes": "Mariner le poulet dans le yaourt et les épices.\nFaire dorer les oignons, cuire poulet dessus 15 minutes.\nCouvrir de riz demi-cuit, cuire 20 minutes à couvert.",
+  "ancienne": "184i48sgr"
  },
  {
   "id": "d-x-raita",
@@ -38891,7 +39020,7 @@
   "ingredients": [
    {
     "nom": "Yaourt nature",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -38914,7 +39043,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Râper le concombre, l'essorer.\nMélanger avec yaourt, menthe et cumin."
+  "notes": "Râper le concombre, l'essorer.\nMélanger avec yaourt, menthe et cumin.",
+  "ancienne": "vk1qcnaw"
  },
  {
   "id": "d-x-samosas-legumes",
@@ -38963,12 +39093,13 @@
    },
    {
     "nom": "Huile",
-    "qte": 20,
+    "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon, pommes de terre en dés cuites, petits pois, épices.\nGarnir des triangles de pâte filo.\nCuire 20 minutes à 190 °C."
+  "notes": "Faire revenir oignon, pommes de terre en dés cuites, petits pois, épices.\nGarnir des triangles de pâte filo.\nCuire 20 minutes à 190 °C.",
+  "ancienne": "4w5966g9"
  },
  {
   "id": "d-x-naan-maison",
@@ -38993,7 +39124,7 @@
    },
    {
     "nom": "Yaourt nature",
-    "qte": 100,
+    "qte": 1,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -39010,7 +39141,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pétrir farine, yaourt, levure, eau tiède.\nLaisser lever 1 heure.\nÉtaler et cuire à la poêle sèche, badigeonner de beurre."
+  "notes": "Pétrir farine, yaourt, levure, eau tiède.\nLaisser lever 1 heure.\nÉtaler et cuire à la poêle sèche, badigeonner de beurre.",
+  "ancienne": "13xrjtbbv"
  },
  {
   "id": "d-x-kheer",
@@ -39077,7 +39209,7 @@
   "ingredients": [
    {
     "nom": "Yaourt nature",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -39100,7 +39232,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mixer tous les ingrédients avec quelques glaçons."
+  "notes": "Mixer tous les ingrédients avec quelques glaçons.",
+  "ancienne": "x07tlv9j"
  },
  {
   "id": "d-x-poulet-kung-pao",
@@ -39117,7 +39250,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -39147,7 +39280,7 @@
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -39158,7 +39291,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire sauter poulet en dés.\nAjouter poivrons, piment, cacahuètes.\nLier avec soja, vinaigre et sucre."
+  "notes": "Faire sauter poulet en dés.\nAjouter poivrons, piment, cacahuètes.\nLier avec soja, vinaigre et sucre.",
+  "ancienne": "4odettgl"
  },
  {
   "id": "d-x-porc-aigre-doux",
@@ -39214,9 +39348,16 @@
     "qte": 300,
     "unite": "g",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 25,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer le porc en cubes passé dans la maïzena.\nAjouter poivrons et ananas.\nLier avec ketchup, vinaigre et sucre."
+  "notes": "Dorer le porc en cubes passé dans la maïzena.\nAjouter poivrons et ananas.\nLier avec ketchup, vinaigre et sucre. Servir avec le riz.",
+  "ancienne": "6j03mygy"
  },
  {
   "id": "d-x-nouilles-sautees-poulet",
@@ -39239,7 +39380,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -39268,7 +39409,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire les nouilles.\nSauter poulet et légumes.\nMélanger avec nouilles et soja."
+  "notes": "Cuire les nouilles.\nSauter poulet et légumes.\nMélanger avec nouilles et soja.",
+  "ancienne": "1im5jizey"
  },
  {
   "id": "d-x-mapo-tofu",
@@ -39281,9 +39423,7 @@
   "attente": 0,
   "emoji": "🌶️",
   "portions": 4,
-  "tags": [
-   "végétarien"
-  ],
+  "tags": [],
   "ingredients": [
    {
     "nom": "Tofu ferme",
@@ -39292,7 +39432,7 @@
     "rayon": "Crèmerie"
    },
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 150,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -39317,7 +39457,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -39328,7 +39468,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir porc, ail, gingembre et pâte de piment.\nAjouter tofu en cubes et un peu d'eau, soja.\nCuire 8 minutes."
+  "notes": "Faire revenir porc, ail, gingembre et pâte de piment.\nAjouter tofu en cubes et un peu d'eau, soja.\nCuire 8 minutes. Servir avec le riz.",
+  "ancienne": "vdoh7jh7"
  },
  {
   "id": "d-x-soupe-miso",
@@ -39394,17 +39535,18 @@
     "rayon": "Surgelés"
    },
    {
-    "nom": "Sésame",
+    "nom": "Graines de sésame",
     "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire 5 minutes à l'eau bouillante salée.\nÉgoutter, saler et servir."
+  "notes": "Cuire 5 minutes à l'eau bouillante salée.\nÉgoutter, saler et parsemer de sésame.",
+  "ancienne": "12mew4v6o"
  },
  {
   "id": "d-x-salade-soba",
-  "nom": "Salade de nouilles soba",
+  "nom": "Salade de nouilles udon au sésame",
   "categorie": "Plat",
   "difficulte": 1,
   "budget": 2,
@@ -39448,13 +39590,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Sésame",
+    "nom": "Graines de sésame",
     "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les nouilles, rafraîchir.\nMélanger avec légumes en julienne.\nAssaisonner de soja et sésame."
+  "notes": "Cuire les nouilles, rafraîchir.\nMélanger avec légumes en julienne.\nAssaisonner de soja et sésame.",
+  "ancienne": "cm1901fg"
  },
  {
   "id": "d-x-tonkatsu-chou",
@@ -39575,7 +39718,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -39593,7 +39736,7 @@
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -39604,7 +39747,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mariner poulet en cubes dans soja, mirin et sucre.\nEnfiler sur piques avec l'oignon.\nGriller 10 minutes."
+  "notes": "Mariner le poulet en cubes 30 minutes dans soja, mirin et sucre.\nEnfiler sur des piques avec l'oignon.\nGriller 10 minutes.",
+  "ancienne": "1ehv1nodf"
  },
  {
   "id": "d-x-dorayaki",
@@ -39648,9 +39792,16 @@
     "qte": 1,
     "unite": "sachet",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Confiture",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Fouetter œufs, sucre et miel, ajouter farine et levure.\nCuire en petites crêpes épaisses.\nGarnir de confiture ou chocolat."
+  "notes": "Fouetter œufs, sucre et miel, ajouter farine et levure, reposer 20 minutes.\nCuire en petites crêpes épaisses.\nLes assembler deux par deux avec de la confiture.",
+  "ancienne": "sx3316co"
  },
  {
   "id": "d-x-mochis-chocolat",
@@ -39668,12 +39819,6 @@
   ],
   "ingredients": [
    {
-    "nom": "Farine de riz",
-    "qte": 150,
-    "unite": "g",
-    "rayon": "Épicerie"
-   },
-   {
     "nom": "Sucre",
     "qte": 50,
     "unite": "g",
@@ -39687,12 +39832,19 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 30,
+    "qte": 3,
     "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine de riz gluant",
+    "qte": 150,
+    "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire pâte de farine de riz, sucre et eau.\nÉtaler sur maïzena, garnir de chocolat.\nRefermer en boules."
+  "notes": "Mélanger farine de riz gluant, sucre et 180 ml d'eau. Cuire 5 minutes en remuant, jusqu'à obtenir une pâte élastique.\nL'étaler sur la maïzena, découper des disques.\nGarnir d'un carré de chocolat, refermer en boules, laisser 1 heure au frais.",
+  "ancienne": "t4q1ewbe"
  },
  {
   "id": "d-x-boulettes-thai",
@@ -39708,7 +39860,7 @@
   "tags": [],
   "ingredients": [
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 500,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -39726,7 +39878,7 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
@@ -39744,7 +39896,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mélanger porc, ail, coriandre, œuf, sauce de poisson.\nFaçonner des boulettes.\nCuire 12 minutes à la poêle."
+  "notes": "Mélanger porc, ail, coriandre, œuf, sauce de poisson.\nFaçonner des boulettes.\nCuire 12 minutes à la poêle.",
+  "ancienne": "od6b2yfo"
  },
  {
   "id": "d-x-soupe-wonton",
@@ -39760,7 +39913,7 @@
   "tags": [],
   "ingredients": [
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 200,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -39790,7 +39943,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Farcir les pâtes de porc assaisonné.\nPocher 5 minutes dans le bouillon.\nServir avec oignon."
+  "notes": "Farcir les pâtes de porc assaisonné.\nPocher 5 minutes dans le bouillon.\nServir avec oignon.",
+  "ancienne": "1f0w5j3dl"
  },
  {
   "id": "d-x-poulet-citronnelle",
@@ -39807,7 +39961,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -39824,14 +39978,14 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Sauce de poisson",
+    "nom": "Nuoc-mâm",
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -39842,7 +39996,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir le poulet en morceaux avec citronnelle hachée et ail.\nAjouter sauce de poisson, sucre et un peu d'eau.\nMijoter 15 minutes."
+  "notes": "Faire revenir le poulet en morceaux avec citronnelle hachée et ail.\nAjouter sauce de poisson, sucre et un peu d'eau.\nMijoter 15 minutes. Servir avec le riz.",
+  "ancienne": "10cg5qng1"
  },
  {
   "id": "d-x-curry-sri-lankais",
@@ -39900,9 +40055,16 @@
     "qte": 300,
     "unite": "g",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire éclater les graines de moutarde, ajouter oignon et épices.\nAjouter pommes de terre en dés, pois chiches, lait de coco.\nCuire 25 minutes."
+  "notes": "Faire éclater les graines de moutarde, ajouter oignon et épices.\nAjouter pommes de terre en dés, pois chiches, lait de coco.\nCuire 25 minutes. Servir avec le riz.",
+  "ancienne": "1hxqj4xiz"
  },
  {
   "id": "d-x-poulet-teriyaki-bowl",
@@ -39919,7 +40081,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -39936,7 +40098,7 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Brocolis",
+    "nom": "Brocoli",
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
@@ -39948,7 +40110,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire le poulet en cubes 8 minutes.\nNapper de teriyaki.\nServir sur riz avec légumes vapeur."
+  "notes": "Cuire le poulet en cubes 8 minutes.\nNapper de teriyaki.\nServir sur riz avec légumes vapeur.",
+  "ancienne": "8vsdmcd5"
  },
  {
   "id": "d-x-pad-see-ew",
@@ -39976,7 +40139,7 @@
     "rayon": "Boucherie / poisson"
    },
    {
-    "nom": "Brocolis",
+    "nom": "Brocoli",
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
@@ -40000,7 +40163,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire sauter le bœuf et les brocolis.\nAjouter nouilles cuites, sauce, œufs brouillés."
+  "notes": "Faire sauter le bœuf et les brocolis.\nAjouter nouilles cuites, sauce, œufs brouillés.",
+  "ancienne": "16w2ggyf5"
  },
  {
   "id": "d-x-curry-japonais",
@@ -40054,7 +40218,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignons, carottes et pommes de terre.\nAjouter curry, farine, 600 ml d'eau.\nCuire 25 minutes."
+  "notes": "Faire revenir oignons, carottes et pommes de terre.\nAjouter curry, farine, 600 ml d'eau.\nCuire 25 minutes. Servir avec le riz.",
+  "ancienne": "7q4zndfl"
  },
  {
   "id": "d-x-salade-algues",
@@ -40096,13 +40261,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Sésame",
+    "nom": "Graines de sésame",
     "qte": 1,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Émincer le concombre.\nAssaisonner de vinaigre, soja, sésame."
+  "notes": "Émincer le concombre.\nAssaisonner de vinaigre, soja, sésame.",
+  "ancienne": "1qhrfoacw"
  },
  {
   "id": "d-x-poulet-gingembre",
@@ -40119,13 +40285,13 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Gingembre",
-    "qte": 2,
+    "qte": 30,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -40154,7 +40320,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire dorer le poulet en lamelles.\nAjouter gingembre, ail, miel et soja.\nLaisser caraméliser 5 minutes."
+  "notes": "Faire dorer le poulet en lamelles 10 minutes.\nAjouter gingembre, ail, miel et soja.\nLaisser caraméliser 5 minutes. Servir avec le riz.",
+  "ancienne": "15r0665f9"
  },
  {
   "id": "d-x-dim-sum-crevettes",
@@ -40183,7 +40350,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -40200,7 +40367,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Hacher crevettes, gingembre, oignon.\nGarnir les pâtes, plisser.\nCuire 10 minutes à la vapeur."
+  "notes": "Hacher crevettes, gingembre, oignon.\nGarnir les pâtes, plisser.\nCuire 10 minutes à la vapeur.",
+  "ancienne": "1qjoau4dp"
  },
  {
   "id": "d-x-moussaka",
@@ -40291,7 +40459,7 @@
    },
    {
     "nom": "Yaourt grec",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -40326,7 +40494,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Mariner le porc en cubes avec citron et origan.\nTzatziki : yaourt, concombre râpé, ail.\nGriller 12 minutes, servir en pita."
+  "notes": "Mariner le porc en cubes 1 heure avec citron et origan.\nTzatziki : yaourt, concombre râpé, ail.\nGriller 12 minutes, servir en pita.",
+  "ancienne": "1icthb1hx"
  },
  {
   "id": "d-x-spanakopita",
@@ -40434,9 +40603,16 @@
     "qte": 1,
     "unite": "c. à c.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mixer tous les ingrédients avec un peu de jus de pois chiches.\nServir avec de l'huile d'olive et du paprika."
+  "notes": "Mixer tous les ingrédients avec un peu de jus de pois chiches.\nServir avec de l'huile d'olive et du paprika.",
+  "ancienne": "kkumkfb"
  },
  {
   "id": "d-x-taboule-libanais",
@@ -40535,7 +40711,7 @@
    },
    {
     "nom": "Radis",
-    "qte": 5,
+    "qte": 1,
     "unite": "bouquet",
     "rayon": "Fruits et légumes"
    },
@@ -40564,7 +40740,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer le pain pita en morceaux.\nMélanger avec légumes.\nAssaisonner de sumac, citron et huile."
+  "notes": "Dorer le pain pita en morceaux.\nMélanger avec légumes.\nAssaisonner de sumac, citron et huile.",
+  "ancienne": "16f24luis"
  },
  {
   "id": "d-x-kefta-agneau",
@@ -40581,12 +40758,6 @@
    "enfants"
   ],
   "ingredients": [
-   {
-    "nom": "Viande hachée de bœuf",
-    "qte": 500,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
    {
     "nom": "Oignon",
     "qte": 1,
@@ -40616,9 +40787,16 @@
     "qte": 4,
     "unite": "",
     "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Agneau haché",
+    "qte": 500,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Mélanger viande, oignon râpé, persil et épices.\nFaçonner autour de piques.\nGriller 12 minutes."
+  "notes": "Mélanger viande, oignon râpé, persil et épices.\nFaçonner autour de piques.\nGriller 12 minutes, servir dans les pains pita.",
+  "ancienne": "fs6likf9"
  },
  {
   "id": "d-x-shakshouka",
@@ -40734,12 +40912,13 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer le poulet avec oignons et épices.\nAjouter un verre d'eau, cuire 40 minutes.\nAjouter olives et citron confit 10 minutes avant la fin."
+  "notes": "Dorer le poulet avec oignons et épices.\nAjouter un verre d'eau, cuire 40 minutes.\nAjouter olives et citron confit 10 minutes avant la fin.",
+  "ancienne": "wcnkeeiu"
  },
  {
   "id": "d-x-couscous-royal",
@@ -40940,7 +41119,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -40970,12 +41149,13 @@
    },
    {
     "nom": "Sucre glace",
-    "qte": 2,
+    "qte": 30,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire poulet effiloché avec oignons et épices.\nAjouter œufs brouillés et amandes.\nMonter en couches de brick, cuire 25 minutes à 200 °C, saupoudrer de sucre glace."
+  "notes": "Cuire poulet effiloché avec oignons et épices.\nAjouter œufs brouillés et amandes.\nMonter en couches de brick, cuire 25 minutes à 200 °C, saupoudrer de sucre glace.",
+  "ancienne": "qnqnodik"
  },
  {
   "id": "d-x-zaalouk",
@@ -41034,9 +41214,16 @@
     "qte": 3,
     "unite": "c. à s.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
    }
   ],
-  "notes": "Cuire les aubergines, les écraser.\nMijoter avec tomates, ail et épices 15 minutes.\nServir avec du pain."
+  "notes": "Cuire les aubergines, les écraser.\nMijoter avec tomates, ail et épices 15 minutes.\nServir avec du pain.",
+  "ancienne": "1vchiiehj"
  },
  {
   "id": "d-x-msemen",
@@ -41087,7 +41274,7 @@
   "difficulte": 1,
   "budget": 2,
   "prep": 15,
-  "cuisson": 35,
+  "cuisson": 80,
   "attente": 0,
   "emoji": "🍲",
   "portions": 4,
@@ -41132,7 +41319,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir viande en cubes et oignon.\nAjouter tomates, pois chiches, 1,5 litre d'eau, cuire 30 minutes.\nAjouter vermicelles."
+  "notes": "Faire revenir la viande en petits cubes et l'oignon.\nAjouter tomates et 1,5 litre d'eau, cuire 1 heure.\nAjouter pois chiches et vermicelles, cuire 10 minutes, parsemer de coriandre.",
+  "ancienne": "oman31gp"
  },
  {
   "id": "d-x-mafe-arachide",
@@ -41175,7 +41363,7 @@
    },
    {
     "nom": "Patate douce",
-    "qte": 300,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -41186,7 +41374,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer le poulet avec oignons.\nAjouter tomates, beurre de cacahuète, légumes en morceaux, 400 ml d'eau.\nMijoter 35 minutes."
+  "notes": "Dorer le poulet avec oignons.\nAjouter tomates, beurre de cacahuète, légumes en morceaux, 400 ml d'eau.\nMijoter 35 minutes.",
+  "ancienne": "afo9gch3"
  },
  {
   "id": "d-x-yassa-poulet",
@@ -41240,7 +41429,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mariner le poulet avec citron, moutarde, oignons émincés 1 heure.\nDorer le poulet puis cuire les oignons.\nMijoter 30 minutes avec olives."
+  "notes": "Mariner le poulet avec citron, moutarde, oignons émincés 1 heure.\nDorer le poulet puis cuire les oignons.\nMijoter 30 minutes avec olives. Servir avec le riz.",
+  "ancienne": "18m1kfwfv"
  },
  {
   "id": "d-x-jollof",
@@ -41321,7 +41511,7 @@
   "ingredients": [
    {
     "nom": "Patate douce",
-    "qte": 700,
+    "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -41356,7 +41546,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir oignon et curry.\nAjouter patates en cubes, coco, pois chiches, 15 minutes.\nAjouter les épinards."
+  "notes": "Faire revenir oignon et curry.\nAjouter patates en cubes, coco, pois chiches, 15 minutes.\nAjouter les épinards.",
+  "ancienne": "13kiyrtha"
  },
  {
   "id": "d-x-poulet-coco-antilles",
@@ -41464,13 +41655,14 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Huile",
-    "qte": 6,
-    "unite": "c. à s.",
+    "nom": "Huile de friture",
+    "qte": 500,
+    "unite": "ml",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mixer morue cuite avec farine, œuf, 200 ml d'eau, ciboulette.\nLaisser reposer 1 heure.\nFrire par cuillerées."
+  "notes": "Mixer la morue cuite avec farine, œuf, 200 ml d'eau, ciboulette et piment.\nLaisser reposer 1 heure.\nFrire par cuillerées 4 minutes.",
+  "ancienne": "1qlese2f9"
  },
  {
   "id": "d-x-poisson-creole",
@@ -41530,7 +41722,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignons et poivrons, ajouter tomates et piment.\nPoser le poisson, cuire 12 minutes à couvert.\nArroser de citron vert."
+  "notes": "Faire revenir oignons et poivrons, ajouter tomates et piment.\nPoser le poisson, cuire 12 minutes à couvert.\nArroser de citron vert. Servir avec le riz.",
+  "ancienne": "1kznl7mik"
  },
  {
   "id": "d-x-riz-haricots-rouges",
@@ -41544,7 +41737,6 @@
   "emoji": "🫘",
   "portions": 4,
   "tags": [
-   "végétarien",
    "se congèle",
    "une seule casserole"
   ],
@@ -41586,7 +41778,8 @@
     "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Faire revenir oignon, ail, lardons.\nAjouter haricots, thym, riz, 600 ml d'eau.\nCuire 25 minutes."
+  "notes": "Faire revenir oignon, ail, lardons.\nAjouter haricots, thym, riz, 600 ml d'eau.\nCuire 25 minutes.",
+  "ancienne": "10jqdi8g4"
  },
  {
   "id": "d-x-burritos",
@@ -41629,13 +41822,13 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
    {
     "nom": "Cheddar",
-    "qte": 100,
+    "qte": 5,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -41646,7 +41839,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire riz et viande épicée.\nGarnir les wraps avec haricots, maïs, cheddar.\nRouler et dorer."
+  "notes": "Cuire riz et viande épicée.\nGarnir les wraps avec haricots, maïs, cheddar.\nRouler et dorer.",
+  "ancienne": "c7qaeigs"
  },
  {
   "id": "d-x-tacos-boeuf",
@@ -41689,7 +41883,7 @@
    },
    {
     "nom": "Cheddar",
-    "qte": 80,
+    "qte": 4,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -41706,7 +41900,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir la viande avec épices.\nRéchauffer les tortillas.\nGarnir avec salade, tomates et fromage."
+  "notes": "Faire revenir la viande avec épices.\nRéchauffer les tortillas.\nGarnir avec salade, tomates et fromage.",
+  "ancienne": "18s1wmehf"
  },
  {
   "id": "d-x-fajitas",
@@ -41725,7 +41920,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -41766,7 +41961,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Couper poulet, poivrons et oignons en lanières.\nSauter avec épices 10 minutes.\nServir dans des wraps avec citron vert."
+  "notes": "Couper poulet, poivrons et oignons en lanières.\nSauter avec épices 10 minutes.\nServir dans des wraps avec citron vert.",
+  "ancienne": "zez9uohf"
  },
  {
   "id": "d-x-enchiladas",
@@ -41792,7 +41988,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -41804,7 +42000,7 @@
    },
    {
     "nom": "Cheddar",
-    "qte": 120,
+    "qte": 6,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -41821,7 +42017,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Effilocher le poulet cuit.\nRouler dans les wraps, napper de sauce tomate épicée.\nCouvrir de fromage, cuire 20 minutes à 190 °C."
+  "notes": "Effilocher le poulet cuit.\nRouler dans les wraps, napper de sauce tomate épicée.\nCouvrir de fromage, cuire 20 minutes à 190 °C.",
+  "ancienne": "8p1ahdgn"
  },
  {
   "id": "d-x-ceviche",
@@ -41841,7 +42038,7 @@
   "ingredients": [
    {
     "nom": "Dorade",
-    "qte": 400,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -41876,7 +42073,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Découper la dorade en cubes, la couvrir de citron vert 30 minutes.\nAjouter oignon, piment, coriandre.\nServir avec l'avocat."
+  "notes": "Choisir du poisson préalablement congelé 7 jours (parasites). Le couper en cubes et le couvrir de citron vert 30 minutes au frais.\nAjouter oignon, piment, coriandre.\nServir avec l'avocat.",
+  "ancienne": "eqbs0vgq"
  },
  {
   "id": "d-x-feijoada",
@@ -41885,8 +42083,8 @@
   "difficulte": 2,
   "budget": 2,
   "prep": 25,
-  "cuisson": 120,
-  "attente": 720,
+  "cuisson": 60,
+  "attente": 0,
   "emoji": "🫘",
   "portions": 4,
   "tags": [
@@ -41936,7 +42134,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Tremper les haricots une nuit.\nCuire viandes et haricots 1 h 30 avec aromates.\nServir avec du riz."
+  "notes": "Faire revenir oignons, ail, poitrine fumée et saucisses en morceaux.\nAjouter les haricots avec leur jus, le laurier et 300 ml d'eau, mijoter 45 minutes.\nServir avec du riz.",
+  "ancienne": "z4cf9hha"
  },
  {
   "id": "d-x-moqueca",
@@ -41955,7 +42154,7 @@
   "ingredients": [
    {
     "nom": "Filets de cabillaud",
-    "qte": 600,
+    "qte": 5,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -41996,7 +42195,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir oignon et poivrons, ajouter tomates et coco.\nPoser le poisson, cuire 12 minutes.\nParsemer de coriandre."
+  "notes": "Faire revenir oignon et poivrons, ajouter tomates et coco.\nPoser le poisson, cuire 12 minutes.\nAjouter citron vert et coriandre.",
+  "ancienne": "xs7p25ik"
  },
  {
   "id": "d-x-empanadas",
@@ -42054,7 +42254,7 @@
  },
  {
   "id": "d-x-arepas",
-  "nom": "Arepas au fromage",
+  "nom": "Galettes de polenta au fromage façon arepas",
   "categorie": "Plat",
   "difficulte": 2,
   "budget": 2,
@@ -42075,7 +42275,7 @@
    },
    {
     "nom": "Cheddar",
-    "qte": 100,
+    "qte": 5,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -42092,7 +42292,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mélanger polenta, 400 ml d'eau chaude, fromage.\nFaçonner des galettes.\nDorer 5 minutes par face, garnir d'avocat."
+  "notes": "Mélanger polenta, 400 ml d'eau chaude, fromage.\nFaçonner des galettes.\nDorer 5 minutes par face, garnir d'avocat.",
+  "ancienne": "14zs7lbbj"
  },
  {
   "id": "d-x-hamburger-maison",
@@ -42171,14 +42372,8 @@
   ],
   "ingredients": [
    {
-    "nom": "Rôti de porc",
-    "qte": 1200,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Sauce barbecue",
-    "qte": 200,
+    "qte": 8,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -42199,9 +42394,28 @@
     "qte": 200,
     "unite": "g",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Échine de porc",
+    "qte": 1200,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Frotter le porc d'épices, le cuire 4 heures à 150 °C avec oignon et barbecue.\nEffilocher.\nServir en burgers avec du chou."
+  "notes": "Frotter le porc d'épices, le cuire 4 heures à 150 °C avec oignon et barbecue.\nEffilocher.\nServir en burgers avec du chou.",
+  "ancienne": "umlolpf7"
  },
  {
   "id": "d-x-ribs-barbecue",
@@ -42227,7 +42441,7 @@
    },
    {
     "nom": "Sauce barbecue",
-    "qte": 150,
+    "qte": 6,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -42250,7 +42464,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger sauce, miel, moutarde et paprika.\nEnrober les travers, cuire 2 heures à 160 °C.\nBadigeonner à mi-cuisson."
+  "notes": "Mélanger sauce, miel, moutarde et paprika.\nEnrober les travers, cuire 2 heures à 160 °C.\nBadigeonner à mi-cuisson.",
+  "ancienne": "3v70dei"
  },
  {
   "id": "d-x-mac-cheese",
@@ -42276,7 +42491,7 @@
    },
    {
     "nom": "Cheddar",
-    "qte": 200,
+    "qte": 10,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -42305,7 +42520,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les pâtes.\nBéchamel : beurre, farine, lait, puis cheddar.\nMélanger, gratiner 15 minutes."
+  "notes": "Cuire les pâtes.\nBéchamel : beurre, farine, lait, puis cheddar.\nMélanger, gratiner 15 minutes.",
+  "ancienne": "1y8g9hpeb"
  },
  {
   "id": "d-x-clam-chowder",
@@ -42359,7 +42575,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Faire revenir lardons et oignon.\nAjouter pommes de terre en dés, lait, 300 ml d'eau, cuire 20 minutes.\nAjouter moules cuites et crème."
+  "notes": "Faire ouvrir les moules à couvert 5 minutes, garder leur jus.\nFaire revenir lardons et oignon, ajouter pommes de terre en dés, lait, jus des moules et 200 ml d'eau, cuire 20 minutes.\nAjouter moules décoquillées et crème.",
+  "ancienne": "147k0qah2"
  },
  {
   "id": "d-x-pancakes-sirop",
@@ -42408,7 +42625,7 @@
    },
    {
     "nom": "Sucre",
-    "qte": 2,
+    "qte": 25,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -42419,7 +42636,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients, beurre fondu.\nCuire par louches 2 minutes par face.\nNapper de sirop."
+  "notes": "Mélanger tous les ingrédients, beurre fondu.\nCuire par louches 2 minutes par face.\nNapper de sirop.",
+  "ancienne": "1vu3phig6"
  },
  {
   "id": "d-x-cheesecake-new-york",
@@ -42493,7 +42711,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -42517,7 +42735,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 100,
+    "qte": 7,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -42540,7 +42758,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger œufs, sucre, huile, farine, levure, épice.\nAjouter carottes râpées et noix.\nCuire 45 minutes à 180 °C."
+  "notes": "Mélanger œufs, sucre, huile, farine, levure, épice.\nAjouter carottes râpées et noix.\nCuire 45 minutes à 180 °C.",
+  "ancienne": "155jemhih"
  },
  {
   "id": "d-x-carbonara",
@@ -42648,12 +42867,6 @@
   ],
   "ingredients": [
    {
-    "nom": "Veau à blanquette",
-    "qte": 1000,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Tomates concassées",
     "qte": 1,
     "unite": "boîte",
@@ -42682,9 +42895,22 @@
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Jarret de veau",
+    "qte": 1200,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Farine",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer la viande farinée.\nAjouter légumes, vin blanc, tomates.\nMijoter 1 h 45 à couvert."
+  "notes": "Dorer la viande farinée.\nAjouter légumes, vin blanc, tomates.\nMijoter 1 h 45 à couvert.",
+  "ancienne": "1hy24a3fh"
  },
  {
   "id": "d-x-parmigiana",
@@ -42802,8 +43028,7 @@
   "emoji": "🍓",
   "portions": 4,
   "tags": [
-   "pour recevoir",
-   "végétarien"
+   "pour recevoir"
   ],
   "ingredients": [
    {
@@ -42837,7 +43062,8 @@
     "rayon": "Surgelés"
    }
   ],
-  "notes": "Chauffer crème, sucre, vanille.\nAjouter la gélatine ramollie.\nMouler, réfrigérer 4 heures, napper de coulis."
+  "notes": "Chauffer crème, sucre et vanille.\nAjouter la gélatine ramollie dans l'eau froide.\nMouler, réfrigérer 4 heures. Mixer les fruits rouges et napper.",
+  "ancienne": "19mp4cjem"
  },
  {
   "id": "d-x-paella",
@@ -42898,7 +43124,8 @@
     "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Dorer poulet et chorizo.\nAjouter poivrons, riz, safran et 800 ml d'eau chaude.\nCuire 25 minutes, ajouter crevettes."
+  "notes": "Dorer poulet et chorizo.\nAjouter poivrons, riz, safran et 800 ml d'eau chaude.\nCuire 20 minutes sans remuer, ajouter crevettes et petits pois, cuire 5 minutes.",
+  "ancienne": "o6r6rsih"
  },
  {
   "id": "d-x-gaspacho",
@@ -42918,7 +43145,7 @@
   "ingredients": [
    {
     "nom": "Tomates",
-    "qte": 1000,
+    "qte": 8,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -42959,7 +43186,8 @@
     "rayon": "Boulangerie"
    }
   ],
-  "notes": "Mixer tous les ingrédients.\nRéfrigérer 2 heures."
+  "notes": "Mixer tous les ingrédients.\nRéfrigérer 2 heures.",
+  "ancienne": "g1seprg1"
  },
  {
   "id": "d-x-gambas-ail",
@@ -42978,7 +43206,7 @@
   "ingredients": [
    {
     "nom": "Gambas",
-    "qte": 600,
+    "qte": 20,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -43007,7 +43235,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire chauffer ail et piment dans l'huile.\nAjouter les gambas, cuire 5 minutes.\nParsemer de persil."
+  "notes": "Faire chauffer ail et piment dans l'huile.\nAjouter les gambas, cuire 5 minutes.\nParsemer de persil.",
+  "ancienne": "17no3ccdk"
  },
  {
   "id": "d-x-patatas-bravas",
@@ -43082,14 +43311,8 @@
    },
    {
     "nom": "Sucre",
-    "qte": 2,
+    "qte": 25,
     "unite": "g",
-    "rayon": "Épicerie"
-   },
-   {
-    "nom": "Huile",
-    "qte": 500,
-    "unite": "c. à s.",
     "rayon": "Épicerie"
    },
    {
@@ -43103,9 +43326,16 @@
     "qte": 100,
     "unite": "ml",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Huile de friture",
+    "qte": 500,
+    "unite": "ml",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire farine et 250 ml d'eau en pâte, boudiner.\nFrire 3 minutes.\nServir avec chocolat fondu."
+  "notes": "Verser 250 ml d'eau bouillante sur la farine, travailler en pâte lisse, former des boudins à la poche cannelée.\nFrire 3 minutes, rouler dans le sucre.\nFaire fondre le chocolat dans le lait, servir avec.",
+  "ancienne": "go9swmcm"
  },
  {
   "id": "d-x-goulash",
@@ -43293,7 +43523,7 @@
   "ingredients": [
    {
     "nom": "Betteraves cuites",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -43334,7 +43564,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir les légumes en dés.\nMouiller de 1,5 litre d'eau, cuire 30 minutes.\nServir avec crème et aneth."
+  "notes": "Faire revenir les légumes en dés.\nMouiller de 1,5 litre d'eau, cuire 30 minutes.\nServir avec crème et aneth.",
+  "ancienne": "1g2tc82i9"
  },
  {
   "id": "d-x-pierogi",
@@ -43434,9 +43665,16 @@
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile de friture",
+    "qte": 750,
+    "unite": "ml",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Pâte : farine et bière.\nTremper les filets, frire 5 minutes.\nServir avec frites et citron."
+  "notes": "Pâte : farine et bière bien froide.\nFariner les filets, les tremper dans la pâte, frire 6 minutes.\nServir avec les frites cuites et le citron.",
+  "ancienne": "sd7jh8cq"
  },
  {
   "id": "d-x-yorkshire-pudding",
@@ -43478,7 +43716,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger farine, œufs, lait.\nVerser dans des moules huilés très chauds.\nCuire 25 minutes à 220 °C."
+  "notes": "Mélanger farine, œufs, lait, reposer 30 minutes.\nVerser dans des moules huilés très chauds.\nCuire 25 minutes à 220 °C sans ouvrir le four.",
+  "ancienne": "9attopam"
  },
  {
   "id": "d-x-scones",
@@ -43718,7 +43957,7 @@
   "ingredients": [
    {
     "nom": "Yaourt grec",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -43745,9 +43984,16 @@
     "qte": 0.5,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pain pita",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boulangerie"
    }
   ],
-  "notes": "Mélanger yaourt, menthe, citron.\nNapper d'huile et de za'atar.\nServir avec du pain pita."
+  "notes": "Mélanger yaourt, menthe, citron.\nNapper d'huile et de za'atar.\nServir avec du pain pita.",
+  "ancienne": "1lieffidk"
  },
  {
   "id": "d-x-manakish",
@@ -43789,7 +44035,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Étaler la pâte.\nTartiner du mélange za'atar-huile.\nCuire 12 minutes à 220 °C."
+  "notes": "Laisser lever la pâte 1 heure, l'étaler.\nTartiner du mélange za'atar et huile.\nCuire 12 minutes à 220 °C, servir avec les tomates en rondelles.",
+  "ancienne": "lvusjpaz"
  },
  {
   "id": "d-x-bourek",
@@ -43886,7 +44133,7 @@
    },
    {
     "nom": "Miel",
-    "qte": 150,
+    "qte": 6,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -43897,7 +44144,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Alterner feuilles beurrées et noix hachées.\nDécouper en losanges, cuire 40 minutes à 170 °C.\nNapper de miel chaud."
+  "notes": "Alterner feuilles beurrées et noix hachées.\nDécouper en losanges, cuire 40 minutes à 170 °C.\nNapper de miel chaud.",
+  "ancienne": "1ox3un7ev"
  },
  {
   "id": "d-x-halva-semoule",
@@ -43923,7 +44171,7 @@
    },
    {
     "nom": "Yaourt nature",
-    "qte": 200,
+    "qte": 2,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -43941,7 +44189,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 80,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -43958,7 +44206,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients sauf le miel.\nCuire 30 minutes à 180 °C.\nArroser de miel."
+  "notes": "Mélanger tous les ingrédients sauf le miel.\nCuire 30 minutes à 180 °C.\nArroser de miel.",
+  "ancienne": "1lmgnwkgb"
  },
  {
   "id": "d-x-couscous-sucre",
@@ -44069,7 +44318,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon, ail et curry.\nAjouter lentilles et 700 ml d'eau, cuire 25 minutes.\nAjouter épinards et coco, cuire 5 minutes."
+  "notes": "Faire revenir oignon, ail et curry.\nAjouter lentilles et 700 ml d'eau, cuire 25 minutes.\nAjouter épinards et coco, cuire 5 minutes. Servir avec le riz.",
+  "ancienne": "gr7kb5jc"
  },
  {
   "id": "d-x-burger-lentilles",
@@ -44186,12 +44436,13 @@
    },
    {
     "nom": "Farine",
-    "qte": 3,
+    "qte": 30,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire le quinoa.\nMélanger avec courgettes râpées essorées, œufs, feta.\nDorer en galettes 5 minutes par face."
+  "notes": "Cuire le quinoa.\nMélanger avec courgettes râpées essorées, œufs, feta.\nDorer en galettes 5 minutes par face.",
+  "ancienne": "1qaany3fb"
  },
  {
   "id": "d-x-buddha-bowl",
@@ -44211,7 +44462,7 @@
   "ingredients": [
    {
     "nom": "Patate douce",
-    "qte": 500,
+    "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -44252,7 +44503,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Rôtir patate douce et pois chiches 25 minutes à 200 °C.\nCuire le quinoa.\nDresser avec avocat, épinards et sauce tahini-citron."
+  "notes": "Rôtir patate douce et pois chiches 25 minutes à 200 °C.\nCuire le quinoa.\nDresser avec avocat, épinards et sauce tahini-citron.",
+  "ancienne": "1waqphxil"
  },
  {
   "id": "d-x-lasagnes-legumes",
@@ -44272,7 +44524,7 @@
   "ingredients": [
    {
     "nom": "Feuilles de lasagne",
-    "qte": 12,
+    "qte": 250,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -44313,7 +44565,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Griller les légumes.\nAlterner pâtes, légumes, sauce tomate, mozzarella.\nCuire 40 minutes à 180 °C."
+  "notes": "Griller les légumes.\nAlterner pâtes, légumes, sauce tomate, mozzarella.\nCuire 40 minutes à 180 °C.",
+  "ancienne": "jocj6vhp"
  },
  {
   "id": "d-x-gratin-courge",
@@ -44333,7 +44586,7 @@
   "ingredients": [
    {
     "nom": "Courge butternut",
-    "qte": 1000,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -44362,7 +44615,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Rôtir la courge en cubes 25 minutes.\nMélanger avec crème et chèvre.\nGratiner 15 minutes, parsemer de noix."
+  "notes": "Rôtir la courge en cubes 25 minutes.\nMélanger avec crème et chèvre.\nGratiner 15 minutes, parsemer de noix.",
+  "ancienne": "1ppf269el"
  },
  {
   "id": "d-x-quiche-poireaux-chevre",
@@ -44773,7 +45027,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire cuire pommes de terre et oignon en dés.\nVerser les œufs battus.\nCuire 4 minutes par face."
+  "notes": "Faire cuire pommes de terre et oignon en dés 15 minutes dans l'huile.\nVerser les œufs battus et le persil.\nCuire 4 minutes par face.",
+  "ancienne": "1ve7dajep"
  },
  {
   "id": "d-x-soupe-lentilles-corail",
@@ -44850,7 +45105,7 @@
   "ingredients": [
    {
     "nom": "Potimarron",
-    "qte": 1000,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -44879,7 +45134,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire le potimarron en morceaux avec l'oignon dans le bouillon.\nMixer avec la crème.\nParsemer de noisettes."
+  "notes": "Cuire le potimarron en morceaux avec l'oignon dans le bouillon.\nMixer avec la crème.\nParsemer de noisettes.",
+  "ancienne": "pjxtowee"
  },
  {
   "id": "d-x-veloute-petits-pois",
@@ -44950,7 +45206,7 @@
   "ingredients": [
    {
     "nom": "Tomates",
-    "qte": 1000,
+    "qte": 8,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -44979,7 +45235,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Rôtir tomates, oignon, ail 30 minutes à 200 °C.\nMixer avec le basilic.\nServir avec de l'huile d'olive."
+  "notes": "Rôtir tomates, oignon, ail 30 minutes à 200 °C.\nMixer avec le basilic.\nServir avec de l'huile d'olive.",
+  "ancienne": "14a13ioer"
  },
  {
   "id": "d-x-soupe-courgettes-chevre",
@@ -45043,7 +45300,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 700,
+    "qte": 6,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -45061,7 +45318,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -45072,7 +45329,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire carottes, oignon et gingembre dans le bouillon 20 minutes.\nMixer avec le jus d'orange."
+  "notes": "Cuire carottes, oignon et gingembre dans le bouillon 20 minutes.\nMixer avec le jus d'orange.",
+  "ancienne": "8524cce8"
  },
  {
   "id": "d-x-soupe-brocoli-fromage",
@@ -45091,7 +45349,7 @@
   "ingredients": [
    {
     "nom": "Brocoli",
-    "qte": 600,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -45114,7 +45372,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire brocoli et pommes de terre dans le bouillon 15 minutes.\nMixer avec le gorgonzola."
+  "notes": "Cuire brocoli et pommes de terre dans le bouillon 15 minutes.\nMixer avec le gorgonzola.",
+  "ancienne": "1pe3wjobw"
  },
  {
   "id": "d-x-soupe-haricots-blancs",
@@ -45338,9 +45597,16 @@
     "qte": 3,
     "unite": "c. à s.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mélanger tous les ingrédients en dés.\nAssaisonner d'huile d'olive et de citron."
+  "notes": "Mélanger tous les ingrédients en dés.\nAssaisonner d'huile d'olive et de citron.",
+  "ancienne": "1pstjcshi"
  },
  {
   "id": "d-x-salade-riz-thon-legumes",
@@ -45366,7 +45632,7 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -45401,7 +45667,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire le riz, le refroidir.\nMélanger avec les légumes en dés.\nAssaisonner."
+  "notes": "Cuire le riz, le refroidir.\nMélanger avec les légumes en dés.\nAssaisonner.",
+  "ancienne": "1aftvibgm"
  },
  {
   "id": "d-x-salade-chou-pomme",
@@ -45573,7 +45840,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon et curry.\nAjouter pois chiches, tomates, coco, cuire 15 minutes.\nAjouter les épinards."
+  "notes": "Faire revenir oignon et curry.\nAjouter pois chiches, tomates, coco, cuire 15 minutes.\nAjouter les épinards. Servir avec le riz.",
+  "ancienne": "xiums4ix"
  },
  {
   "id": "d-x-tajine-legumes",
@@ -45866,7 +46134,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Rôtir les aubergines coupées en deux.\nMijoter lentilles, tomates, oignon.\nFarcir, gratiner 15 minutes."
+  "notes": "Rôtir les aubergines coupées en deux 25 minutes à 200 °C.\nMijoter lentilles, tomates, oignon, cumin et un verre d'eau 15 minutes.\nFarcir, couvrir de gruyère, gratiner 15 minutes.",
+  "ancienne": "1yoo09qg3"
  },
  {
   "id": "d-x-tomates-farcies-vegetariennes",
@@ -46133,7 +46402,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -46144,13 +46413,14 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Brocolis",
+    "nom": "Brocoli",
     "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer le tofu en cubes.\nAjouter ail, gingembre, soja, miel, laisser caraméliser.\nServir avec riz et brocolis."
+  "notes": "Dorer le tofu en cubes.\nAjouter ail, gingembre, soja, miel, laisser caraméliser.\nServir avec riz et brocolis.",
+  "ancienne": "1d445p1h4"
  },
  {
   "id": "d-x-tofu-brouille",
@@ -46232,7 +46502,7 @@
    },
    {
     "nom": "Patate douce",
-    "qte": 400,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -46267,7 +46537,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon et épices.\nAjouter lentilles, patate en dés, 700 ml d'eau, cuire 25 minutes.\nAjouter le coco."
+  "notes": "Faire revenir oignon et épices.\nAjouter lentilles, patate en dés, 700 ml d'eau, cuire 25 minutes.\nAjouter le coco. Servir avec le riz.",
+  "ancienne": "4cxu9sil"
  },
  {
   "id": "d-x-gnocchis-poeles-tomates",
@@ -46488,7 +46759,7 @@
    },
    {
     "nom": "Brocoli",
-    "qte": 500,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -46517,7 +46788,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire les pâtes avec les fleurettes de brocoli.\nFaire chauffer ail et piment dans l'huile.\nMélanger, parmesan."
+  "notes": "Cuire les pâtes avec les fleurettes de brocoli.\nFaire chauffer ail et piment dans l'huile.\nMélanger, parmesan.",
+  "ancienne": "kuerhnfs"
  },
  {
   "id": "d-x-pizza-legumes",
@@ -46750,7 +47022,7 @@
   "ingredients": [
    {
     "nom": "Céleri-rave",
-    "qte": 500,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -46779,7 +47051,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les légumes en morceaux à l'eau 20 minutes.\nÉcraser avec beurre et lait."
+  "notes": "Cuire les légumes en morceaux à l'eau 20 minutes.\nÉcraser avec beurre et lait.",
+  "ancienne": "12trjj8db"
  },
  {
   "id": "d-x-legumes-rotis-miel",
@@ -46853,7 +47126,7 @@
   ],
   "ingredients": [
    {
-    "nom": "Brocolis",
+    "nom": "Brocoli",
     "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
@@ -46877,7 +47150,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les brocolis 6 minutes.\nNapper de crème, parmesan et chapelure.\nGratiner 15 minutes."
+  "notes": "Cuire les brocolis 6 minutes.\nNapper de crème, parmesan et chapelure.\nGratiner 15 minutes.",
+  "ancienne": "1wgeg16bo"
  },
  {
   "id": "d-x-riz-pilaf-legumes",
@@ -47050,7 +47324,6 @@
   "emoji": "🫒",
   "portions": 4,
   "tags": [
-   "végétarien",
    "léger"
   ],
   "ingredients": [
@@ -47068,7 +47341,7 @@
    },
    {
     "nom": "Anchois",
-    "qte": 2,
+    "qte": 1,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -47091,7 +47364,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mixer tous les ingrédients en purée grossière.\nServir sur des tartines."
+  "notes": "Mixer tous les ingrédients en purée grossière.\nServir sur des tartines.",
+  "ancienne": "1letu2xe8"
  },
  {
   "id": "d-x-crackers-graines",
@@ -47153,7 +47427,7 @@
   "ingredients": [
    {
     "nom": "Yaourt grec",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -47182,7 +47456,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Râper et essorer le concombre.\nMélanger avec le reste."
+  "notes": "Râper et essorer le concombre.\nMélanger avec le reste.",
+  "ancienne": "lrki16cc"
  },
  {
   "id": "d-x-pain-perdu-sale",
@@ -47223,9 +47498,16 @@
     "qte": 80,
     "unite": "g",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Salade verte",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Tremper le pain dans œufs et lait.\nPoêler en ajoutant le gruyère.\nServir avec une salade."
+  "notes": "Tremper le pain dans œufs et lait.\nPoêler en ajoutant le gruyère.\nServir avec une salade.",
+  "ancienne": "1vej3xtbc"
  },
  {
   "id": "d-x-poulet-moutarde-express",
@@ -47292,7 +47574,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -47321,7 +47603,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer le poulet en dés.\nAjouter jus de citron, miel, soja.\nLaisser caraméliser 3 minutes."
+  "notes": "Dorer le poulet en dés 8 minutes.\nAjouter jus de citron, miel, soja.\nLaisser caraméliser 3 minutes. Servir avec le riz.",
+  "ancienne": "t65ve6dd"
  },
  {
   "id": "d-x-poulet-pesto-tomates",
@@ -47383,7 +47666,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -47412,7 +47695,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer poulet et oignon.\nAjouter paprika et crème.\nCuire 10 minutes."
+  "notes": "Dorer poulet et oignon.\nAjouter paprika et crème.\nCuire 10 minutes. Servir avec le riz.",
+  "ancienne": "1fp2v1acm"
  },
  {
   "id": "d-x-poulet-curry-coco-express",
@@ -47431,7 +47715,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -47460,7 +47744,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon et poulet en dés.\nAjouter curry et coco.\nMijoter 10 minutes."
+  "notes": "Faire revenir oignon et poulet en dés.\nAjouter curry et coco.\nMijoter 10 minutes. Servir avec le riz.",
+  "ancienne": "1delayhdj"
  },
  {
   "id": "d-x-escalope-milanaise",
@@ -47562,7 +47847,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Saisir les escalopes 3 minutes par face.\nFaire revenir champignons et échalote.\nAjouter la crème, napper."
+  "notes": "Saisir les escalopes 3 minutes par face, réserver.\nFaire revenir champignons et échalote dans le beurre 6 minutes.\nAjouter la crème, napper.",
+  "ancienne": "rtkvzdf2"
  },
  {
   "id": "d-x-cotes-porc-moutarde",
@@ -47662,12 +47948,12 @@
  },
  {
   "id": "d-x-saucisses-lentilles-express",
-  "nom": "Saucisses et lentilles express",
+  "nom": "Saucisses et lentilles toutes simples",
   "categorie": "Plat",
   "difficulte": 1,
   "budget": 1,
   "prep": 5,
-  "cuisson": 20,
+  "cuisson": 25,
   "attente": 0,
   "emoji": "🌭",
   "portions": 4,
@@ -47700,7 +47986,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire lentilles 15 minutes avec l'oignon.\nGriller les saucisses.\nServir avec moutarde."
+  "notes": "Cuire les lentilles 25 minutes avec l'oignon.\nGriller les saucisses 15 minutes.\nServir avec la moutarde.",
+  "ancienne": "wlo47qbl"
  },
  {
   "id": "d-x-boulettes-sauce-tomate",
@@ -47920,7 +48207,7 @@
    },
    {
     "nom": "Saumon fumé",
-    "qte": 150,
+    "qte": 4,
     "unite": "tranche",
     "rayon": "Boucherie / poisson"
    },
@@ -47943,7 +48230,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire les pâtes.\nRéchauffer la crème avec le saumon en lanières.\nMélanger, ajouter citron et aneth."
+  "notes": "Cuire les pâtes.\nRéchauffer la crème avec le saumon en lanières.\nMélanger, ajouter citron et aneth.",
+  "ancienne": "e3c2hje8"
  },
  {
   "id": "d-x-pates-jambon-petits-pois",
@@ -48364,7 +48652,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -48387,7 +48675,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Sauter poulet et légumes en dés avec épices.\nPréparer la semoule.\nServir ensemble."
+  "notes": "Sauter poulet et légumes en dés avec épices.\nPréparer la semoule.\nServir ensemble.",
+  "ancienne": "bnsla5dn"
  },
  {
   "id": "d-x-quesadilla-thon",
@@ -48418,13 +48707,13 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
    {
     "nom": "Cheddar",
-    "qte": 100,
+    "qte": 5,
     "unite": "tranche",
     "rayon": "Crèmerie"
    },
@@ -48435,7 +48724,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger thon, maïs, mayonnaise.\nGarnir les wraps avec le fromage, replier.\nDorer 3 minutes par face."
+  "notes": "Mélanger thon, maïs, mayonnaise.\nGarnir les wraps avec le fromage, replier.\nDorer 3 minutes par face.",
+  "ancienne": "eykvmgdb"
  },
  {
   "id": "d-x-saumon-papillote-express",
@@ -48532,7 +48822,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Poêler le poisson 4 minutes par face.\nFaire un beurre citronné.\nNapper de sauce."
+  "notes": "Poêler le poisson 4 minutes par face.\nFaire un beurre citronné.\nNapper de sauce. Servir avec le riz.",
+  "ancienne": "jqcon3d6"
  },
  {
   "id": "d-x-crevettes-ail-persil",
@@ -48586,7 +48877,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire chauffer l'ail dans l'huile.\nAjouter les crevettes, cuire 4 minutes.\nTerminer avec persil et citron."
+  "notes": "Faire chauffer l'ail dans l'huile.\nAjouter les crevettes, cuire 4 minutes.\nTerminer avec persil et citron. Servir avec le riz.",
+  "ancienne": "b6rgf9ft"
  },
  {
   "id": "d-x-thon-poele-sesame",
@@ -48623,7 +48915,7 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    },
@@ -48634,7 +48926,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Rouler les steaks dans le sésame.\nSaisir 2 minutes par face.\nServir avec soja et gingembre."
+  "notes": "Rouler les steaks dans le sésame.\nSaisir 2 minutes par face.\nServir avec soja et gingembre. Servir avec le riz.",
+  "ancienne": "10l0dtwdm"
  },
  {
   "id": "d-x-brochettes-poulet-yaourt",
@@ -48653,7 +48946,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 600,
+    "qte": 4,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -48682,7 +48975,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mariner le poulet en cubes dans le yaourt et épices.\nEnfiler sur piques.\nGriller 12 minutes."
+  "notes": "Mariner le poulet en cubes 10 minutes ou plus dans yaourt, paprika, ail et citron.\nEnfiler sur des piques.\nGriller 12 minutes.",
+  "ancienne": "1i89m5edj"
  },
  {
   "id": "d-x-wok-boeuf-legumes",
@@ -48718,7 +49012,7 @@
     "rayon": "Fruits et légumes"
    },
    {
-    "nom": "Brocolis",
+    "nom": "Brocoli",
     "qte": 0.5,
     "unite": "",
     "rayon": "Fruits et légumes"
@@ -48742,7 +49036,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Saisir le bœuf en lanières.\nAjouter les légumes en bâtonnets, cuire 5 minutes.\nAssaisonner de soja et ail."
+  "notes": "Saisir le bœuf en lanières.\nAjouter les légumes en bâtonnets, cuire 5 minutes.\nAssaisonner de soja et ail. Servir avec le riz.",
+  "ancienne": "1yf3l5phl"
  },
  {
   "id": "d-x-wok-poulet-legumes",
@@ -48761,7 +49056,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -48791,12 +49086,13 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Saisir le poulet en lamelles.\nAjouter légumes, soja, gingembre.\nCuire 6 minutes."
+  "notes": "Saisir le poulet en lamelles.\nAjouter légumes, soja, gingembre.\nCuire 6 minutes.",
+  "ancienne": "kkkfqwfe"
  },
  {
   "id": "d-x-wok-crevettes-nouilles",
@@ -49063,7 +49359,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -49075,7 +49371,7 @@
    },
    {
     "nom": "Baguette",
-    "qte": 2,
+    "qte": 0.5,
     "unite": "",
     "rayon": "Boulangerie"
    },
@@ -49092,7 +49388,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer poulet et croûtons.\nSauce : mayonnaise, citron, parmesan.\nAssembler."
+  "notes": "Dorer poulet et croûtons.\nSauce : mayonnaise, citron, parmesan.\nAssembler.",
+  "ancienne": "1xy5sr8eq"
  },
  {
   "id": "d-x-salade-thon-haricots",
@@ -49144,9 +49441,16 @@
     "qte": 2,
     "unite": "c. à s.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mélanger tous les ingrédients.\nAssaisonner d'huile et de citron."
+  "notes": "Mélanger tous les ingrédients.\nAssaisonner d'huile et de citron.",
+  "ancienne": "4qel7yf3"
  },
  {
   "id": "d-x-salade-lardons-oeuf",
@@ -49225,7 +49529,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 200,
+    "qte": 1,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -49242,7 +49546,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Chauffer le bouillon.\nAjouter nouilles, poulet en lamelles, carotte, cuire 8 minutes."
+  "notes": "Chauffer le bouillon.\nAjouter nouilles, poulet en lamelles, carotte, cuire 8 minutes.",
+  "ancienne": "16sjztedy"
  },
  {
   "id": "d-x-veloute-express-poireaux",
@@ -49311,7 +49616,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -49332,9 +49637,16 @@
     "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Poêler le poulet épicé.\nGarnir les pitas avec sauce yaourt-concombre et tomates."
+  "notes": "Poêler le poulet épicé.\nGarnir les pitas avec sauce yaourt-concombre et tomates.",
+  "ancienne": "1jdh599di"
  },
  {
   "id": "d-x-galettes-sarrasin-garnies",
@@ -49532,7 +49844,7 @@
   "difficulte": 1,
   "budget": 1,
   "prep": 5,
-  "cuisson": 15,
+  "cuisson": 35,
   "attente": 0,
   "emoji": "🍗",
   "portions": 4,
@@ -49571,7 +49883,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger soja, miel, ail.\nEnrober les pilons, cuire 25 minutes à 200 °C ou poêler 15 minutes."
+  "notes": "Mélanger soja, miel et ail, enrober les pilons.\nCuire 35 minutes à 200 °C en les retournant à mi-cuisson. Servir avec le riz.",
+  "ancienne": "19aksrjd0"
  },
  {
   "id": "d-x-fajitas-express",
@@ -49602,7 +49915,7 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -49625,7 +49938,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer la viande, ajouter poivrons et épices.\nAjouter maïs, haricots, cuire 10 minutes."
+  "notes": "Dorer la viande, ajouter poivrons et épices.\nAjouter maïs, haricots, cuire 10 minutes. Servir avec le riz.",
+  "ancienne": "1wrp4dsf6"
  },
  {
   "id": "d-x-chakchouka-express",
@@ -49783,7 +50097,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignons, carottes, ail.\nDorer la viande, ajouter vin, tomates, concentré.\nMijoter 1 h 15, congeler en portions."
+  "notes": "Faire revenir oignons, carottes, ail.\nDorer la viande, ajouter vin, tomates, concentré.\nMijoter 1 h 15, congeler en portions. Servir avec les pâtes.",
+  "ancienne": "yhbb2tkq"
  },
  {
   "id": "d-x-sauce-tomate-maison",
@@ -49834,12 +50149,13 @@
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignon et ail.\nAjouter tomates et sucre, mijoter 35 minutes.\nAjouter basilic, congeler en pots."
+  "notes": "Faire revenir oignon et ail.\nAjouter tomates et sucre, mijoter 35 minutes.\nAjouter basilic, congeler en pots.",
+  "ancienne": "zf1zqwg6"
  },
  {
   "id": "d-x-boeuf-carottes",
@@ -49918,7 +50234,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 1000,
+    "qte": 7,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -49959,7 +50275,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignons, ail, curry.\nAjouter poulet, carottes, coco, cuire 25 minutes.\nCongeler en portions."
+  "notes": "Faire revenir oignons, ail, curry.\nAjouter poulet, carottes, coco, cuire 25 minutes.\nCongeler en portions. Servir avec le riz.",
+  "ancienne": "zcblpzho"
  },
  {
   "id": "d-x-soupe-legumes-xl",
@@ -50004,7 +50321,7 @@
    },
    {
     "nom": "Céleri-rave",
-    "qte": 300,
+    "qte": 0.5,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -50021,7 +50338,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Éplucher et couper les légumes.\nCuire 35 minutes dans 2 litres d'eau avec bouillon.\nMixer, congeler."
+  "notes": "Éplucher et couper les légumes.\nCuire 35 minutes dans 2 litres d'eau avec bouillon.\nMixer, congeler.",
+  "ancienne": "sfwzwsip"
  },
  {
   "id": "d-x-soupe-poule",
@@ -50156,7 +50474,7 @@
   "ingredients": [
    {
     "nom": "Feuilles de lasagne",
-    "qte": 18,
+    "qte": 350,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -50203,7 +50521,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Préparer sauce bolognaise et béchamel.\nMonter en deux plats.\nCuire un plat, congeler l'autre cru."
+  "notes": "Préparer sauce bolognaise et béchamel.\nMonter en deux plats.\nCuire un plat, congeler l'autre cru.",
+  "ancienne": "1ayb857jh"
  },
  {
   "id": "d-x-cannellonis-epinards-ricotta",
@@ -50224,7 +50543,7 @@
   "ingredients": [
    {
     "nom": "Feuilles de lasagne",
-    "qte": 12,
+    "qte": 250,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -50259,7 +50578,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire tomber les épinards, mélanger avec ricotta et muscade.\nRouler dans des feuilles de lasagne.\nNapper de tomate, parmesan, cuire 30 minutes à 190 °C."
+  "notes": "Faire tomber les épinards, mélanger avec ricotta et muscade.\nRouler dans des feuilles de lasagne.\nNapper de tomate, parmesan, cuire 30 minutes à 190 °C.",
+  "ancienne": "1gphq89hy"
  },
  {
   "id": "d-x-hachis-parmentier-xl",
@@ -50676,12 +50996,13 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Faire revenir oignons et épices.\nAjouter lentilles, tomates, 1,2 litre d'eau, cuire 25 minutes.\nAjouter le coco."
+  "notes": "Faire revenir oignons et épices.\nAjouter lentilles, tomates, 1,2 litre d'eau, cuire 25 minutes.\nAjouter le coco.",
+  "ancienne": "1avoaksiy"
  },
  {
   "id": "d-x-ratatouille-xl",
@@ -50763,7 +51084,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 800,
+    "qte": 7,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -50786,7 +51107,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire les légumes 20 minutes.\nÉcraser avec beurre et lait.\nCongeler en portions."
+  "notes": "Cuire les légumes 20 minutes.\nÉcraser avec beurre et lait.\nCongeler en portions.",
+  "ancienne": "117umwobv"
  },
  {
   "id": "d-x-chili-patate-douce",
@@ -50807,7 +51129,7 @@
   "ingredients": [
    {
     "nom": "Patate douce",
-    "qte": 700,
+    "qte": 2,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -50842,7 +51164,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir oignons et épices.\nAjouter patate en dés, haricots, tomates, 300 ml d'eau.\nCuire 35 minutes."
+  "notes": "Faire revenir oignons et épices.\nAjouter patate en dés, haricots, tomates, 300 ml d'eau.\nCuire 35 minutes.",
+  "ancienne": "17jq21nhh"
  },
  {
   "id": "d-x-curry-legumes-batch",
@@ -51018,7 +51341,7 @@
   "difficulte": 1,
   "budget": 2,
   "prep": 20,
-  "cuisson": 35,
+  "cuisson": 45,
   "attente": 0,
   "emoji": "🧀",
   "portions": 4,
@@ -51065,7 +51388,8 @@
     "rayon": "Boissons"
    }
   ],
-  "notes": "Cuire les pommes de terre à l'eau.\nFaire revenir lardons et oignons.\nAlterner, couvrir de reblochon, cuire 30 minutes à 200 °C."
+  "notes": "Cuire les pommes de terre à l'eau 20 minutes.\nFaire revenir lardons et oignons, déglacer au vin blanc.\nAlterner avec les pommes de terre et la crème, couvrir de reblochon, cuire 25 minutes à 200 °C.",
+  "ancienne": "neom88gw"
  },
  {
   "id": "d-x-couscous-batch",
@@ -51125,7 +51449,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer le poulet et les oignons.\nAjouter légumes, pois chiches, épices, 500 ml d'eau.\nCuire 40 minutes."
+  "notes": "Dorer le poulet et les oignons.\nAjouter légumes, pois chiches, épices, 500 ml d'eau.\nCuire 40 minutes. Servir avec la semoule.",
+  "ancienne": "1nmvxs2i5"
  },
  {
   "id": "d-x-porc-caramel-batch",
@@ -51188,8 +51513,8 @@
   "difficulte": 2,
   "budget": 2,
   "prep": 30,
-  "cuisson": 180,
-  "attente": 720,
+  "cuisson": 90,
+  "attente": 0,
   "emoji": "🫘",
   "portions": 4,
   "tags": [
@@ -51198,7 +51523,7 @@
   "ingredients": [
    {
     "nom": "Haricots blancs",
-    "qte": 600,
+    "qte": 3,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -51239,7 +51564,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Tremper les haricots une nuit.\nCuire avec poitrine, oignons, tomates 1 heure.\nAjouter saucisses et canard, gratiner 1 heure à 160 °C."
+  "notes": "Faire dorer saucisses et poitrine fumée en morceaux avec oignons et ail.\nAjouter tomates et haricots égouttés, mijoter 20 minutes.\nVerser dans un plat avec les cuisses de canard, gratiner 1 heure à 160 °C.",
+  "ancienne": "1tby6z4j8"
  },
  {
   "id": "d-x-gratin-restes-pot-au-feu",
@@ -51292,9 +51618,16 @@
     "qte": 30,
     "unite": "g",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 100,
+    "unite": "ml",
+    "rayon": "Crèmerie"
    }
   ],
-  "notes": "Effilocher la viande, la mélanger à l'oignon revenu et au persil.\nCouvrir de purée.\nGratiner."
+  "notes": "Cuire les pommes de terre, les écraser avec le lait et la moitié du beurre.\nEffilocher la viande, la mélanger à l'oignon revenu et au persil, l'étaler dans un plat.\nCouvrir de purée, de chapelure et du reste de beurre, gratiner 20 minutes à 200 °C.",
+  "ancienne": "1vnz6pfu"
  },
  {
   "id": "d-x-veloute-poireaux-pommes",
@@ -51383,7 +51716,7 @@
    },
    {
     "nom": "Sucre",
-    "qte": 3,
+    "qte": 40,
     "unite": "g",
     "rayon": "Épicerie"
    },
@@ -51394,7 +51727,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients.\nCuire par louches.\nCongeler à plat."
+  "notes": "Mélanger tous les ingrédients.\nCuire par louches.\nCongeler à plat.",
+  "ancienne": "18w0uzidu"
  },
  {
   "id": "d-x-pain-maison",
@@ -51494,7 +51828,7 @@
   "ingredients": [
    {
     "nom": "Filets de cabillaud",
-    "qte": 400,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -51523,7 +51857,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire poisson et pommes de terre, écraser ensemble.\nFormer des croquettes, paner.\nDorer à la poêle 8 minutes."
+  "notes": "Cuire poisson et pommes de terre, écraser ensemble.\nFormer des croquettes, paner.\nDorer à la poêle 8 minutes.",
+  "ancienne": "soc2kbep"
  },
  {
   "id": "d-x-pizza-pita",
@@ -51635,7 +51970,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 80,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -51664,7 +51999,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger les ingrédients de la pâte.\nAjouter jambon et fromage.\nCuire 40 minutes à 180 °C."
+  "notes": "Mélanger les ingrédients de la pâte.\nAjouter jambon et fromage.\nCuire 40 minutes à 180 °C.",
+  "ancienne": "min0m7gw"
  },
  {
   "id": "d-x-muffins-salés-tomate",
@@ -51702,7 +52038,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 60,
+    "qte": 4,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -51725,7 +52061,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger farine, œufs, lait, huile, levure.\nAjouter tomates et mozzarella.\nCuire 25 minutes à 180 °C."
+  "notes": "Mélanger farine, œufs, lait, huile, levure.\nAjouter tomates et mozzarella.\nCuire 25 minutes à 180 °C.",
+  "ancienne": "1hzuop4h6"
  },
  {
   "id": "d-x-croque-cake",
@@ -51798,7 +52135,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -51810,7 +52147,7 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -51821,7 +52158,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Tartiner de fromage frais.\nGarnir de poulet cuit, maïs, salade.\nRouler."
+  "notes": "Tartiner de fromage frais.\nGarnir de poulet cuit, maïs, salade.\nRouler.",
+  "ancienne": "fbsrydd6"
  },
  {
   "id": "d-x-sandwich-club",
@@ -51846,7 +52184,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 200,
+    "qte": 1,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -51875,7 +52213,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire poulet et œufs durs.\nMonter en 3 étages avec tomates et salade.\nCouper en triangles."
+  "notes": "Cuire poulet et œufs durs.\nMonter en 3 étages avec tomates et salade.\nCouper en triangles.",
+  "ancienne": "h56by5ff"
  },
  {
   "id": "d-x-burger-poulet-enfants",
@@ -51900,7 +52239,7 @@
    },
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -51929,7 +52268,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Paner le poulet en escalopes fines.\nDorer 5 minutes par face.\nMonter dans les pains."
+  "notes": "Paner le poulet en escalopes fines.\nDorer 5 minutes par face.\nMonter dans les pains.",
+  "ancienne": "at5bx1ew"
  },
  {
   "id": "d-x-frites-four",
@@ -51950,7 +52290,7 @@
   "ingredients": [
    {
     "nom": "Patate douce",
-    "qte": 800,
+    "qte": 3,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -51967,7 +52307,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Couper en bâtonnets.\nEnrober d'huile et paprika.\nCuire 30 minutes à 220 °C."
+  "notes": "Couper en bâtonnets.\nEnrober d'huile et paprika.\nCuire 30 minutes à 220 °C.",
+  "ancienne": "vo0pdia1"
  },
  {
   "id": "d-x-puree-maison-creme",
@@ -52010,7 +52351,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire à l'eau 20 minutes.\nÉcraser avec beurre et lait tiède."
+  "notes": "Cuire les pommes de terre à l'eau 20 minutes.\nÉcraser avec beurre et lait tiède.",
+  "ancienne": "mpcrtjam"
  },
  {
   "id": "d-x-pates-beurre-gruyere",
@@ -52146,13 +52488,13 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
    {
     "nom": "Yaourt nature",
-    "qte": 100,
+    "qte": 1,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -52175,7 +52517,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mariner le poulet dans yaourt et curry.\nPasser dans l'œuf et la chapelure.\nCuire 15 minutes à 200 °C."
+  "notes": "Mariner le poulet dans yaourt et curry.\nPasser dans l'œuf et la chapelure.\nCuire 15 minutes à 200 °C.",
+  "ancienne": "74odblds"
  },
  {
   "id": "d-x-gratin-brocoli-jambon",
@@ -52195,7 +52538,7 @@
   "ingredients": [
    {
     "nom": "Brocoli",
-    "qte": 600,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -52218,7 +52561,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire le brocoli 6 minutes.\nMélanger avec jambon, crème.\nGratiner avec le gruyère 20 minutes."
+  "notes": "Cuire le brocoli 6 minutes.\nMélanger avec jambon, crème.\nGratiner avec le gruyère 20 minutes.",
+  "ancienne": "1s30y4yca"
  },
  {
   "id": "d-x-soupe-lettres",
@@ -52326,7 +52670,7 @@
   "ingredients": [
    {
     "nom": "Yaourt grec",
-    "qte": 500,
+    "qte": 3,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -52343,7 +52687,8 @@
     "rayon": "Surgelés"
    }
   ],
-  "notes": "Mixer tous les ingrédients.\nCongeler 3 heures dans des moules."
+  "notes": "Mixer tous les ingrédients.\nCongeler 3 heures dans des moules.",
+  "ancienne": "88p08l9d"
  },
  {
   "id": "d-x-compote-pommes-banane",
@@ -52456,7 +52801,7 @@
   "ingredients": [
    {
     "nom": "Brioche",
-    "qte": 1,
+    "qte": 8,
     "unite": "tranche",
     "rayon": "Boulangerie"
    },
@@ -52485,7 +52830,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Tremper les tranches dans œufs, lait, sucre.\nDorer au beurre."
+  "notes": "Tremper les tranches de brioche dans œufs, lait et sucre.\nDorer au beurre.",
+  "ancienne": "1b661jnbq"
  },
  {
   "id": "d-x-smoothie-fruits-rouges",
@@ -52575,9 +52921,16 @@
     "qte": 80,
     "unite": "g",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Flocons d'avoine",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients.\nFormer des boules aplaties.\nCuire 12 minutes à 180 °C."
+  "notes": "Mélanger tous les ingrédients.\nFormer des boules aplaties.\nCuire 12 minutes à 180 °C.",
+  "ancienne": "wchulscw"
  },
  {
   "id": "d-x-biscuits-sables",
@@ -52760,12 +53113,13 @@
    },
    {
     "nom": "Caramel liquide",
-    "qte": 100,
+    "qte": 7,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire la pâte à blanc.\nÉtaler le caramel.\nCouvrir de ganache chocolat-crème, réfrigérer."
+  "notes": "Cuire la pâte à blanc.\nÉtaler le caramel.\nCouvrir de ganache chocolat-crème, réfrigérer.",
+  "ancienne": "1thdcljbn"
  },
  {
   "id": "d-x-tarte-noix-pecan",
@@ -52796,7 +53150,7 @@
    },
    {
     "nom": "Sirop d'érable",
-    "qte": 100,
+    "qte": 6,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -52819,7 +53173,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger sirop, sucre, œufs, beurre fondu.\nGarnir la pâte de noix, verser.\nCuire 35 minutes à 180 °C."
+  "notes": "Mélanger sirop, sucre, œufs, beurre fondu.\nGarnir la pâte de noix, verser.\nCuire 35 minutes à 180 °C.",
+  "ancienne": "1w6d5idev"
  },
  {
   "id": "d-x-tarte-figues",
@@ -53140,7 +53495,7 @@
    },
    {
     "nom": "Œufs",
-    "qte": 5,
+    "qte": 7,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -53164,7 +53519,7 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 50,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -53175,7 +53530,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire un biscuit génoise.\nCrème mousseline : crème pâtissière + beurre.\nMonter en alternant biscuit, crème et fraises."
+  "notes": "Génoise : fouetter 4 œufs et 120 g de sucre 10 minutes, incorporer la farine, cuire 25 minutes à 180 °C.\nCrème mousseline : cuire lait, 3 jaunes, 60 g de sucre et maïzena en fouettant, refroidir, puis incorporer le beurre mou.\nCouper la génoise en deux, monter avec la crème et les fraises, 4 heures au frais.",
+  "ancienne": "9dgbzegr"
  },
  {
   "id": "d-x-gateau-chocolat-fondant",
@@ -53527,7 +53883,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger les ingrédients.\nÉtaler en disques fins.\nCuire 8 minutes à 180 °C, courber."
+  "notes": "Mélanger les blancs des œufs, sucre, farine, beurre fondu et amandes.\nÉtaler en disques fins.\nCuire 8 minutes à 180 °C, courber sur un rouleau dès la sortie du four.",
+  "ancienne": "ojiyp7c1"
  },
  {
   "id": "d-x-meringues",
@@ -53607,7 +53964,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire fondre le chocolat dans le lait chaud.\nAjouter jaunes, sucre, crème.\nCuire 30 minutes à 100 °C."
+  "notes": "Faire fondre le chocolat dans le lait chaud et la crème.\nVerser sur les jaunes fouettés avec le sucre, répartir en ramequins.\nCuire 30 minutes à 140 °C au bain-marie, réfrigérer 4 heures.",
+  "ancienne": "10asgjadd"
  },
  {
   "id": "d-x-eclairs-chocolat",
@@ -53638,7 +53996,7 @@
    },
    {
     "nom": "Œufs",
-    "qte": 4,
+    "qte": 7,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -53656,7 +54014,7 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 40,
+    "qte": 4,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -53667,7 +54025,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Pâte à choux, pocher en bâtons, cuire 30 minutes.\nCrème pâtissière au chocolat.\nGarnir, glacer."
+  "notes": "Pâte à choux : bouillir 250 ml d'eau et le beurre, ajouter la farine, dessécher, puis 4 œufs un à un. Pocher en bâtons, cuire 30 minutes à 180 °C.\nCrème : cuire lait, 3 jaunes, sucre et maïzena en fouettant, ajouter 100 g de chocolat, refroidir.\nGarnir, glacer avec le reste du chocolat fondu.",
+  "ancienne": "1eadjydfu"
  },
  {
   "id": "d-x-paris-brest",
@@ -53692,21 +54051,15 @@
    },
    {
     "nom": "Beurre",
-    "qte": 150,
+    "qte": 200,
     "unite": "g",
     "rayon": "Crèmerie"
    },
    {
     "nom": "Œufs",
-    "qte": 4,
+    "qte": 6,
     "unite": "",
     "rayon": "Crèmerie"
-   },
-   {
-    "nom": "Noisettes",
-    "qte": 80,
-    "unite": "g",
-    "rayon": "Épicerie"
    },
    {
     "nom": "Sucre glace",
@@ -53719,9 +54072,28 @@
     "qte": 300,
     "unite": "ml",
     "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Pralin",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Amandes effilées",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Pâte à choux en couronne.\nCrème mousseline pralinée.\nGarnir, saupoudrer."
+  "notes": "Pâte à choux : bouillir 250 ml d'eau et 100 g de beurre, ajouter la farine, dessécher, puis 4 œufs un à un. Pocher en couronne, parsemer d'amandes, cuire 40 minutes à 180 °C.\nCrème : cuire lait, 2 jaunes, 40 g de sucre glace et maïzena, refroidir, puis incorporer le reste du beurre mou et le pralin.\nCouper la couronne, garnir, saupoudrer du reste de sucre glace.",
+  "ancienne": "6v1zo3d6"
  },
  {
   "id": "d-x-religieuses",
@@ -53752,7 +54124,7 @@
    },
    {
     "nom": "Œufs",
-    "qte": 4,
+    "qte": 7,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -53770,7 +54142,7 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 40,
+    "qte": 4,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -53779,9 +54151,16 @@
     "qte": 50,
     "unite": "ml",
     "rayon": "Boissons"
+   },
+   {
+    "nom": "Sucre glace",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Pâte à choux : grosses et petites boules.\nCrème pâtissière au café.\nGarnir, assembler."
+  "notes": "Pâte à choux : bouillir 250 ml d'eau et le beurre, ajouter la farine, dessécher, puis 4 œufs un à un. Pocher grosses et petites boules, cuire 30 minutes à 180 °C.\nCrème : cuire lait, 3 jaunes, sucre et maïzena en fouettant, ajouter les deux tiers du café, refroidir.\nGarnir, glacer avec sucre glace et reste de café, assembler.",
+  "ancienne": "ut232yfh"
  },
  {
   "id": "d-x-mille-feuille",
@@ -53824,7 +54203,7 @@
    },
    {
     "nom": "Maïzena",
-    "qte": 50,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -53835,7 +54214,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire la pâte entre deux plaques.\nCrème pâtissière.\nMonter en couches, glacer."
+  "notes": "Cuire les pâtes entre deux plaques 25 minutes à 200 °C, couper en trois bandes.\nCrème : cuire lait, 4 jaunes, sucre et maïzena en fouettant, refroidir.\nMonter en couches, saupoudrer de sucre glace.",
+  "ancienne": "uufruidq"
  },
  {
   "id": "d-x-gaufres",
@@ -53938,7 +54318,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pocher les poires dans un sirop 20 minutes.\nFondre chocolat et crème.\nServir avec glace et sauce."
+  "notes": "Pocher les poires 20 minutes dans 500 ml d'eau sucrée.\nFondre chocolat et crème.\nServir avec la glace et la sauce chaude.",
+  "ancienne": "4en0abd7"
  },
  {
   "id": "d-x-pommes-four",
@@ -53997,7 +54378,7 @@
   "budget": 1,
   "prep": 5,
   "cuisson": 0,
-  "attente": 0,
+  "attente": 480,
   "emoji": "🍧",
   "portions": 4,
   "tags": [
@@ -54024,7 +54405,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mixer fraises congelées avec sucre et citron."
+  "notes": "La veille, congeler les fraises équeutées.\nLes mixer avec le sucre glace et le jus de citron, servir aussitôt.",
+  "ancienne": "18nk7bx8l"
  },
  {
   "id": "d-x-verrines-speculoos",
@@ -54124,7 +54506,7 @@
  },
  {
   "id": "d-x-lemon-curd-sables",
-  "nom": "Lemon curd et sablés",
+  "nom": "Lemon curd et petits-beurre",
   "categorie": "Dessert",
   "difficulte": 2,
   "budget": 2,
@@ -54163,12 +54545,13 @@
    },
    {
     "nom": "Petits-beurre",
-    "qte": 12,
+    "qte": 150,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire jus, zeste, sucre, œufs et beurre en fouettant.\nLaisser épaissir et refroidir.\nServir avec biscuits."
+  "notes": "Cuire jus, zeste, sucre, œufs et beurre en fouettant.\nLaisser épaissir et refroidir.\nServir avec biscuits.",
+  "ancienne": "16h0coicv"
  },
  {
   "id": "d-x-gateau-yaourt-citron",
@@ -54188,7 +54571,7 @@
   "ingredients": [
    {
     "nom": "Yaourt grec",
-    "qte": 250,
+    "qte": 2,
     "unite": "",
     "rayon": "Crèmerie"
    },
@@ -54212,7 +54595,7 @@
    },
    {
     "nom": "Huile",
-    "qte": 80,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -54229,7 +54612,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients.\nCuire 40 minutes à 180 °C."
+  "notes": "Mélanger tous les ingrédients.\nCuire 40 minutes à 180 °C.",
+  "ancienne": "7ztm7zfq"
  },
  {
   "id": "d-x-pate-a-tartiner-maison",
@@ -54629,7 +55013,7 @@
   "difficulte": 1,
   "budget": 2,
   "prep": 15,
-  "cuisson": 80,
+  "cuisson": 65,
   "attente": 0,
   "emoji": "🦃",
   "portions": 4,
@@ -54645,12 +55029,6 @@
     "rayon": "Épicerie"
    },
    {
-    "nom": "Rôti de porc",
-    "qte": 800,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
-   {
     "nom": "Oignon",
     "qte": 1,
     "unite": "",
@@ -54661,9 +55039,16 @@
     "qte": 100,
     "unite": "ml",
     "rayon": "Boissons"
+   },
+   {
+    "nom": "Rôti de dinde",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Dorer le rôti.\nAjouter oignon, vin, marrons.\nCuire 1 heure à 180 °C."
+  "notes": "Dorer le rôti avec l'oignon.\nAjouter le vin blanc, cuire 1 heure à 180 °C en arrosant.\nAjouter les marrons 15 minutes avant la fin.",
+  "ancienne": "acdyyibg"
  },
  {
   "id": "d-x-roti-boeuf-moutarde",
@@ -54711,7 +55096,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Badigeonner de moutarde, ail, thym.\nRôtir 35 minutes à 200 °C.\nLaisser reposer 10 minutes."
+  "notes": "Badigeonner le rôti de moutarde, ail et thym.\nL'entourer de petits cubes de pommes de terre, rôtir 35 minutes à 200 °C.\nLaisser reposer 10 minutes.",
+  "ancienne": "5zb2srds"
  },
  {
   "id": "d-x-rosbif-pommes-terre",
@@ -54915,7 +55301,7 @@
  },
  {
   "id": "d-x-hampe-echalotes",
-  "nom": "Onglet aux échalotes confites",
+  "nom": "Bavette aux échalotes confites au vin rouge",
   "categorie": "Plat",
   "difficulte": 1,
   "budget": 3,
@@ -54954,12 +55340,13 @@
    },
    {
     "nom": "Sucre",
-    "qte": 1,
+    "qte": 10,
     "unite": "g",
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Confire les échalotes au vin rouge et sucre.\nSaisir la viande.\nServir avec échalotes."
+  "notes": "Confire les échalotes au vin rouge et sucre.\nSaisir la viande.\nServir avec échalotes.",
+  "ancienne": "1xa77yncy"
  },
  {
   "id": "d-x-tartare-saumon",
@@ -55014,7 +55401,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Couper le saumon en dés.\nMélanger avec le reste.\nServir frais."
+  "notes": "Choisir du saumon préalablement congelé 7 jours (parasites), le couper en dés.\nMélanger avec aneth, oignon, câpres, huile et citron vert.\nServir bien frais.",
+  "ancienne": "d155xpfc"
  },
  {
   "id": "d-x-saumon-croute-herbes",
@@ -55201,7 +55589,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Chauffer coco et curry.\nPocher le poisson 10 minutes.\nCitron vert."
+  "notes": "Chauffer coco et curry.\nPocher le poisson 10 minutes.\nAjouter le jus du citron vert. Servir avec le riz.",
+  "ancienne": "1fm7f5dn"
  },
  {
   "id": "d-x-merlu-tomates-olives",
@@ -55386,9 +55775,16 @@
     "qte": 600,
     "unite": "g",
     "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Lait",
+    "qte": 500,
+    "unite": "ml",
+    "rayon": "Crèmerie"
    }
   ],
-  "notes": "Pocher le haddock dans le lait.\nCuire poireaux et crème.\nServir avec pommes de terre."
+  "notes": "Pocher le haddock 8 minutes dans le lait.\nFaire fondre les poireaux, ajouter la crème.\nServir avec les pommes de terre vapeur.",
+  "ancienne": "1igxqafc2"
  },
  {
   "id": "d-x-calamars-persillade",
@@ -55436,7 +55832,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Sauter les calamars vivement.\nAjouter ail et persil.\nCitron."
+  "notes": "Sauter les calamars vivement 4 minutes.\nAjouter ail et persil.\nServir avec le citron.",
+  "ancienne": "17a5i40co"
  },
  {
   "id": "d-x-gambas-curry-coco",
@@ -55455,7 +55852,7 @@
   "ingredients": [
    {
     "nom": "Gambas",
-    "qte": 600,
+    "qte": 20,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -55484,7 +55881,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Faire revenir ail et curry.\nAjouter coco et gambas, cuire 6 minutes."
+  "notes": "Faire revenir ail et curry.\nAjouter coco et gambas, cuire 6 minutes. Servir avec le riz.",
+  "ancienne": "14x5m4lco"
  },
  {
   "id": "d-x-paupiettes-veau",
@@ -55580,7 +55978,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer les filets.\nEnrober de moutarde et miel, cuire 30 minutes à 190 °C.\nNapper de crème."
+  "notes": "Dorer les filets.\nEnrober de moutarde et miel, cuire 30 minutes à 190 °C.\nNapper de crème. Servir avec les pommes de terre vapeur.",
+  "ancienne": "1ly09o7ec"
  },
  {
   "id": "d-x-filet-mignon-pruneaux",
@@ -55671,12 +56070,13 @@
    },
    {
     "nom": "Gingembre",
-    "qte": 1,
+    "qte": 15,
     "unite": "g",
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mariner les travers 1 heure.\nCuire 2 heures à 160 °C en arrosant."
+  "notes": "Mariner les travers 1 heure.\nCuire 2 heures à 160 °C en arrosant.",
+  "ancienne": "hma8l7d3"
  },
  {
   "id": "d-x-saucisses-vin-blanc-oignons",
@@ -55724,7 +56124,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer saucisses et oignons.\nMouiller au vin blanc, moutarde, cuire 20 minutes."
+  "notes": "Dorer saucisses et oignons.\nMouiller au vin blanc, moutarde, cuire 20 minutes. Servir avec les pommes de terre vapeur.",
+  "ancienne": "5088ohdi"
  },
  {
   "id": "d-x-andouillettes-moutarde",
@@ -55772,7 +56173,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Dorer les andouillettes.\nAjouter vin, moutarde, crème, cuire 12 minutes."
+  "notes": "Dorer les andouillettes.\nAjouter vin, moutarde, crème, cuire 12 minutes. Servir avec les pommes de terre vapeur.",
+  "ancienne": "1elibkdd8"
  },
  {
   "id": "d-x-boudin-blanc-champignons",
@@ -55916,7 +56318,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Dorer l'agneau avec les oignons et le curry.\nAjouter tomates, coco, 300 ml d'eau.\nMijoter 1 heure."
+  "notes": "Dorer l'agneau avec les oignons et le curry.\nAjouter tomates, coco, 300 ml d'eau.\nMijoter 1 heure. Servir avec le riz.",
+  "ancienne": "aot90zfh"
  },
  {
   "id": "d-x-souris-agneau-miel",
@@ -55933,12 +56336,6 @@
    "pour recevoir"
   ],
   "ingredients": [
-   {
-    "nom": "Épaule d'agneau",
-    "qte": 1200,
-    "unite": "g",
-    "rayon": "Boucherie / poisson"
-   },
    {
     "nom": "Miel",
     "qte": 3,
@@ -55962,9 +56359,16 @@
     "qte": 200,
     "unite": "ml",
     "rayon": "Boissons"
+   },
+   {
+    "nom": "Souris d'agneau",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
    }
   ],
-  "notes": "Dorer l'agneau.\nAjouter miel, ail, vin, thym.\nCuire 3 heures à 150 °C."
+  "notes": "Dorer l'agneau.\nAjouter miel, ail, vin, thym.\nCuire 3 heures à 150 °C.",
+  "ancienne": "hcds6dcr"
  },
  {
   "id": "d-x-confit-canard-pommes",
@@ -56355,7 +56759,7 @@
    },
    {
     "nom": "Saumon fumé",
-    "qte": 150,
+    "qte": 4,
     "unite": "tranche",
     "rayon": "Boucherie / poisson"
    },
@@ -56378,7 +56782,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Toaster le pain.\nTartiner de fromage frais, ajouter saumon, citron, aneth."
+  "notes": "Toaster le pain.\nTartiner de fromage frais, ajouter saumon, citron, aneth.",
+  "ancienne": "7jkzx8dy"
  },
  {
   "id": "d-x-cake-olives-feta",
@@ -56410,7 +56815,7 @@
    },
    {
     "nom": "Huile d'olive",
-    "qte": 80,
+    "qte": 5,
     "unite": "c. à s.",
     "rayon": "Épicerie"
    },
@@ -56439,7 +56844,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger la pâte.\nAjouter olives et feta.\nCuire 40 minutes à 180 °C."
+  "notes": "Mélanger la pâte.\nAjouter olives et feta.\nCuire 40 minutes à 180 °C.",
+  "ancienne": "tm0zq3fj"
  },
  {
   "id": "d-x-verrines-avocat-crevettes",
@@ -56488,7 +56894,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Mixer avocat, citron, fromage.\nMonter en verrines avec les crevettes."
+  "notes": "Mixer avocat, citron vert et fromage frais.\nMonter en verrines avec des crevettes cuites et la ciboulette.",
+  "ancienne": "12u6joxdk"
  },
  {
   "id": "d-x-pate-croute-maison",
@@ -56507,7 +56914,7 @@
   ],
   "ingredients": [
    {
-    "nom": "Porc haché",
+    "nom": "Viande hachée de porc",
     "qte": 500,
     "unite": "g",
     "rayon": "Boucherie / poisson"
@@ -56541,9 +56948,16 @@
     "qte": 1,
     "unite": "c. à c.",
     "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
    }
   ],
-  "notes": "Mélanger tous les ingrédients.\nTasser dans une terrine.\nCuire 1 h 30 au bain-marie à 160 °C, presser une nuit."
+  "notes": "Mixer grossièrement les foies, mélanger à tous les autres ingrédients.\nTasser dans une terrine.\nCuire 1 h 30 au bain-marie à 160 °C (72 °C à cœur), presser une nuit au frais.",
+  "ancienne": "ge0k50gb"
  },
  {
   "id": "d-x-salade-gesiers",
@@ -56671,7 +57085,7 @@
   "ingredients": [
    {
     "nom": "Blancs de poulet",
-    "qte": 300,
+    "qte": 2,
     "unite": "",
     "rayon": "Boucherie / poisson"
    },
@@ -56683,7 +57097,7 @@
    },
    {
     "nom": "Maïs",
-    "qte": 100,
+    "qte": 0.5,
     "unite": "boîte",
     "rayon": "Épicerie"
    },
@@ -56706,7 +57120,8 @@
     "rayon": "Fruits et légumes"
    }
   ],
-  "notes": "Cuire le poulet en lamelles.\nDresser avec légumes et avocat.\nCitron vert."
+  "notes": "Cuire le poulet en lamelles.\nDresser sur la salade avec maïs, tomates et avocat.\nAssaisonner de citron vert.",
+  "ancienne": "1a0abyxfg"
  },
  {
   "id": "d-x-salade-melon-feta",
@@ -56726,7 +57141,7 @@
   "ingredients": [
    {
     "nom": "Pastèque",
-    "qte": 600,
+    "qte": 0.25,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -56755,7 +57170,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Couper la pastèque en cubes.\nAjouter feta, menthe.\nAssaisonner."
+  "notes": "Couper la pastèque en cubes.\nAjouter feta, menthe.\nAssaisonner.",
+  "ancienne": "r82k47d4"
  },
  {
   "id": "d-x-salade-mozza-tomate",
@@ -56829,7 +57245,7 @@
    },
    {
     "nom": "Saumon fumé",
-    "qte": 150,
+    "qte": 4,
     "unite": "tranche",
     "rayon": "Boucherie / poisson"
    },
@@ -56858,7 +57274,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Cuire les lentilles.\nMélanger avec oignon et vinaigrette.\nAjouter saumon."
+  "notes": "Cuire les lentilles.\nMélanger avec oignon et vinaigrette.\nAjouter saumon.",
+  "ancienne": "1835e6tfi"
  },
  {
   "id": "d-x-tomates-mozza-gratinees",
@@ -56928,7 +57345,7 @@
   "ingredients": [
    {
     "nom": "Céleri-rave",
-    "qte": 500,
+    "qte": 1,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -56957,7 +57374,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Disposer en rondelles.\nVerser crème, muscade, fromage.\nCuire 50 minutes à 180 °C."
+  "notes": "Disposer en rondelles.\nVerser crème, muscade, fromage.\nCuire 50 minutes à 180 °C.",
+  "ancienne": "pson7se5"
  },
  {
   "id": "d-x-carottes-cumin",
@@ -56978,7 +57396,7 @@
   "ingredients": [
    {
     "nom": "Carottes",
-    "qte": 800,
+    "qte": 7,
     "unite": "",
     "rayon": "Fruits et légumes"
    },
@@ -57001,7 +57419,8 @@
     "rayon": "Épicerie"
    }
   ],
-  "notes": "Couper les carottes en bâtonnets.\nEnrober, rôtir 30 minutes à 200 °C."
+  "notes": "Couper les carottes en bâtonnets.\nEnrober, rôtir 30 minutes à 200 °C.",
+  "ancienne": "14lxdgobc"
  },
  {
   "id": "d-x-fenouil-braise",
@@ -57178,7 +57597,8 @@
     "rayon": "Crèmerie"
    }
   ],
-  "notes": "Cuire la polenta, ajouter parmesan.\nLaisser prendre en plaque.\nCouper en bâtons, dorer."
+  "notes": "Cuire la polenta 10 minutes dans le lait et 700 ml d'eau, ajouter le parmesan.\nLaisser prendre 2 heures en plaque.\nCouper en bâtons, dorer au beurre.",
+  "ancienne": "6wmfwvaq"
  },
  {
   "id": "d-x-pates-fraiches-beurre-sauge",
@@ -57221,5 +57641,108 @@
    }
   ],
   "notes": "Cuire les gnocchis.\nDorer le beurre avec la sauge.\nMélanger, parmesan."
+ },
+ {
+  "id": "d-x-pulled-beef",
+  "nom": "Pulled beef (effiloché de bœuf)",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 30,
+  "cuisson": 255,
+  "attente": 60,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "pour recevoir",
+   "se congèle"
+  ],
+  "ingredients": [
+   {
+    "nom": "Paleron en un morceau",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Paprika fumé",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Poivre noir en grains",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre roux",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Concentré de tomates",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Bière",
+    "qte": 250,
+    "unite": "ml",
+    "rayon": "Boissons"
+   },
+   {
+    "nom": "Bouillon de bœuf",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sauce soja",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Vinaigre de cidre",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Feuille de laurier",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mélanger 2 cuillères à café de sel, paprika fumé, cumin, poivre moulu et la moitié du sucre roux. En frotter le paleron, laisser reposer 1 heure au frais, ou toute la nuit.\nPréchauffer le four à 150 °C. Dans une cocotte allant au four, dorer la viande dans l'huile 3 à 4 minutes par face, puis la réserver.\nDans la cocotte, faire fondre les oignons émincés 10 minutes. Ajouter ail et concentré de tomates, 1 minute. Verser la bière en grattant le fond, puis le bouillon délayé dans 200 ml d'eau, la sauce soja, la moitié du vinaigre et le laurier.\nRemettre la viande : le liquide doit arriver à mi-hauteur. Couvrir et cuire 3 h 30 au four en la retournant une fois. Elle est prête quand une fourchette y tourne sans résistance (environ 95 °C à cœur), sinon prolonger par tranches de 30 minutes.\nSortir la viande et la laisser reposer 20 minutes, couverte.\nRetirer laurier et excès de gras. Faire bouillir le jus avec le reste du sucre 10 à 15 minutes, jusqu'à ce qu'il soit sirupeux, puis ajouter le reste du vinaigre.\nEffilocher la viande à la fourchette et la mélanger au jus petit à petit. Goûter avant de resaler.\nServir en burger, en tacos ou sur une purée. Se congèle très bien avec son jus."
  }
 ]

@@ -157,3 +157,17 @@ button.lien{background:none;border:0;color:inherit;text-decoration:underline;pad
 .genre small { opacity: .6; font-size: .7rem; }
 .genre.actif { background: var(--vert); color: #fff; border-color: var(--vert); }
 .genres .genre:first-child { justify-content: center; }
+
+/* index alphabétique des listes de recettes */
+.vue.avec-index { padding-right: 34px; }
+.index-lettres { position: fixed; z-index: 5; right: max(2px, calc(50vw - 320px)); top: calc(56px + env(safe-area-inset-top)); bottom: calc(66px + env(safe-area-inset-bottom)); width: 28px; display: flex; flex-direction: column; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.index-lettres[hidden] { display: none; }
+.index-lettres button { flex: 0 1 26px; min-height: 0; width: 28px; border: 0; background: none; padding: 0; font-size: .75rem; font-weight: 700; line-height: 1; color: var(--vert); }
+.bulle { position: absolute; right: 44px; top: 40%; width: 72px; height: 72px; border-radius: 50%; background: var(--vert); color: #fff; font-size: 2.2rem; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.bulle[hidden] { display: none; }
+h4.lettre { margin: 6px 0 0; color: var(--vert); font-size: .95rem; scroll-margin-top: 6px; }
+.avec-index .bouton.flottant { right: 42px; }
+/* courses : article = libellé cochable + boutons éventuels */
+.article > label { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.rayon .article { gap: 6px; }
+.rayon .article .nom { overflow-wrap: anywhere; }

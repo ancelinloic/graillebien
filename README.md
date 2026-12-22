@@ -1,10 +1,10 @@
 # Graillebien
 
-Planificateur de menus et liste de courses, en appli web installable (PWA), hors ligne.
+Batch cooking, recettes et liste de courses, en appli web installable (PWA), hors ligne.
 
 - **Recettes** : nom, nombre de personnes de référence, ingrédients (quantité, unité, rayon), notes.
-- **Planning** : midi et soir sur 7 jours, avec le nombre de convives de chaque repas.
-- **Courses** : ingrédients de la semaine additionnés, adaptés aux convives, classés par rayon, cochables, partageables.
+- **Batch** (accueil) : on choisit les recettes à cuisiner et le nombre de personnes, puis on suit les étapes, dont les étapes communes.
+- **Courses** : une seule liste, avec les ingrédients des recettes du batch additionnés et les articles ajoutés à la main (produits ménagers, hygiène, bébé…), par rayon, cochable, partageable, synchronisée.
 - **Réglages** : convives par défaut, export/import d'un fichier de sauvegarde.
 
 Les données restent dans le navigateur de l'appareil (localStorage). Sans synchronisation activée, rien n'est envoyé sur Internet.
@@ -43,9 +43,9 @@ Ouvrir l'adresse de l'appli dans Chrome, menu ⋮ puis « Installer l'applicatio
 
 ## Batch cooking
 
-Onglet « Batch ». On choisit les recettes (ou on reprend les repas de la semaine), avec un nombre de personnes réglable (×2 pour congeler le surplus). Trois onglets : recettes, liste de courses fusionnée, et « Cuisiner » avec l'ordre de préparation et les horaires. `python3 tests/e2e_batch.py` teste ce parcours.
+Onglet « Batch ». On choisit les recettes avec un nombre de personnes réglable (×2 pour congeler le surplus). Trois onglets : recettes, liste de courses fusionnée, et « Cuisiner » avec l'ordre de préparation et les horaires. `python3 tests/e2e_batch.py` teste ce parcours.
 
-## Choisir une recette dans le planning
+## Choisir une recette dans le batch
 
 Chaque repas ouvre un sélecteur plein écran : la même liste que l'onglet Recettes (recherche par nom ou ingrédient, filtres), avec en haut les recettes récemment choisies. Le même sélecteur sert à ajouter une recette à une session de batch cooking. `python3 tests/e2e_selecteur.py` le teste.
 
@@ -63,10 +63,16 @@ Au-dessus de la liste (onglet Recettes et sélecteurs), une rangée d'onglets à
 
 Quatre grands onglets en haut de la liste (plus « Tout ») : 🥗 Entrées, 🥂 Apéritifs, 🍽️ Plats (accompagnements inclus) et 🍰 Desserts (goûters inclus). Dans chacun, la rangée de sous-catégories (Express, Fêtes, Terroir français, Cuisine du monde, Petits prix, Végétarien… ) ne montre que ce qui existe dans ce genre, avec ses propres comptes. La catégorie « Apéritif » est choisissable dans l'éditeur. Le pack compte 536 recettes (27 nouveaux apéritifs, tools/lots/10-aperitifs.txt) ; les téléphones qui avaient déjà le pack reçoivent automatiquement les nouveaux apéritifs et le reclassement, une seule fois, sans ressusciter les recettes supprimées.
 
-Fêtes de fin d'année : 50 recettes « d-fe-… » (tools/lots/11-noel-fetes.txt : huîtres, foie gras, chapon, dinde, bûches, vin chaud…), toutes dans la collection « Fêtes & invités », réparties dans les quatre genres. Le pack compte 1 065 recettes.
+Fêtes de fin d'année : 50 recettes « d-fe-… » (tools/lots/11-noel-fetes.txt : huîtres, foie gras, chapon, dinde, bûches, vin chaud…), toutes dans la collection « Fêtes & invités », réparties dans les quatre genres. Le pack compte 1 066 recettes.
 
 Catalogue élargi : environ 480 recettes « d-x-… » (lots 13 à 21 de tools/lots : régions de France, Asie, Méditerranée et Amériques, végétarien, express, batch et congélation, enfants, pâtisserie, plats variés). Les téléphones déjà installés les reçoivent une seule fois au prochain lancement (migration `graillebien.pack.maj3`), sans toucher à vos recettes ni ressusciter celles que vous avez supprimées. Temps et quantités sont indicatifs : à relire en cuisinant.
 
 ## Synchro : coût en lectures Firebase
 
 Le forfait gratuit de Firestore autorise environ 50 000 lectures par jour. Avant, chaque synchro (toutes les 30 s écran allumé, à chaque retour dans l'appli et après chaque modification) relisait tous les éléments (plus de 700 avec le pack) : quelques dizaines de minutes d'usage suffisaient à épuiser le quota, et la synchro s'arrêtait jusqu'à la remise à zéro (minuit heure du Pacifique, soit 9 h en France). Désormais chaque élément écrit porte une date serveur (`srv`) et la synchro ne relit que ce qui a changé depuis la dernière fois (une lecture si rien de neuf). Une lecture complète a lieu au premier passage, avec le bouton « Synchroniser maintenant » et au moins toutes les 12 h. En cas de quota dépassé, l'appli l'indique clairement.
+
+## Décembre 2026 : planning retiré, courses unifiées, recettes corrigées
+- L'onglet Planning n'existe plus ; les anciens repas restent dans les données (et la synchro), sans être affichés.
+- Articles manuels : `donnees.articles`, synchronisés sous la clé `m:<id>`. « Recommencer » un batch ne les efface pas.
+- Lettres à droite des listes de recettes (appui ou glissement du doigt).
+- 258 recettes du pack corrigées (unités, ingrédients manquants ou faux, étapes, étiquette végétarien). `tools/corrections.json` contient l'empreinte de leur ancienne version : un téléphone ne remplace une recette que si elle n'y a pas été modifiée. Le générateur refuse maintenant les quantités invraisemblables et les viandes étiquetées « végétarien ».

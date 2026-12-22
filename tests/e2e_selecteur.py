@@ -1,4 +1,4 @@
-"""Sélecteur de recette du planning (recherche, filtres, récentes, retrait, défilement). python3 tests/e2e_selecteur.py"""
+"""Sélecteur de recette du batch (recherche, lettres, filtres, récentes). python3 tests/e2e_selecteur.py"""
 import http.server, os, re, socketserver, threading
 from playwright.sync_api import sync_playwright
 
@@ -24,19 +24,32 @@ with sync_playwright() as p:
     page.goto(URL)
     page.click("nav [data-vue=reglages]"); page.click("text=Ajouter les recettes de départ")
     page.wait_for_selector("text=recettes ajoutées")
-    page.click("nav [data-vue=planning]")
-    ok(page.locator("select").count() == 0 or page.locator(".repas select").count() == 0, "plus de menu déroulant dans le planning")
-    # 1) choix par recherche
-    page.locator(".choix-recette").first.click()
-    ok(page.locator(".liste .carte").count() > 400, "le sélecteur montre toute la bibliothèque")
+    page.click("nav [data-vue=batch]")
+    ouvrir = lambda: page.click("text=+ Ajouter une recette")
+    ouvrir()
+    ok(page.locator(".liste .carte").count() > 1000, "le sélecteur montre toute la bibliothèque")
     ok(page.locator(".recents").is_hidden(), "pas de récentes au départ")
+    # index alphabétique
+    ok(page.locator(".index-lettres button").count() >= 20, "lettres à droite")
+    def premiere():
+        return page.evaluate("""() => { const h = document.querySelector('main').getBoundingClientRect().top;
+          return [...document.querySelectorAll('h4.lettre')].find((x) => x.getBoundingClientRect().top >= h - 2).textContent; }""")
+    for l in ("P", "C", "T"):
+        page.locator(f".index-lettres [data-lettre={l}]").tap()
+        ok(premiere() == l, f"lettre {l} : la liste s'y place ({premiere()})")
+    a, b = [page.locator(f".index-lettres [data-lettre={l}]").bounding_box() for l in ("B", "M")]
+    page.mouse.move(a["x"] + 10, a["y"] + 5); page.mouse.down(); page.mouse.move(b["x"] + 10, b["y"] + b["height"] / 2, steps=8)
+    ok(premiere() == "M" and page.locator(".bulle").is_visible(), "glissement du doigt jusqu'à M")
+    page.screenshot(path=f"{SORTIE}/index.png")
+    page.mouse.up()
+    ok(page.locator(".bulle").is_hidden(), "bulle masquée au relâchement")
+    r = page.locator(".index-lettres").bounding_box(); bt = page.locator(".liste .choisir").first.bounding_box()
+    ok(bt["x"] + bt["width"] <= r["x"] + 1, "les lettres ne recouvrent pas « Choisir »")
     page.fill("input[type=search]", "pot-au-feu")
+    ok(page.locator(".index-lettres").is_hidden(), "pas de lettres sur une liste courte")
     page.locator(".liste .item-choix", has_text=re.compile(r"^(?![\s\S]*Hachis)[\s\S]*Pot-au-feu")).first.locator(".choisir").click()
-    ok("Pot-au-feu" in page.locator(".choix-recette").first.inner_text(), "recette choisie affichée dans le repas")
-    # 2) défilement conservé : repas du jeudi soir
-    page.locator(".choix-recette").nth(7).scroll_into_view_if_needed()
-    page.locator(".choix-recette").nth(7).click()
-    page.click("text=Filtres")
+    ok("Pot-au-feu" in page.locator(".lot").first.inner_text(), "recette choisie dans le batch")
+    ouvrir(); page.click("text=Filtres")
     page.select_option(".filtres label:has-text('Temps') select", "30")
     page.click(".puce:has-text('enfants')")
     n = page.locator(".liste .carte").count()
@@ -44,23 +57,15 @@ with sync_playwright() as p:
     page.locator(".liste .carte").first.click()
     ok(page.locator(".liste .detail:visible").count() == 1 and page.locator(".liste .detail:visible li").count() > 2, "clic sur la recette : détails dépliés")
     page.locator(".liste .choisir").first.click()
-    haut = page.locator(".choix-recette").nth(7).bounding_box()["y"]
-    ok("Choisir" not in page.locator(".choix-recette").nth(7).inner_text() and 60 < haut < 760, f"on reste sur le repas modifié, sans remonter en haut (y={haut:.0f})")
-    # 3) récentes
-    page.locator(".choix-recette").nth(2).click()
+    ouvrir()
     ok(page.locator(".recents").is_visible() and page.locator(".recents .choisir").count() == 2, "2 récentes proposées")
-    page.screenshot(path=f"{SORTIE}/selecteur.png")
     page.fill("input[type=search]", "x")
     ok(page.locator(".recents").is_hidden(), "récentes masquées pendant une recherche")
-    page.fill("input[type=search]", "")
-    page.locator(".recents .choisir").first.click()
-    # 4) retrait et annulation
-    page.locator(".choix-recette").first.click()
-    page.click("text=Retirer cette recette")
-    ok("Choisir une recette" in page.locator(".choix-recette").first.inner_text(), "retrait du repas")
-    page.locator(".choix-recette").first.click()
     page.click("text=‹ Annuler")
-    ok(page.locator(".jour").count() == 7, "annulation : retour au planning")
+    ok(page.locator(".lot").count() == 2, "annulation : retour au batch")
+    page.click("nav [data-vue=recettes]")
+    ok(page.locator(".index-lettres").is_visible(), "lettres aussi dans l'onglet Recettes")
+    page.screenshot(path=f"{SORTIE}/recettes.png")
     ok(not logs, f"aucune erreur JS {logs}")
     nav.close()
 print("\nTOUT BON" if not erreurs else f"\n{len(erreurs)} échec(s)")

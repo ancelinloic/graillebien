@@ -14,6 +14,7 @@
     for (const [k, s] of Object.entries(d.planning)) m.set("p:" + k, s);
     for (const k of Object.keys(d.courses_cochees)) m.set("c:" + k, true);
     for (const [id, x] of Object.entries(d.a_creer || {})) m.set("a:" + id, x);
+    for (const [id, x] of Object.entries(d.articles || {})) m.set("m:" + id, x);
     const b = d.batch;
     if (b) {
       if (b.items.length) m.set("b:liste", { items: b.items, depart: b.depart });
@@ -22,6 +23,7 @@
     if (d.convives_defaut !== 4 || (meta && meta.cfg)) m.set("cfg", { convives_defaut: d.convives_defaut });
     return m;
   }
+  const TYPES = ["r:", "p:", "c:", "a:", "m:", "b:", "g:"];
   const empreinte = (v) => JSON.stringify(v);
 
   /** Repère les changements locaux depuis la dernière synchro. */
@@ -32,6 +34,7 @@
       if (!m || m.supprime || m.h !== h) meta[cle] = { h, maj: maintenant, supprime: false, dirty: true };
     }
     for (const [cle, m] of Object.entries(meta)) {
+      if (cle !== "cfg" && !TYPES.includes(cle.slice(0, 2))) continue; // élément d'une version plus récente : ne pas le croire supprimé
       if (!actuels.has(cle) && !m.supprime) meta[cle] = { h: null, maj: maintenant, supprime: true, dirty: true };
     }
   }
@@ -54,6 +57,10 @@
       d.a_creer = d.a_creer || {};
       if (supprime) delete d.a_creer[id];
       else if (valeur && typeof valeur.nom === "string" && valeur.nom.trim()) d.a_creer[id] = { nom: valeur.nom.trim().slice(0, 120), ...(typeof valeur.note === "string" && valeur.note.trim() ? { note: valeur.note.trim().slice(0, 200) } : {}) };
+    } else if (type === "m:") {
+      d.articles = d.articles || {};
+      const a = supprime ? null : L.nettoyerArticle(valeur);
+      if (a) d.articles[id] = a; else if (supprime) delete d.articles[id];
     } else if (type === "b:") {
       d.batch = d.batch || L.batchVide();
       if (supprime) { d.batch.items = []; d.batch.depart = "09:00"; }

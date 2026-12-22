@@ -262,3 +262,33 @@ test("catégories maîtresses et migration du pack vers « Apéritif »", () => 
   assert.equal(d.recettes["d-tarte"].categorie, "Plat");
   assert.equal(L.majPack(d, pack), 0);
 });
+
+test("liste de courses : batch + articles manuels, et rayons", () => {
+  const d = L.donneesVides();
+  d.recettes.a = L.nettoyerRecette({ nom: "Soupe", portions: 2, ingredients: [{ nom: "Potiron", qte: 400, unite: "g", rayon: "Fruits et légumes" }, { nom: "Savon noir", qte: 1, rayon: "Hygiène / maison" }] });
+  d.batch.items = [{ recette: "a", portions: 4 }];
+  d.articles.x = L.nettoyerArticle({ nom: " Lessive ", qte: "1 bidon", rayon: "Entretien" });
+  d.articles.y = L.nettoyerArticle({ nom: "Pommes", rayon: "Fruits et légumes", fait: true });
+  assert.equal(L.nettoyerArticle({ nom: "  " }), null);
+  const l = L.listeComplete(d);
+  assert.deepEqual(l.map((r) => r.rayon), ["Fruits et légumes", "Entretien", "Hygiène"]);
+  assert.deepEqual(l[0].items.map((i) => [i.nom, i.texte, i.fait]), [["Pommes", "", true], ["Potiron", "800 g", false]]);
+  const t = L.coursesEnTexte(l);
+  assert.ok(t.includes("Lessive : 1 bidon") && !t.includes("Pommes"));
+  assert.deepEqual(L.validerImport(JSON.parse(JSON.stringify(d))).articles, d.articles);
+  assert.deepEqual(["Œufs", "Épaule", "4 quarts", "Pad thaï"].map(L.lettreDe), ["O", "E", "#", "P"]);
+});
+
+test("majPack : corrige une recette intacte, respecte une recette modifiée, garde la photo", () => {
+  const avant = { nom: "Rôti", portions: 4, notes: "Cuire.", ingredients: [{ nom: "Rôti de porc", qte: 800, unite: "g", rayon: "Boucherie / poisson" }] };
+  const apres = { ...avant, id: "d-x-roti", ancienne: L.empreinteRecette(avant), ingredients: [{ nom: "Rôti de dinde", qte: 800, unite: "g", rayon: "Boucherie / poisson" }] };
+  const image = "data:image/jpeg;base64,AAAA";
+  const d = L.donneesVides(); d.recettes["d-x-roti"] = L.nettoyerRecette({ ...avant, image });
+  assert.equal(L.majPack(d, [apres]), 1);
+  assert.equal(d.recettes["d-x-roti"].ingredients[0].nom, "Rôti de dinde");
+  assert.equal(d.recettes["d-x-roti"].image, image);
+  assert.equal(L.majPack(d, [apres]), 0);
+  const e = L.donneesVides(); e.recettes["d-x-roti"] = L.nettoyerRecette({ ...avant, notes: "Ma version." });
+  assert.equal(L.majPack(e, [apres]), 0);
+  assert.equal(e.recettes["d-x-roti"].notes, "Ma version.");
+});

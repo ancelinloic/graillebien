@@ -3,7 +3,24 @@
   const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const REPAS = ["Midi", "Soir"];
   const RAYONS = ["Fruits et légumes", "Boucherie / poisson", "Crèmerie", "Épicerie", "Boulangerie",
-    "Surgelés", "Boissons", "Hygiène / maison", "Autre"];
+    "Surgelés", "Boissons", "Entretien", "Hygiène", "Bébé", "Divers"];
+  const rayonActuel = (r) => (!r || r === "Autre" ? "Divers" : r === "Hygiène / maison" ? "Hygiène" : r);
+  /** Produits courants hors recettes : le rayon se remplit tout seul quand on les ajoute aux courses. */
+  const PRODUITS = {
+    "Entretien": ["Lessive", "Adoucissant", "Liquide vaisselle", "Pastilles lave-vaisselle", "Éponges", "Sacs-poubelle", "Essuie-tout", "Papier aluminium", "Film alimentaire", "Papier cuisson", "Nettoyant multi-usage", "Nettoyant WC", "Vinaigre blanc", "Javel", "Ampoules", "Piles", "Allumettes", "Sacs congélation"],
+    "Hygiène": ["Papier toilette", "Mouchoirs", "Savon", "Gel douche", "Shampoing", "Dentifrice", "Brosses à dents", "Déodorant", "Coton", "Rasoirs", "Mousse à raser", "Protections hygiéniques", "Crème hydratante", "Pansements"],
+    "Bébé": ["Couches", "Lingettes", "Lait infantile", "Petits pots", "Liniment", "Sérum physiologique"],
+    "Divers": ["Croquettes chat", "Croquettes chien", "Litière", "Serviettes en papier", "Bougies"],
+    "Boissons": ["Eau", "Eau gazeuse", "Jus de fruits", "Sirop"],
+    "Boulangerie": ["Pain"], "Épicerie": ["Céréales", "Thé", "Sel", "Poivre", "Biscuits"],
+  };
+  const chaine = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+  /** Article ajouté à la main dans les courses ; null si inutilisable. */
+  function nettoyerArticle(a) {
+    if (!a || !chaine(a.nom, 80)) return null;
+    const rayon = rayonActuel(chaine(a.rayon, 40));
+    return { nom: chaine(a.nom, 80), qte: chaine(a.qte, 40), rayon: RAYONS.includes(rayon) ? rayon : "Divers", ...(a.fait ? { fait: true } : {}) };
+  }
   const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet", "bouquet", "tranche"];
   const CATEGORIES = ["Plat", "Entrée", "Apéritif", "Accompagnement", "Dessert", "Goûter"];
   const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
@@ -22,7 +39,7 @@
     return n;
   }
   function donneesVides() {
-    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {}, a_creer: {}, batch: batchVide() };
+    return { convives_defaut: 4, recettes: {}, planning: {}, courses_cochees: {}, a_creer: {}, articles: {}, batch: batchVide() };
   }
 
   function nouvelId() {
@@ -78,7 +95,7 @@
         const nom = (ing.nom || "").trim();
         if (!nom) continue;
         const [qte, unite] = convertirBase((Number(ing.qte) || 0) * coef, ing.unite || "");
-        const rayon = ing.rayon || "Autre";
+        const rayon = rayonActuel(ing.rayon);
         const cle = `${prefixe}|${rayon}|${normaliser(nom)}|${unite}`;
         const ex = cumul.get(cle);
         if (ex) ex.qte += qte;
@@ -111,6 +128,24 @@
       }
     }
     return cumulerCourses(entrees, iso(lundi), donnees.convives_defaut);
+  }
+
+  /** La liste de courses : ingrédients de la session de batch + articles ajoutés à la main (manuel: true, id). */
+  function listeComplete(donnees) {
+    const parRayon = new Map(planBatch(donnees, donnees.batch.items).courses.map((x) => [x.rayon, [...x.items]]));
+    for (const [id, a] of Object.entries(donnees.articles || {})) {
+      if (!parRayon.has(a.rayon)) parRayon.set(a.rayon, []);
+      parRayon.get(a.rayon).push({ cle: "m|" + id, id, manuel: true, nom: a.nom, texte: a.qte || "", fait: !!a.fait });
+    }
+    const ordre = (r) => { const i = RAYONS.indexOf(r); return i < 0 ? 99 : i; };
+    return [...parRayon.entries()].sort((a, b) => ordre(a[0]) - ordre(b[0]))
+      .map(([rayon, items]) => ({ rayon, items: items.map((it) => (it.manuel ? it : { ...it, fait: !!donnees.batch.coches[it.cle] }))
+        .sort((a, b) => normaliser(a.nom).localeCompare(normaliser(b.nom), "fr")) }));
+  }
+  /** Lettre de classement d'une recette (« Œufs » → O, « Épaule » → E, chiffre → #). */
+  function lettreDe(nom) {
+    const c = sansAccent(nom).trim()[0] || "";
+    return /[a-z]/.test(c) ? c.toUpperCase() : "#";
   }
 
   /** Session de batch cooking. items = [{recette: id, portions: nombre de personnes à servir}].
@@ -259,7 +294,7 @@
     cochees = cochees || {};
     const lignes = [];
     for (const { rayon, items } of courses) {
-      const restants = items.filter((it) => !cochees[it.cle]);
+      const restants = items.filter((it) => !it.fait && !cochees[it.cle]);
       if (!restants.length) continue;
       lignes.push(rayon.toUpperCase());
       for (const it of restants) lignes.push(`  [ ] ${it.nom}` + (it.texte ? ` : ${it.texte}` : ""));
@@ -287,7 +322,7 @@
       notes: typeof r.notes === "string" ? r.notes : "",
       ingredients: (Array.isArray(r.ingredients) ? r.ingredients : [])
         .filter((i) => i && typeof i.nom === "string")
-        .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: i.rayon || "Autre" })),
+        .map((i) => ({ nom: i.nom, qte: Number(i.qte) || 0, unite: i.unite || "", rayon: rayonActuel(i.rayon) })),
     };
   }
 
@@ -402,6 +437,13 @@
   /** Mise à jour du pack pour les téléphones qui l'ont déjà : les recettes reclassées en « Apéritif »
    *  changent de catégorie (si elles étaient encore en Entrée/Plat) et les nouveautés (ids « d-ap-… », « d-fe-… ») s'ajoutent.
    *  Les anciennes recettes supprimées par l'utilisateur ne reviennent pas. */
+  function empreinteRecette(r) {
+    const n = nettoyerRecette(r);
+    const t = JSON.stringify(["nom", "difficulte", "budget", "prep", "cuisson", "attente", "tags", "portions", "notes", "ingredients"].map((k) => n[k]));
+    let h = 5381;
+    for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36) + t.length.toString(36);
+  }
   function majPack(donnees, pack) {
     const noms = new Set(Object.values(donnees.recettes).map((r) => r.nom.trim().toLowerCase()));
     let n = 0;
@@ -409,6 +451,11 @@
       if (!brut || typeof brut.id !== "string") continue;
       const ex = donnees.recettes[brut.id];
       if (ex) {
+        // recette corrigée depuis : remplacée seulement si elle n'a pas été modifiée sur ce téléphone (photo gardée)
+        if (brut.ancienne && empreinteRecette(ex) === brut.ancienne) {
+          donnees.recettes[brut.id] = { ...nettoyerRecette(brut), image: ex.image || "", ...(ex.cuisine ? { cuisine: ex.cuisine } : {}) };
+          n++; continue;
+        }
         if (brut.categorie === "Apéritif" && (ex.categorie === "Entrée" || ex.categorie === "Plat")) { ex.categorie = "Apéritif"; n++; }
         continue;
       }
@@ -440,12 +487,15 @@
         if (x && typeof x.nom === "string" && x.nom.trim()) d.a_creer[id] = { nom: x.nom.trim().slice(0, 120), ...(typeof x.note === "string" && x.note.trim() ? { note: x.note.trim().slice(0, 200) } : {}) };
       }
     }
+    if (obj.articles && typeof obj.articles === "object") {
+      for (const [id, x] of Object.entries(obj.articles)) { const a = nettoyerArticle(x); if (a) d.articles[id] = a; }
+    }
     if (obj.courses_cochees && typeof obj.courses_cochees === "object") d.courses_cochees = obj.courses_cochees;
     d.batch = nettoyerBatch(obj.batch);
     return d;
   }
 
-  const API = { GENRES, genreDe, majPack, COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
+  const API = { PRODUITS, nettoyerArticle, listeComplete, lettreDe, empreinteRecette, GENRES, genreDe, majPack, COLLECTIONS, ORIGINES, origineDe, compterCollections, batchVide, nettoyerBatch, JOURS, REPAS, RAYONS, UNITES, donneesVides, nouvelId, iso, lundiDe, ajouterJours, cleRepas,
     convertirBase, afficherQte, listeCourses, planBatch, analyserEtapes, coursesEnTexte, validerImport, nettoyerRecette, tempsTotal, ajouterACreer, aCreerEnTexte, filtrerRecettes, ajouterRecettes, CATEGORIES, ETIQUETTES };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Logique = API;

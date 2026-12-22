@@ -2,7 +2,6 @@
 (function () {
   const L = window.Logique;
   const CLE = "graillebien.v1";
-  const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
   // ---------- stockage ----------
   const CLE_BATCH = "graillebien.batch.v1"; // ancien stockage local de la session de batch (migré vers les données synchronisées)
@@ -37,12 +36,12 @@
   } catch (e) {}
   (async () => { // une seule fois par version : met le pack de départ à jour (apéritifs, recettes de fêtes…)
     try {
-      if (localStorage.getItem("graillebien.pack.maj3")) return;
+      if (localStorage.getItem("graillebien.pack.maj4")) return;
       if (Object.keys(donnees.recettes).some((id) => id.startsWith("d-"))) {
         const r = await fetch("recettes-depart.json"); if (!r.ok) return;
         if (L.majPack(donnees, await r.json())) { sauver(); rendre(); }
       }
-      localStorage.setItem("graillebien.pack.maj3", "1");
+      localStorage.setItem("graillebien.pack.maj4", "1");
     } catch (e) {}
   })();
   const sync = Sync.creer({
@@ -79,7 +78,7 @@
   }
 
   // ---------- état ----------
-  const etat = { vue: "planning", lundi: L.lundiDe(new Date()), edition: null, liste: etatListe(), selecteur: null, aCreer: false, batchOnglet: "choix" };
+  const etat = { vue: "batch", edition: null, liste: etatListe(), selecteur: null, aCreer: false, batchOnglet: "choix" };
 
   // ---------- utilitaires DOM ----------
   function h(tag, attrs, ...enfants) {
@@ -101,7 +100,6 @@
     clearTimeout(toast.t);
     toast.t = setTimeout(() => (t.hidden = true), 2600);
   }
-  const fmtDate = (d) => `${d.getDate()} ${MOIS[d.getMonth()]}`;
   const recettesTriees = () =>
     Object.entries(donnees.recettes).sort((a, b) => a[1].nom.localeCompare(b[1].nom, "fr"));
 
@@ -109,35 +107,11 @@
   const main = document.getElementById("vue");
   function rendre() {
     document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.vue === etat.vue ? "page" : "false"));
-    main.replaceChildren(etat.selecteur ? vueSelecteur() : ({ planning: vuePlanning, recettes: vueRecettes, courses: vueCourses, batch: vueBatch, reglages: vueReglages })[etat.vue]());
+    main.replaceChildren(etat.selecteur ? vueSelecteur() : ({ recettes: vueRecettes, courses: vueCourses, batch: vueBatch, reglages: vueReglages })[etat.vue]());
     main.scrollTop = etat.selecteur ? 0 : (rendre.defiler || 0);
     rendre.defiler = 0;
   }
 
-  // ----- planning -----
-  function vuePlanning() {
-    const fin = L.ajouterJours(etat.lundi, 6);
-    const racine = h("div", { class: "vue" });
-    racine.append(
-      h("div", { class: "semaine" },
-        h("button", { class: "ico", "aria-label": "Semaine précédente", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, -7); rendre(); } }, "‹"),
-        h("div", { class: "semaine-titre" }, h("strong", {}, `${fmtDate(etat.lundi)} – ${fmtDate(fin)}`),
-          L.iso(etat.lundi) !== L.iso(L.lundiDe(new Date())) ? h("button", { class: "lien", onclick: () => { etat.lundi = L.lundiDe(new Date()); rendre(); } }, "Revenir à cette semaine") : null),
-        h("button", { class: "ico", "aria-label": "Semaine suivante", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, 7); rendre(); } }, "›"))
-    );
-    if (!Object.keys(donnees.recettes).length) {
-      racine.append(h("div", { class: "vide" }, h("p", {}, "Commencez par créer quelques recettes."),
-        h("button", { class: "bouton", onclick: () => { etat.vue = "recettes"; etat.edition = nouvelleRecette(); rendre(); } }, "Créer une recette")));
-    }
-    const aujourdhui = L.iso(new Date());
-    for (let j = 0; j < 7; j++) {
-      const d = L.ajouterJours(etat.lundi, j);
-      racine.append(h("section", { class: "jour" + (L.iso(d) === aujourdhui ? " aujourdhui" : "") },
-        h("h3", {}, `${L.JOURS[j]} ${d.getDate()}`),
-        L.REPAS.map((nomRepas, r) => ligneRepas(j, r, nomRepas))));
-    }
-    return racine;
-  }
   // ----- batch cooking -----
   const heureTexte = (depart, plus) => {
     const [h0, m0] = String(depart || "09:00").split(":").map((x) => parseInt(x, 10) || 0);
@@ -149,18 +123,19 @@
     b.items = b.items.filter((it) => donnees.recettes[it.recette]);
     const plan = L.planBatch(donnees, b.items, { exclus: b.exclus || {} });
     const majBatch = () => { sauver(); rendre(); };
-    const onglets = h("div", { class: "onglets" }, ...[["choix", "Recettes"], ["courses", "Courses"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
+    const onglets = h("div", { class: "onglets" }, ...[["choix", "Choisir les recettes"], ["cuisine", "Cuisiner"]].map(([k, t]) =>
       h("button", { class: "puce" + (etat.batchOnglet === k ? " actif" : ""), "aria-pressed": String(etat.batchOnglet === k), onclick: () => { etat.batchOnglet = k; majBatch(); } }, t)));
     const entete = h("div", { class: "entete" },
-      h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ?")) { donnees.batch = L.batchVide(); majBatch(); } } }, "Recommencer"));
+      h("button", { class: "lien", onclick: () => { if (confirm("Recommencer une session vide ? Les articles ajoutés à la main dans Courses sont conservés.")) { donnees.batch = L.batchVide(); majBatch(); } } }, "Recommencer"));
     const racine = h("div", { class: "vue" }, entete, h("h3", {}, "🍳 Session de batch cooking"), onglets);
     if (etat.batchOnglet === "choix") {
-      const semaine = [];
-      for (let j = 0; j < 7; j++) for (let r = 0; r < 2; r++) {
-        const slot = donnees.planning[L.cleRepas(etat.lundi, j, r)];
-        if (slot && donnees.recettes[slot.recette]) semaine.push({ recette: slot.recette, portions: slot.convives || donnees.convives_defaut });
-      }
       racine.append(h("p", { class: "aide" }, "Choisissez les recettes à cuisiner d'un coup. Le nombre indique pour combien de personnes vous cuisinez : mettez-en plus pour congeler le surplus (bouton ×2)."));
+      if (!Object.keys(donnees.recettes).length) {
+        racine.append(h("div", { class: "vide" }, h("p", {}, "Votre bibliothèque est vide."),
+          h("button", { class: "bouton", onclick: ajouterPack }, "Ajouter les recettes de départ"),
+          h("button", { class: "bouton secondaire", onclick: () => { etat.vue = "recettes"; etat.edition = nouvelleRecette(); rendre(); } }, "Créer une recette")));
+        return racine;
+      }
       if (!b.items.length) racine.append(h("p", { class: "vide" }, "Aucune recette pour l'instant."));
       b.items.forEach((it, i) => {
         const r = donnees.recettes[it.recette];
@@ -173,36 +148,15 @@
             h("button", { class: "ico petit", "aria-label": "Doubler", onclick: () => { it.portions = Math.min(100, it.portions * 2); majBatch(); } }, "×2"),
             h("button", { class: "ico petit", "aria-label": `Retirer ${r.nom}`, onclick: () => { b.items.splice(i, 1); majBatch(); } }, "✕"))));
       });
-      const nouveaux = semaine.filter((x) => !b.items.some((it) => it.recette === x.recette));
-      const unique = [...new Map(nouveaux.map((x) => [x.recette, x])).values()];
-      if (semaine.length) racine.append(h("button", { class: "bouton secondaire", disabled: !unique.length, onclick: () => {
-        for (const x of unique) b.items.push({ recette: x.recette, portions: semaine.filter((y) => y.recette === x.recette).reduce((n, y) => n + y.portions, 0) });
-        majBatch();
-      } }, unique.length ? `Ajouter les repas de la semaine (${unique.length})` : "Repas de la semaine déjà ajoutés"));
-      racine.append(h("button", { class: "bouton secondaire", onclick: () => ouvrirSelecteur({
+      racine.append(h("button", { class: "bouton", onclick: () => ouvrirSelecteur({
         titre: "Ajouter à la session",
         choisir: (id) => { b.items.push({ recette: id, portions: donnees.convives_defaut }); sauver(); fermerSelecteur(); },
       }) }, "+ Ajouter une recette"));
-      if (plan.taches.length) racine.append(resumeBatch(plan));
+      if (plan.taches.length) racine.append(resumeBatch(plan),
+        h("button", { class: "bouton secondaire", onclick: () => { etat.vue = "courses"; rendre(); } }, "🛒 Voir la liste de courses"));
       return racine;
     }
-    if (!plan.taches.length) { racine.append(h("p", { class: "vide" }, "Ajoutez d'abord des recettes dans l'onglet Recettes.")); return racine; }
-    if (etat.batchOnglet === "courses") {
-      racine.append(h("p", { class: "aide" }, "Tous les ingrédients de la session, additionnés."));
-      for (const { rayon, items } of plan.courses) {
-        racine.append(h("section", { class: "rayon" }, h("h3", {}, rayon),
-          items.map((it) => h("label", { class: "article" + (b.coches[it.cle] ? " fait" : "") },
-            h("input", { type: "checkbox", checked: !!b.coches[it.cle], onchange: (ev) => { if (ev.target.checked) b.coches[it.cle] = true; else delete b.coches[it.cle]; majBatch(); } }),
-            h("span", { class: "nom" }, it.nom), h("span", { class: "qte" }, it.texte)))));
-      }
-      racine.append(h("button", { class: "bouton", onclick: async () => {
-        const t = L.coursesEnTexte(plan.courses, b.coches);
-        if (!t) { toast("Tout est coché !"); return; }
-        try { if (navigator.share) { await navigator.share({ title: "Courses batch cooking", text: t }); return; } } catch (e) { if (e.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(t); toast("Liste copiée."); } catch (e) { toast("Copie impossible sur ce navigateur."); }
-      } }, "Partager / copier la liste"));
-      return racine;
-    }
+    if (!plan.taches.length) { racine.append(h("p", { class: "vide" }, "Choisissez d'abord des recettes.")); return racine; }
     // onglet « Cuisiner »
     racine.append(resumeBatch(plan),
       h("label", {}, "Heure de début", h("input", { type: "time", value: b.depart, onchange: (e) => { b.depart = e.target.value || "09:00"; majBatch(); } })));
@@ -256,31 +210,6 @@
       plan.nbFour > 1 ? h("small", {}, `⚠ ${plan.nbFour} recettes utilisent le four : vérifiez qu'elles tiennent ensemble ou enchaînez-les.`) : null);
   }
 
-  function ligneRepas(j, r, nomRepas) {
-    const cle = L.cleRepas(etat.lundi, j, r);
-    const slot = donnees.planning[cle];
-    const valide = slot && donnees.recettes[slot.recette];
-    const sel = h("button", { class: "choix-recette" + (valide ? "" : " vide-choix"), "aria-label": `${nomRepas} : ${valide ? donnees.recettes[slot.recette].nom : "choisir une recette"}`,
-      onclick: () => ouvrirSelecteur({
-        titre: `${L.JOURS[j]} ${nomRepas.toLowerCase()}`, courant: valide ? slot.recette : undefined,
-        choisir: (id) => { donnees.planning[cle] = { recette: id, convives: (slot && slot.convives) || donnees.convives_defaut }; sauver(); fermerSelecteur(); },
-        retirer: valide ? () => { delete donnees.planning[cle]; sauver(); fermerSelecteur(); } : undefined,
-      }) }, valide ? `${donnees.recettes[slot.recette].emoji ? donnees.recettes[slot.recette].emoji + " " : ""}${donnees.recettes[slot.recette].nom}` : "Choisir une recette…");
-    const nb = valide ? (slot.convives || donnees.convives_defaut) : donnees.convives_defaut;
-    const pas = (delta) => () => {
-      if (!valide) return;
-      slot.convives = Math.max(1, Math.min(50, (slot.convives || donnees.convives_defaut) + delta));
-      sauver(); rendre();
-    };
-    return h("div", { class: "repas" },
-      h("span", { class: "repas-nom" }, nomRepas),
-      sel,
-      h("div", { class: "pas" + (valide ? "" : " inactif") },
-        h("button", { "aria-label": "Moins de convives", onclick: pas(-1), disabled: !valide }, "−"),
-        h("span", { "aria-label": `${nb} convives` }, `${nb} 👤`),
-        h("button", { "aria-label": "Plus de convives", onclick: pas(1), disabled: !valide }, "+")));
-  }
-
   // ----- recettes -----
   function nouvelleRecette() {
     return { id: null, nom: "", emoji: "", image: "", categorie: "", cuisine: "", difficulte: 0, budget: 0, prep: 0, cuisson: 0, attente: 0, tags: [], portions: donnees.convives_defaut, ingredients: [], notes: "" };
@@ -316,7 +245,7 @@
     const t = L.tempsTotal(r);
     return [r.categorie, NIV_DIFF[r.difficulte], NIV_BUDGET[r.budget], t ? dureeTexte(t) : "", `pour ${r.portions}`].filter(Boolean).join(" · ");
   }
-  /** Recherche + filtres + liste de cartes, partagés par l'onglet Recettes et le sélecteur du planning.
+  /** Recherche + filtres + liste de cartes, partagés par l'onglet Recettes et le sélecteur du batch.
    *  st = { recherche, filtres, ouvert } ; opts = { clic(id, r), vide(saisie) -> nœuds, apres(actif) }. */
   /** Carte de sélecteur : un clic sur la recette la déplie, le bouton de droite la choisit. */
   function carteChoix(id, r, choisir) {
@@ -335,9 +264,33 @@
     return item;
   }
 
+  /** Colonne de lettres à droite : un appui ou un glissement du doigt amène à la lettre. */
+  function indexAlphabetique() {
+    const bulle = h("span", { class: "bulle", hidden: true, "aria-hidden": "true" });
+    const index = h("div", { class: "index-lettres", role: "navigation", "aria-label": "Aller à une lettre", hidden: true });
+    let titres = new Map(), derniere = "";
+    const aller = (l) => {
+      const t = titres.get(l);
+      if (!t || l === derniere) return;
+      derniere = l; bulle.textContent = l; bulle.hidden = false;
+      t.scrollIntoView({ block: "start" });
+    };
+    const sous = (ev) => { const b = document.elementFromPoint(index.getBoundingClientRect().left + 10, ev.clientY); if (b && b.dataset && b.dataset.lettre) aller(b.dataset.lettre); };
+    index.addEventListener("pointerdown", (ev) => { derniere = ""; try { index.setPointerCapture(ev.pointerId); } catch (_) {} sous(ev); });
+    index.addEventListener("pointermove", (ev) => { if (ev.buttons || ev.pointerType === "touch") sous(ev); });
+    for (const t of ["pointerup", "pointercancel"]) index.addEventListener(t, () => { derniere = ""; bulle.hidden = true; });
+    const majIndex = (presentes, n) => {
+      titres = presentes; index.hidden = n < 15 || presentes.size < 3;
+      index.replaceChildren(...[...titres.keys()].map((l) => h("button", { "data-lettre": l, "aria-label": `Recettes en ${l}`,
+        onclick: (ev) => { if (!ev.detail) { derniere = ""; aller(l); bulle.hidden = true; } } }, l)), bulle);
+    };
+    return { index, majIndex };
+  }
+
   function blocListe(st, opts) {
     const liste = h("div", { class: "liste" });
     const compte = h("p", { class: "aide compte" });
+    const { index, majIndex } = indexAlphabetique();
     const f = st.filtres;
     const nbFiltres = () => [f.categorie, f.difficulteMax, f.budgetMax, f.tempsMax].filter(Boolean).length + f.tags.length;
     const collectionsDuGenre = () => L.compterCollections(recettesTriees().filter(([, r]) => st.genre === "tout" || L.genreDe(r) === st.genre));
@@ -351,12 +304,17 @@
         liste.append(h("p", { class: "vide" }, toutes.length ? "Aucune recette ne correspond." : "Aucune recette pour l'instant. Ajoutez les recettes de départ dans Réglages, ou créez la vôtre.",
           ...(opts.vide ? opts.vide(saisie) : [])));
       }
+      let lettre = "";
+      const presentes = new Map();
       for (const [id, r] of items) {
+        const l = L.lettreDe(r.nom);
+        if (l !== lettre && !presentes.has(l)) { lettre = l; const t = h("h4", { class: "lettre" }, l); presentes.set(l, t); liste.append(t); }
         if (opts.choisir) { liste.append(carteChoix(id, r, opts.choisir)); continue; }
         liste.append(h("button", { class: "carte", onclick: () => opts.clic(id, r) },
           vignette(r), h("span", { class: "texte" }, h("strong", {}, r.nom), h("small", {}, infosRecette(r)),
             (r.tags || []).length ? h("small", { class: "etiquettes" }, r.tags.join(" · ")) : null)));
       }
+      majIndex(presentes, items.length);
       if (opts.apres) opts.apres(!!saisie || nbFiltres() > 0);
     };
     const choix = (cle, titre, options) => h("label", {}, titre,
@@ -408,12 +366,12 @@
       if (c.closest(".item-choix") && c.getAttribute("aria-expanded") === "false") c.click();
     } }, "🎲 Surprends-moi");
     remplir();
-    return { haut: h("div", {}, genres, onglets, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte: h("div", { class: "ligne-compte" }, compte, surprise), liste };
+    return { haut: h("div", {}, genres, onglets, h("div", { class: "barre-recherche" }, champ, bouton), panneau), compte: h("div", { class: "ligne-compte" }, compte, surprise), liste, index };
   }
 
   function vueListeRecettes() {
     const st = etat.liste;
-    const { haut, compte, liste } = blocListe(st, {
+    const { haut, compte, liste, index } = blocListe(st, {
       clic: (id, r) => { etat.edition = { id, nom: r.nom, emoji: r.emoji || "", image: r.image || "", categorie: r.categorie || "", cuisine: r.cuisine || "", difficulte: r.difficulte || 0, budget: r.budget || 0, prep: r.prep || 0, cuisson: r.cuisson || 0, attente: r.attente || 0, tags: [...(r.tags || [])], portions: r.portions, notes: r.notes, ingredients: r.ingredients.map((i) => ({ ...i })) }; rendre(); },
       vide: (saisie) => saisie ? [
         h("button", { class: "bouton", onclick: () => {
@@ -427,13 +385,13 @@
         } }, "La créer moi-même")] : [],
     });
     const nbACreer = Object.keys(donnees.a_creer).length;
-    return h("div", { class: "vue" }, haut,
+    return h("div", { class: "vue avec-index" }, index, haut,
       h("button", { class: "bouton secondaire petit", onclick: () => { etat.aCreer = true; rendre(); } }, `Recettes à créer${nbACreer ? ` (${nbACreer})` : ""}`),
       compte, liste,
       h("button", { class: "bouton flottant", onclick: () => { etat.edition = nouvelleRecette(); rendre(); } }, "+ Nouvelle recette"));
   }
 
-  // ----- sélecteur de recette (planning, batch) : même liste que l'onglet Recettes, en plein écran -----
+  // ----- sélecteur de recette (batch) : même liste que l'onglet Recettes, en plein écran -----
   function lireRecents() {
     try { return (JSON.parse(localStorage.getItem(CLE_RECENTS) || "[]") || []).filter((id) => donnees.recettes[id]).slice(0, 8); } catch (e) { return []; }
   }
@@ -457,11 +415,11 @@
     const zoneRecents = h("section", { class: "recents" }, h("h3", {}, "Récemment choisies"),
       ...recents.map((id) => carteChoix(id, donnees.recettes[id], () => { noterRecent(id); sel.choisir(id); })));
     zoneRecents.hidden = !recents.length;
-    const { haut, compte, liste } = blocListe(sel.st, {
+    const { haut, compte, liste, index } = blocListe(sel.st, {
       choisir: (id) => { noterRecent(id); sel.choisir(id); },
       apres: (actif) => { zoneRecents.hidden = actif || !recents.length; },
     });
-    return h("div", { class: "vue" },
+    return h("div", { class: "vue avec-index" }, index,
       h("div", { class: "entete" }, h("button", { class: "lien retour", onclick: fermerSelecteur }, "‹ Annuler"),
         sel.retirer ? h("button", { class: "lien", onclick: sel.retirer }, "Retirer cette recette") : null),
       h("h3", {}, sel.titre),
@@ -589,8 +547,9 @@
   }
   function supprimerRecette() {
     const e = etat.edition;
-    if (!confirm(`Supprimer « ${e.nom} » ? Elle sera retirée du planning.`)) return;
+    if (!confirm(`Supprimer « ${e.nom} » ? Elle sera aussi retirée du batch.`)) return;
     delete donnees.recettes[e.id];
+    donnees.batch.items = donnees.batch.items.filter((it) => it.recette !== e.id);
     for (const k of Object.keys(donnees.planning)) if (donnees.planning[k].recette === e.id) delete donnees.planning[k];
     sauver(); etat.edition = null; rendre();
   }
@@ -622,39 +581,73 @@
     f.elements.nom.focus();
   }
 
-  // ----- courses -----
+  // ----- courses : ingrédients du batch + articles ajoutés à la main -----
   function vueCourses() {
-    const courses = L.listeCourses(donnees, etat.lundi);
-    const fin = L.ajouterJours(etat.lundi, 6);
+    const courses = L.listeComplete(donnees);
+    const maj = () => { rendre.defiler = main.scrollTop; sauver(); rendre(); };
+    const nbRec = new Set(donnees.batch.items.filter((it) => donnees.recettes[it.recette]).map((it) => it.recette)).size;
+    const tous = courses.flatMap((c) => c.items);
     const racine = h("div", { class: "vue" },
-      h("div", { class: "semaine" },
-        h("button", { class: "ico", "aria-label": "Semaine précédente", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, -7); rendre(); } }, "‹"),
-        h("div", { class: "semaine-titre" }, h("strong", {}, `Courses du ${fmtDate(etat.lundi)} au ${fmtDate(fin)}`)),
-        h("button", { class: "ico", "aria-label": "Semaine suivante", onclick: () => { etat.lundi = L.ajouterJours(etat.lundi, 7); rendre(); } }, "›")));
-    if (!courses.length) {
-      racine.append(h("p", { class: "vide" }, "Rien à acheter : ajoutez des repas dans le planning."));
+      h("div", { class: "entete" }, h("h3", {}, "🛒 Liste de courses"),
+        tous.length ? h("small", { class: "aide" }, `${tous.filter((x) => x.fait).length} / ${tous.length} pris`) : null),
+      h("button", { class: "bouton", onclick: () => dialogArticle(null) }, "+ Ajouter un article"),
+      h("p", { class: "aide" }, nbRec ? `Comprend les ingrédients de ${nbRec} recette${nbRec > 1 ? "s" : ""} choisie${nbRec > 1 ? "s" : ""} dans Batch.` : "Aucune recette choisie dans Batch pour l'instant."));
+    if (!tous.length) {
+      racine.append(h("p", { class: "vide" }, "La liste est vide. Choisissez des recettes dans Batch, ou ajoutez ce qu'il vous faut."));
       return racine;
     }
     for (const { rayon, items } of courses) {
       racine.append(h("section", { class: "rayon" }, h("h3", {}, rayon),
-        items.map((it) => h("label", { class: "article" + (donnees.courses_cochees[it.cle] ? " fait" : "") },
-          h("input", { type: "checkbox", checked: !!donnees.courses_cochees[it.cle], onchange: (ev) => {
-            if (ev.target.checked) donnees.courses_cochees[it.cle] = true; else delete donnees.courses_cochees[it.cle];
-            sauver(); rendre();
-          } }),
-          h("span", { class: "nom" }, it.nom), h("span", { class: "qte" }, it.texte)))));
+        items.map((it) => h("div", { class: "article" + (it.fait ? " fait" : "") },
+          h("label", {},
+            h("input", { type: "checkbox", checked: it.fait, onchange: (ev) => {
+              if (it.manuel) { const a = donnees.articles[it.id]; if (!a) return; if (ev.target.checked) a.fait = true; else delete a.fait; }
+              else if (ev.target.checked) donnees.batch.coches[it.cle] = true; else delete donnees.batch.coches[it.cle];
+              maj();
+            } }),
+            h("span", { class: "nom" }, it.nom), h("span", { class: "qte" }, it.texte)),
+          it.manuel ? h("button", { class: "ico petit", "aria-label": `Modifier ${it.nom}`, onclick: () => dialogArticle(it.id) }, "✎") : null,
+          it.manuel ? h("button", { class: "ico petit", "aria-label": `Retirer ${it.nom}`, onclick: () => { delete donnees.articles[it.id]; maj(); } }, "✕") : null))));
     }
+    const faits = Object.keys(donnees.articles).filter((id) => donnees.articles[id].fait);
     racine.append(h("div", { class: "actions" },
       h("button", { class: "bouton", onclick: partagerListe }, "Partager / copier la liste"),
-      h("button", { class: "bouton secondaire", onclick: () => {
-        const p = L.iso(etat.lundi) + "|";
-        for (const k of Object.keys(donnees.courses_cochees)) if (k.startsWith(p)) delete donnees.courses_cochees[k];
-        sauver(); rendre();
-      } }, "Tout décocher")));
+      h("button", { class: "bouton secondaire", disabled: !faits.length, onclick: () => { for (const id of faits) delete donnees.articles[id]; maj(); toast("Articles achetés retirés."); } }, `Vider mes ajouts cochés${faits.length ? ` (${faits.length})` : ""}`),
+      h("button", { class: "bouton secondaire", onclick: () => { donnees.batch.coches = {}; for (const a of Object.values(donnees.articles)) delete a.fait; maj(); } }, "Tout décocher")));
     return racine;
   }
+  /** Ajout (id absent) ou modification d'un article libre de la liste de courses. */
+  function dialogArticle(id) {
+    const dlg = document.getElementById("dlg-article"), f = dlg.querySelector("form"), ex = id ? donnees.articles[id] : null;
+    const connus = new Map();
+    for (const r of Object.values(donnees.recettes)) for (const i of r.ingredients) connus.set(i.nom.toLowerCase(), [i.nom, i.rayon]);
+    for (const [rayon, noms] of Object.entries(L.PRODUITS)) for (const n of noms) connus.set(n.toLowerCase(), [n, rayon]);
+    document.getElementById("articles-connus").replaceChildren(...[...connus.values()].map(([n]) => h("option", { value: n })));
+    f.elements.rayon.replaceChildren(...L.RAYONS.map((v) => h("option", { value: v }, v)));
+    dlg.querySelector("h3").textContent = ex ? "Modifier l'article" : "Ajouter aux courses";
+    f.querySelector("[value=suite]").hidden = !!ex;
+    let choisi = !!ex; // rayon choisi à la main : on n'y touche plus
+    const vider = () => { f.elements.nom.value = ""; f.elements.qte.value = ""; f.elements.rayon.value = "Divers"; choisi = false; };
+    vider();
+    if (ex) { f.elements.nom.value = ex.nom; f.elements.qte.value = ex.qte; f.elements.rayon.value = ex.rayon; choisi = true; }
+    f.elements.rayon.onchange = () => { choisi = true; };
+    f.elements.nom.oninput = () => { const c = connus.get(f.elements.nom.value.trim().toLowerCase()); if (c && !choisi) f.elements.rayon.value = c[1]; };
+    f.onsubmit = (ev) => {
+      const action = ev.submitter ? ev.submitter.value : "ok";
+      if (action === "annuler") return;
+      const a = L.nettoyerArticle({ nom: f.elements.nom.value, qte: f.elements.qte.value, rayon: f.elements.rayon.value, fait: ex && ex.fait });
+      if (!a) { ev.preventDefault(); toast("Donnez un nom à l'article."); return; }
+      a.nom = a.nom[0].toUpperCase() + a.nom.slice(1);
+      donnees.articles[id || L.nouvelId()] = a;
+      rendre.defiler = main.scrollTop; sauver(); rendre();
+      if (action === "suite") { ev.preventDefault(); vider(); f.elements.nom.focus(); }
+      toast(ex ? "Article modifié." : `${a.nom} : ajouté.`);
+    };
+    dlg.showModal();
+    f.elements.nom.focus();
+  }
   async function partagerListe() {
-    const texte = L.coursesEnTexte(L.listeCourses(donnees, etat.lundi), donnees.courses_cochees);
+    const texte = L.coursesEnTexte(L.listeComplete(donnees));
     if (!texte) { toast("Tout est coché !"); return; }
     try {
       if (navigator.share) { await navigator.share({ title: "Liste de courses", text: texte }); return; }
@@ -668,11 +661,11 @@
     const nbRec = Object.keys(donnees.recettes).length;
     return h("div", { class: "vue" },
       h("section", { class: "bloc" }, h("h3", {}, "Convives par défaut"),
-        h("p", { class: "aide" }, "Nombre de personnes proposé pour chaque nouveau repas."),
+        h("p", { class: "aide" }, "Nombre de personnes proposé pour chaque recette ajoutée au batch."),
         h("input", { type: "number", min: 1, max: 50, inputmode: "numeric", value: donnees.convives_defaut, onchange: (ev) => {
           donnees.convives_defaut = Math.max(1, Math.min(50, parseInt(ev.target.value, 10) || 4)); sauver(); toast("Enregistré."); } })),
       h("section", { class: "bloc" }, h("h3", {}, "Recettes de départ"),
-        h("p", { class: "aide" }, "Plus de 500 recettes de famille (plats, entrées, accompagnements, desserts, goûters) avec difficulté, budget et temps, pour 4 personnes. Elles s'ajoutent à vos recettes sans rien remplacer, les doublons sont ignorés, et vous pouvez ensuite les modifier. Vous pouvez relancer ce bouton : seules les nouvelles recettes sont ajoutées."),
+        h("p", { class: "aide" }, "Plus de 1 000 recettes de famille (plats, entrées, accompagnements, desserts, goûters) avec difficulté, budget et temps, pour 4 personnes. Elles s'ajoutent à vos recettes sans rien remplacer, les doublons sont ignorés, et vous pouvez ensuite les modifier. Vous pouvez relancer ce bouton : seules les nouvelles recettes sont ajoutées."),
         h("button", { class: "bouton", onclick: ajouterPack }, "Ajouter les recettes de départ")),
       blocSync(),
       h("section", { class: "bloc" }, h("h3", {}, "Sauvegarde"),
@@ -690,7 +683,7 @@
     const e = sync.etat();
     const bloc = h("section", { class: "bloc", id: "bloc-sync" }, h("h3", {}, "Synchronisation famille"));
     if (!e.configure) {
-      bloc.append(h("p", { class: "aide" }, "Partagez recettes, planning et courses entre plusieurs téléphones. Cette fonction sera disponible dès que le projet Firebase sera renseigné dans l'appli."),
+      bloc.append(h("p", { class: "aide" }, "Partagez recettes, batch et courses entre plusieurs téléphones. Cette fonction sera disponible dès que le projet Firebase sera renseigné dans l'appli."),
         h("p", { class: "etat" }, "○ Non activée"));
       return bloc;
     }

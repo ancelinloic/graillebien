@@ -75,9 +75,11 @@ with sync_playwright() as pw:
     a.click("text=+ Ajouter"); a.fill("#dlg-ing input[name=nom]", "Potiron"); a.fill("#dlg-ing input[name=qte]", "800")
     a.select_option("#dlg-ing select[name=unite]", "g"); a.select_option("#dlg-ing select[name=rayon]", "Fruits et légumes")
     a.click("#dlg-ing button[value=ok]"); a.click("text=Enregistrer")
-    a.click("nav [data-vue=planning]")
-    a.locator(".choix-recette").first.click()
+    a.click("nav [data-vue=batch]")
+    a.click("text=+ Ajouter une recette")
     a.locator(".item-choix", has_text="Soupe de potiron").first.locator(".choisir").click()
+    a.click("nav [data-vue=courses]"); a.click("text=+ Ajouter un article")
+    a.fill("#dlg-article input[name=nom]", "Éponges"); a.click("#dlg-article button[value=ok]")
     a.click("nav [data-vue=reglages]"); a.click("text=Synchroniser maintenant")
     a.wait_for_selector("text=Synchronisé.", timeout=4000)
 
@@ -88,21 +90,23 @@ with sync_playwright() as pw:
     b.wait_for_selector("text=Synchronisé à", timeout=4000)
     b.click("nav [data-vue=recettes]")
     ok(b.locator(".carte:has-text('Soupe de potiron')").count() == 1, "B : reçoit la recette de A")
-    b.click("nav [data-vue=planning]")
-    ok("Soupe de potiron" in b.locator(".choix-recette").first.inner_text(), "B : reçoit le repas planifié")
+    b.click("nav [data-vue=batch]")
+    ok("Soupe de potiron" in b.locator(".lot").first.inner_text(), "B : reçoit le batch")
     b.click("nav [data-vue=courses]")
     ok("800 g" in b.locator(".vue").inner_text(), "B : liste de courses calculée (800 g de potiron)")
+    ok("Éponges" in b.locator(".vue").inner_text(), "B : reçoit l'article ajouté par A")
+    b.locator(".article", has_text="Éponges").locator("input").check()
     b.screenshot(path=f"{SORTIE}/s3-B-courses.png")
 
     # B coche, change les convives ; A reçoit
     b.locator(".article input").first.check()
-    b.click("nav [data-vue=planning]")
-    b.locator(".repas .pas button").nth(1).click()  # 5 convives
+    b.click("nav [data-vue=batch]")
+    b.locator(".lot [aria-label=Plus]").click()  # 5 personnes
     b.click("nav [data-vue=reglages]"); b.click("text=Synchroniser maintenant"); b.wait_for_selector("text=Synchronisé.")
     a.click("nav [data-vue=reglages]"); a.click("text=Synchroniser maintenant")
     a.wait_for_selector("text=Synchronisé : des modifications")
     a.click("nav [data-vue=courses]")
-    ok(a.locator(".article.fait").count() == 1, "A : reçoit l'article coché par B")
+    ok(a.locator(".article.fait").count() == 2, "A : reçoit les articles cochés par B (recette et ajout manuel)")
     ok("1000 g".replace("1000 g", "1 kg") in a.locator(".vue").inner_text() or "1 kg" in a.locator(".vue").inner_text(), "A : quantité adaptée aux 5 convives (1 kg)")
 
     # suppression côté B propagée à A

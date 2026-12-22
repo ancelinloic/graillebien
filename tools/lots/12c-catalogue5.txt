@@ -1,0 +1,17 @@
+# Ingrédients ajoutés lors de la relecture (corrections de décembre)
+@Farine de pois chiches|g|E
+@Farine de riz gluant|g|E
+@Huile de friture|ml|E
+@Jambon demi-sel|g|B
+@Agneau haché|g|B
+@Échine de porc|g|B
+@Jarret de veau|g|B
+@Poitrine de veau|g|B
+@Rôti de dinde|g|B
+@Souris d'agneau||B
+@Pralines roses|g|E
+@Pralin|g|E
+@Flocons d'avoine|g|E
+@Paprika fumé|c. à c.|E
+@Vinaigre de cidre|c. à s.|E
+@Paleron en un morceau|g|B

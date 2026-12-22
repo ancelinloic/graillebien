@@ -1,12 +1,8 @@
 # Ingrédients supplémentaires (suite)
 @Oignon nouveau||F
-@Sauce de poisson|c. à s.|E
-@Porc haché|g|B
 @Bœuf à griller|g|B
-@Sésame|c. à s.|E
 @Pâte à raviolis||C
 @Piment||F
-@Brocolis||F
 @Riz basmati|g|E
 @Pousses de soja|g|F
 @Poulet haché|g|B

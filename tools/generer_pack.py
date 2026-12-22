@@ -99,7 +99,7 @@ RECETTES = [
     ("Farine", 40), ("Crème fraîche", 200), ("Œufs", 1), ("Citron", 1), ("Riz", 300)],
    "Mettre la viande, les carottes et l'oignon dans une cocotte, couvrir d'eau avec le bouillon, cuire 1 h 15 à petits bouillons.\nCuire les champignons à part. Faire un roux (beurre + farine), le délayer avec du bouillon de cuisson filtré.\nRemettre la viande et les légumes dans la sauce. Hors du feu, ajouter crème, jaune d'œuf et jus de citron.\nServir avec du riz."),
  R("boeuf-bourguignon", "Bœuf bourguignon", P, 2, 3, 30, 180, [CONG, REC, UNE],
-   [("Bœuf à braiser", 1000), ("Lardons", 150), ("Carottes", 3), ("Oignon", 2), ("Champignons de Paris", 250), ("Ail", 2), ("Farine", 2),
+   [("Bœuf à braiser", 1000), ("Lardons", 150), ("Carottes", 3), ("Oignon", 2), ("Champignons de Paris", 250), ("Ail", 2), ("Farine", 20),
     ("Vin rouge", 750), ("Concentré de tomates", 1), ("Thym", 2), ("Pommes de terre", 800)],
    "Faire dorer la viande en morceaux avec les lardons, saupoudrer de farine.\nAjouter oignons, ail, carottes, concentré, thym, puis le vin.\nMijoter 3 heures à feu très doux, couvert. Ajouter les champignons en fin de cuisson.\nServir avec des pommes de terre vapeur. Encore meilleur réchauffé le lendemain."),
  R("chili-con-carne", "Chili con carne", P, 1, 1, 20, 40, [CONG, UNE],
@@ -279,11 +279,30 @@ def verifier():
         if not r["ingredients"] or not r["notes"]: erreurs.append(f"{r['nom']}: vide")
         for t in r["tags"]:
             if t not in (VEG, FOUR, UNE, CONG, ENF, REC, LEG): erreurs.append(f"{r['nom']}: étiquette {t}")
+        for i in r["ingredients"]:
+            lo, hi = 0.25, PLAFONDS.get(i["unite"], 100)
+            if i["unite"] in ("g", "ml"): lo = 10
+            if i["nom"] in GROS: hi = 60
+            if not lo <= i["qte"] <= hi: erreurs.append(f"{r['nom']}: quantité douteuse, {i['nom']} = {i['qte']} {i['unite'] or 'pièce(s)'}")
+        if VEG in r["tags"]:
+            for i in r["ingredients"]:
+                if VIANDE.search(i["nom"]): erreurs.append(f"{r['nom']}: étiquette végétarien avec {i['nom']}")
     return erreurs
+
+# Quantité maximale plausible par unité (repère les « 500 » saisis en grammes pour un ingrédient compté à la pièce).
+PLAFONDS = {"": 16, "g": 3000, "ml": 2000, "cl": 75, "boîte": 6, "tranche": 16, "bouquet": 3, "c. à s.": 12, "c. à c.": 6, "pincée": 5, "sachet": 3}
+GROS = {"Biscuits à la cuillère", "Pâte à raviolis", "Gambas", "Huîtres", "Meringues"}
+VIANDE = re.compile(r"lardon|jambon|poulet|volaille|bœuf|porc|\bveau|agneau|dinde|canard|saucis|chorizo|merguez|thon|saumon|cabillaud|crevette|anchois|moules|gambas|nuoc|huître|gélatine|morue|haddock|knack|boudin|steak|sardine|viande", re.I)
 
 if __name__ == "__main__":
     RECETTES.extend(charger_lots())
     err = verifier()
+    # empreinte de l'ancienne version des recettes corrigées : permet de les remplacer sur les téléphones si elles n'y ont pas été modifiées
+    marques = os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.json")
+    if os.path.exists(marques):
+        anciennes = json.load(open(marques, encoding="utf-8"))
+        for r in RECETTES:
+            if r["id"] in anciennes: r["ancienne"] = anciennes[r["id"]]
     if err: print("\n".join(err)); sys.exit(1)
     chemin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "recettes-depart.json")
     with open(chemin, "w", encoding="utf-8") as f:

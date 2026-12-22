@@ -1,7 +1,7 @@
 {
   "name": "Graillebien",
   "short_name": "Graillebien",
-  "description": "Planificateur de menus et liste de courses, hors ligne.",
+  "description": "Batch cooking, recettes et liste de courses, hors ligne.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
