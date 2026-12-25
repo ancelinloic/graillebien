@@ -62881,9 +62881,21 @@
     "qte": 900,
     "unite": "g",
     "rayon": "Surgelés"
+   },
+   {
+    "nom": "Ketchup",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Mayonnaise",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
    }
   ],
-  "notes": "Ne pas décongeler. Répartir les frites dans les deux paniers, à moitié pleins maximum.\nAir Fry, 200 °C, 20 à 24 minutes avec Sync Cook, à secouer deux ou trois fois. Aucune huile à ajouter.\nSaler à la sortie. Pour un seul panier de 450 g, compter plutôt 18 à 20 minutes."
+  "notes": "Ne pas décongeler. Répartir les frites dans les deux paniers, à moitié pleins maximum.\nAir Fry, 200 °C, 20 à 24 minutes avec Sync Cook, à secouer deux ou trois fois. Aucune huile à ajouter.\nSaler à la sortie, servir avec ketchup et mayonnaise. Pour un seul panier de 450 g, compter plutôt 18 à 20 minutes."
  },
  {
   "id": "d-x-af-nuggets-surgeles",
