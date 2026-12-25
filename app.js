@@ -36,12 +36,12 @@
   } catch (e) {}
   (async () => { // une seule fois par version : met le pack de départ à jour (apéritifs, recettes de fêtes…)
     try {
-      if (localStorage.getItem("graillebien.pack.maj6")) return;
+      if (localStorage.getItem("graillebien.pack.maj7")) return;
       if (Object.keys(donnees.recettes).some((id) => id.startsWith("d-"))) {
         const r = await fetch("recettes-depart.json"); if (!r.ok) return;
         if (L.majPack(donnees, await r.json())) { sauver(); rendre(); }
       }
-      localStorage.setItem("graillebien.pack.maj6", "1");
+      localStorage.setItem("graillebien.pack.maj7", "1");
     } catch (e) {}
   })();
   const sync = Sync.creer({
