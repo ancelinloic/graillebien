@@ -23,7 +23,7 @@
   }
   const UNITES = ["", "g", "kg", "ml", "cl", "L", "c. à s.", "c. à c.", "pincée", "boîte", "sachet", "bouquet", "tranche"];
   const CATEGORIES = ["Plat", "Entrée", "Apéritif", "Accompagnement", "Dessert", "Goûter"];
-  const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle"];
+  const ETIQUETTES = ["végétarien", "léger", "enfants", "pour recevoir", "au four", "une seule casserole", "se congèle", "airfryer"];
 
   /** Session de batch cooking (partagée entre les appareils) : recettes choisies et cases cochées. */
   const batchVide = () => ({ items: [], depart: "09:00", coches: {}, faits: {}, exclus: {} });
@@ -381,6 +381,7 @@
   const COLLECTIONS = [
     { id: "tout", nom: "Tout", emoji: "🍽️", test: () => true },
     { id: "express", nom: "Express", emoji: "⚡", test: (r) => tempsTotal(r) > 0 && tempsTotal(r) <= 30 },
+    { id: "airfryer", nom: "Airfryer", emoji: "🌀", test: (r) => (r.tags || []).includes("airfryer") || /\bair ?fryer\b/.test(sansAccent(r.nom)) },
     { id: "fetes", nom: "Fêtes & invités", emoji: "🎉", test: (r) => (r.tags || []).includes("pour recevoir") || FETES.test(sansAccent(r.nom)) },
     { id: "fr", nom: "Terroir français", emoji: "🇫🇷", test: (r) => origineDe(r) === "fr" },
     { id: "monde", nom: "Cuisine du monde", emoji: "🌍", test: (r) => origineDe(r) !== "fr" },

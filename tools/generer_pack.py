@@ -231,7 +231,7 @@ RECETTES = [
 import glob, unicodedata
 RAYON_ABR = {"F": FL, "B": BO, "C": CR, "E": EP, "P": BL, "S": SU, "D": BS}
 CAT_ABR = {"P": "Plat", "E": "Entrée", "A": "Accompagnement", "D": "Dessert", "G": "Goûter", "O": "Apéritif"}
-TAG_ABR = {"v": VEG, "l": LEG, "e": ENF, "r": REC, "f": FOUR, "u": UNE, "c": CONG}
+TAG_ABR = {"v": VEG, "l": LEG, "e": ENF, "r": REC, "f": FOUR, "u": UNE, "c": CONG, "a": "airfryer"}
 
 def sans_accents(t):
     return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
@@ -278,7 +278,7 @@ def verifier():
         if r["difficulte"] not in (1, 2, 3) or r["budget"] not in (1, 2, 3): erreurs.append(f"{r['nom']}: niveau")
         if not r["ingredients"] or not r["notes"]: erreurs.append(f"{r['nom']}: vide")
         for t in r["tags"]:
-            if t not in (VEG, FOUR, UNE, CONG, ENF, REC, LEG): erreurs.append(f"{r['nom']}: étiquette {t}")
+            if t not in (VEG, FOUR, UNE, CONG, ENF, REC, LEG, "airfryer"): erreurs.append(f"{r['nom']}: étiquette {t}")
         for i in r["ingredients"]:
             lo, hi = 0.25, PLAFONDS.get(i["unite"], 100)
             if i["unite"] in ("g", "ml"): lo = 10

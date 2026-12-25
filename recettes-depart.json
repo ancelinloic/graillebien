@@ -57745,5 +57745,2348 @@
   ],
   "notes": "Couper le paleron en 3 gros morceaux. Mélanger paprika fumé, cumin, poivre moulu et du sel (2 cuillères à café rases pour 1,5 kg de viande), en frotter la viande. Laisser reposer 1 heure au frais, ou toute la nuit.\nPréchauffer le four à 150 °C. Dans une cocotte allant au four, dorer la viande dans l'huile 3 minutes par face, à feu moyen pour ne pas brûler le paprika. Réserver.\nDans la même cocotte, faire fondre les oignons émincés 15 à 20 minutes à feu doux, jusqu'à ce qu'ils blondissent. Ajouter le sucre roux (cassonade), l'ail écrasé et le concentré de tomates, remuer 2 minutes.\nVerser la bière brune, douce et peu amère (type abbaye), en grattant le fond. Laisser bouillir 5 minutes à découvert. Y délayer la sauce soja salée classique et la moutarde, ajouter le laurier.\nRemettre la viande et son jus : le liquide doit arriver à mi-hauteur, sinon compléter avec un peu d'eau. Couvrir et cuire au four 3 heures à 3 h 30, jusqu'à ce que la fourchette tourne sans résistance.\nSortir la viande et la laisser reposer 20 minutes, couverte. Pendant ce temps, retirer le laurier, dégraisser et faire réduire la sauce 15 à 20 minutes, jusqu'à ce qu'elle nappe la cuillère. Ajouter le vinaigre.\nEffilocher la viande, la mélanger petit à petit à la sauce et aux oignons. Goûter avant de resaler.\nServir en burger (pain brioché, coleslaw, pickles) ou avec des frites ou une purée. Se garde 3 jours au frais et se congèle bien avec sa sauce.",
   "ancienne": "bh9vgt1q2"
+ },
+ {
+  "id": "d-x-af-poulet-frites",
+  "nom": "Cuisses de poulet et frites maison à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 35,
+  "cuisson": 30,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Cuisses de poulet",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Herbes de Provence",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper les pommes de terre en frites de 1 cm, les tremper 20 minutes dans l'eau froide, puis bien les sécher. Les mélanger avec la moitié de l'huile.\nFrotter les cuisses de poulet avec le reste de l'huile, paprika, herbes, ail râpé, sel et poivre.\nPanier 1 : poulet, Air Fry, 200 °C, 25 minutes, peau vers le bas puis retourné à mi-cuisson.\nPanier 2 : frites, Air Fry, 200 °C, 28 à 30 minutes, à secouer deux ou trois fois.\nLancer avec Sync Finish pour tout finir ensemble. Le poulet est cuit à 74 °C à cœur, jus clair. Saler les frites à la sortie."
+ },
+ {
+  "id": "d-x-af-pilons-miel-soja",
+  "nom": "Pilons laqués miel-soja et brocoli à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pilons de poulet",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sauce soja",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Brocoli",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Graines de sésame",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mélanger miel, sauce soja et ail râpé, en réserver la moitié. Saler peu, enrober les pilons avec un peu d'huile.\nPanier 1 : pilons, Air Fry, 200 °C, 25 minutes, à retourner à mi-cuisson.\nLes badigeonner du mélange miel-soja 5 minutes avant la fin seulement, sinon le miel brûle.\nPanier 2 : brocoli en bouquets huilés, Roast, 200 °C, 9 minutes. Lancer avec Sync Finish.\nServir avec la sauce réservée et le sésame."
+ },
+ {
+  "id": "d-x-af-saumon-brocoli",
+  "nom": "Saumon au citron et brocoli à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 10,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pavés de saumon",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Brocoli",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Aneth",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Huiler légèrement les pavés, saler, poivrer.\nPanier 1 : saumon peau dessous, Air Fry, 190 °C, 11 à 13 minutes selon l'épaisseur.\nPanier 2 : brocoli en bouquets huilés, Roast, 200 °C, 9 minutes. Lancer avec Sync Finish.\nServir avec citron et aneth."
+ },
+ {
+  "id": "d-x-af-filet-mignon-legumes",
+  "nom": "Filet mignon et légumes racines à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Filet mignon de porc",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Carottes",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Panais",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les légumes en cubes de 2 cm, les mélanger avec la moitié de l'huile et le thym.\nBadigeonner le filet mignon du reste d'huile, de moutarde et de miel, saler, poivrer. Le couper en deux s'il est trop long pour le panier.\nPanier 1 : filet mignon, Roast, 200 °C, 18 à 20 minutes, à retourner à mi-cuisson (65 °C à cœur).\nPanier 2 : légumes, Roast, 200 °C, 20 minutes, à secouer deux fois. Lancer avec Sync Finish.\nLaisser reposer la viande 5 minutes avant de trancher."
+ },
+ {
+  "id": "d-x-af-nuggets-patate-douce",
+  "nom": "Nuggets maison et frites de patate douce à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 25,
+  "cuisson": 24,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Blancs de poulet",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Patate douce",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les patates douces en frites de 1 cm, bien sécher, enrober de maïzena puis d'un peu d'huile.\nCouper le poulet en bouchées, passer dans la farine, l'œuf battu, puis la chapelure mélangée au paprika. Huiler légèrement au pinceau.\nPanier 1 : nuggets sans les superposer, Air Fry, 200 °C, 12 minutes, à retourner à mi-cuisson.\nPanier 2 : patates douces, Air Fry, 195 °C, 22 à 24 minutes, à secouer deux fois. Lancer avec Sync Finish.\nCouper un nugget pour vérifier qu'il n'est plus rosé."
+ },
+ {
+  "id": "d-x-af-poisson-pane-potatoes",
+  "nom": "Poisson pané et potatoes à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 25,
+  "attente": 0,
+  "emoji": "🐟",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Filets de cabillaud",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 700,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les pommes de terre en quartiers de 1,5 cm, les mélanger avec huile, paprika, sel.\nSécher le poisson, le passer dans la farine, l'œuf puis la chapelure. Huiler légèrement.\nPanier 1 : poisson, Air Fry, 190 °C, 11 à 12 minutes, à retourner délicatement à mi-cuisson.\nPanier 2 : potatoes, Air Fry, 200 °C, 22 à 25 minutes, à secouer deux fois. Lancer avec Sync Finish.\nServir avec le citron."
+ },
+ {
+  "id": "d-x-af-boulettes-poivrons",
+  "nom": "Boulettes de bœuf et poivrons grillés à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 20,
+  "attente": 0,
+  "emoji": "🧆",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Viande hachée de bœuf",
+    "qte": 500,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Poivrons",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Yaourt grec",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Mélanger viande, oignon râpé, chapelure, œuf, cumin, sel et poivre. Former une vingtaine de boulettes.\nCouper les poivrons en lanières, les huiler.\nPanier 1 : boulettes, Air Fry, 200 °C, 16 à 18 minutes, à secouer à mi-cuisson.\nPanier 2 : poivrons, Roast, 200 °C, 14 minutes, à secouer. Lancer avec Sync Finish.\nServir avec le yaourt grec salé et poivré."
+ },
+ {
+  "id": "d-x-af-burgers-frites",
+  "nom": "Burgers et frites à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 40,
+  "cuisson": 30,
+  "attente": 0,
+  "emoji": "🍔",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Steak haché",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pains à burger",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Cheddar",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 800,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Tomates",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Salade verte",
+    "qte": 0.5,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignons rouges",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ketchup",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les pommes de terre en frites de 1 cm, les tremper 20 minutes, bien sécher et huiler.\nPanier 1 : frites, Air Fry, 200 °C, 28 à 30 minutes, à secouer deux ou trois fois.\nPanier 2 : steaks salés et poivrés, Roast, 200 °C, 10 à 12 minutes, à retourner à mi-cuisson. Lancer avec Sync Finish.\nPoser le cheddar sur les steaks dans le panier éteint, attendre 1 minute qu'il fonde.\nMonter les burgers avec tomate, salade, oignon et ketchup."
+ },
+ {
+  "id": "d-x-af-saucisses-grenaille",
+  "nom": "Saucisses et pommes de terre rôties à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 28,
+  "attente": 0,
+  "emoji": "🌭",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Saucisses",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pommes de terre",
+    "qte": 700,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Romarin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les pommes de terre en cubes de 2 cm, les mélanger avec l'huile et le romarin.\nPanier 1 : pommes de terre, Air Fry, 200 °C, 25 à 28 minutes, à secouer deux fois. Ajouter les oignons en quartiers à mi-cuisson.\nPanier 2 : saucisses, Air Fry, 180 °C, 15 à 16 minutes, à retourner à mi-cuisson. Lancer avec Sync Finish.\nVérifier qu'elles sont cuites à cœur, servir avec la moutarde."
+ },
+ {
+  "id": "d-x-af-cotes-agneau-haricots",
+  "nom": "Côtes d'agneau et haricots verts à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 10,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🍖",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Côtes d'agneau",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Haricots verts",
+    "qte": 500,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Herbes de Provence",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Frotter les côtes d'agneau avec la moitié de l'huile, l'ail râpé et les herbes.\nMélanger les haricots verts équeutés avec le reste de l'huile et du sel.\nPanier 1 : agneau, Roast, 200 °C, 9 à 12 minutes selon l'épaisseur, à retourner à mi-cuisson.\nPanier 2 : haricots verts, Air Fry, 190 °C, 10 à 12 minutes, à secouer deux fois. Lancer avec Sync Finish."
+ },
+ {
+  "id": "d-x-af-cotes-porc-pommes",
+  "nom": "Côtes de porc à la moutarde et pommes rôties à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 16,
+  "attente": 0,
+  "emoji": "🥩",
+  "portions": 4,
+  "tags": [
+   "airfryer"
+  ],
+  "ingredients": [
+   {
+    "nom": "Côtes de porc",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Pommes",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Badigeonner les côtes de porc d'huile et de moutarde, saler, poivrer.\nPanier 1 : côtes de porc, Roast, 200 °C, 14 à 16 minutes, à retourner à mi-cuisson (65 °C à cœur). Les faire en deux fois si elles se chevauchent.\nPanier 2 : pommes en quartiers avec miel et thym, Roast, 180 °C, 12 minutes. Lancer avec Sync Finish."
+ },
+ {
+  "id": "d-x-af-gambas-courgettes",
+  "nom": "Gambas à l'ail et courgettes à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 3,
+  "prep": 10,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🦐",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "pour recevoir",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Gambas",
+    "qte": 20,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Courgettes",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Mélanger les gambas crues avec la moitié de l'huile et l'ail râpé.\nCouper les courgettes en rondelles de 1,5 cm, les huiler et les saler.\nPanier 1 : gambas en une couche, Air Fry, 190 °C, 6 à 8 minutes : elles doivent être roses et opaques.\nPanier 2 : courgettes, Roast, 200 °C, 12 à 13 minutes, à secouer. Lancer avec Sync Finish.\nTerminer avec citron et persil."
+ },
+ {
+  "id": "d-x-af-dinde-panee-carottes",
+  "nom": "Escalopes de dinde panées au parmesan et carottes à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Escalopes de dinde",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Carottes",
+    "qte": 5,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 70,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Parmesan",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Passer les escalopes dans la farine, l'œuf puis le mélange chapelure et parmesan. Huiler au pinceau.\nCouper les carottes en bâtonnets de 1 cm, les mélanger avec huile et cumin.\nPanier 1 : escalopes, Air Fry, 195 °C, 10 à 12 minutes, à retourner à mi-cuisson. Faire deux fournées si elles se chevauchent.\nPanier 2 : carottes, Roast, 195 °C, 12 à 13 minutes, à secouer. Lancer avec Sync Finish."
+ },
+ {
+  "id": "d-x-af-kefta-aubergine",
+  "nom": "Kefta et aubergines rôties à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 18,
+  "attente": 0,
+  "emoji": "🍢",
+  "portions": 4,
+  "tags": [
+   "airfryer"
+  ],
+  "ingredients": [
+   {
+    "nom": "Viande hachée de bœuf",
+    "qte": 500,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Aubergine",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Yaourt grec",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Pain pita",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Mélanger viande, oignon râpé, persil, épices, sel. Façonner en petits boudins.\nCouper les aubergines en cubes de 2 cm, bien les enrober d'huile et saler.\nPanier 1 : kefta, Air Fry, 200 °C, 12 à 13 minutes, à retourner à mi-cuisson.\nPanier 2 : aubergines, Roast, 200 °C, 16 à 18 minutes, à secouer deux fois. Lancer avec Sync Finish.\nServir dans les pains pita avec le yaourt grec."
+ },
+ {
+  "id": "d-x-af-tofu-poivrons",
+  "nom": "Tofu croustillant et poivrons à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 16,
+  "attente": 0,
+  "emoji": "🥡",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Tofu ferme",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sauce soja",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Poivrons",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Riz",
+    "qte": 300,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Graines de sésame",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Presser le tofu dans un torchon 10 minutes, le couper en cubes. Mélanger avec 2 cuillères de sauce soja, puis avec la maïzena et la moitié de l'huile.\nPanier 1 : tofu en une couche, Air Fry, 200 °C, 14 à 16 minutes, à secouer deux fois.\nPanier 2 : poivrons en lanières huilés, Roast, 200 °C, 14 minutes. Lancer avec Sync Finish.\nServir avec le riz cuit à part, le reste de sauce soja et le sésame."
+ },
+ {
+  "id": "d-x-af-halloumi-pois-chiches",
+  "nom": "Halloumi, courgettes et pois chiches croustillants à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 10,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Halloumi",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Courgettes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Pois chiches",
+    "qte": 1,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Menthe",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Égoutter et bien sécher les pois chiches, les mélanger avec la moitié de l'huile et le paprika.\nPanier 1 : pois chiches et courgettes en demi-rondelles, Air Fry, 195 °C, 15 minutes, à secouer deux fois.\nPanier 2 : halloumi en tranches de 1 cm légèrement huilées, Air Fry, 195 °C, 8 à 9 minutes, à retourner. Lancer avec Sync Finish.\nServir avec citron et menthe."
+ },
+ {
+  "id": "d-x-af-feta-tomates",
+  "nom": "Pâtes à la feta rôtie et aux tomates cerises à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 18,
+  "attente": 0,
+  "emoji": "🍝",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâtes",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Feta",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Tomates cerises",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Origan",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Basilic",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Mettre les tomates, l'ail et l'huile dans un plat qui tient dans un panier, poser la feta au milieu, parsemer d'origan.\nUn seul panier : Roast, 190 °C, 16 à 18 minutes, jusqu'à ce que les tomates éclatent.\nPendant ce temps, cuire les pâtes à l'eau.\nÉcraser le tout à la fourchette, mélanger aux pâtes avec un peu d'eau de cuisson et le basilic."
+ },
+ {
+  "id": "d-x-af-pommes-terre-garnies",
+  "nom": "Pommes de terre garnies lardons-fromage à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 55,
+  "attente": 0,
+  "emoji": "🥔",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes de terre",
+    "qte": 1000,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Lardons",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Crème fraîche",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Ciboulette",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Prendre 4 grosses pommes de terre, les laver, les piquer à la fourchette, les huiler et les saler.\nLes répartir dans les deux paniers, Air Fry, 195 °C, 45 à 50 minutes avec Sync Cook. La lame d'un couteau doit entrer sans résistance.\nPendant ce temps, dorer les lardons à la poêle.\nOuvrir les pommes de terre, garnir de crème, lardons et gruyère, remettre 3 à 5 minutes. Parsemer de ciboulette."
+ },
+ {
+  "id": "d-x-af-cordons-bleus",
+  "nom": "Cordons bleus maison à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 16,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Escalopes de dinde",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 90,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Aplatir les escalopes, garnir la moitié de jambon et de gruyère, replier et fermer avec une pique en bois.\nPasser dans la farine, l'œuf puis la chapelure. Huiler au pinceau.\nRépartir dans les deux paniers, Air Fry, 190 °C, 14 à 16 minutes avec Sync Cook, à retourner à mi-cuisson.\nVérifier que le cœur atteint 74 °C, retirer les piques."
+ },
+ {
+  "id": "d-x-af-croque",
+  "nom": "Croque-monsieur à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 8,
+  "attente": 0,
+  "emoji": "🥪",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pain de mie",
+    "qte": 8,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Jambon blanc",
+    "qte": 4,
+    "unite": "tranche",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Gruyère râpé",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Crème fraîche",
+    "qte": 50,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Tartiner l'intérieur de crème, garnir de jambon et de la moitié du gruyère, refermer. Beurrer légèrement l'extérieur.\nParsemer le reste du gruyère et bien l'appuyer, il s'envole avec l'air pulsé.\nMettre deux croques par panier, Air Fry, 180 °C, 7 à 8 minutes avec Sync Cook, sans secouer."
+ },
+ {
+  "id": "d-x-af-falafels",
+  "nom": "Falafels à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 2,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 15,
+  "attente": 30,
+  "emoji": "🧆",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pois chiches",
+    "qte": 2,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Coriandre",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Pain pita",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Yaourt nature",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Bien sécher les pois chiches. Les mixer grossièrement avec oignon, herbes, ail, cumin, farine et sel, laisser 30 minutes au frais.\nFormer des petites galettes, les huiler au pinceau des deux côtés.\nRépartir dans les deux paniers, Air Fry, 190 °C, 13 à 15 minutes avec Sync Cook, à retourner délicatement à mi-cuisson.\nServir dans les pains pita avec le yaourt citronné."
+ },
+ {
+  "id": "d-x-af-fajitas",
+  "nom": "Fajitas de poulet à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 16,
+  "attente": 0,
+  "emoji": "🌯",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Blancs de poulet",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Poivrons",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignons rouges",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Wraps",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron vert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper poulet, poivrons et oignons en lanières. Mélanger avec huile et épices, en gardant le poulet à part.\nPanier 1 : poulet, Air Fry, 190 °C, 13 à 14 minutes, à secouer deux fois.\nPanier 2 : légumes, Roast, 200 °C, 15 à 16 minutes, à secouer deux fois. Lancer avec Sync Finish.\nGarnir les wraps, arroser de citron vert."
+ },
+ {
+  "id": "d-x-af-tomates-farcies",
+  "nom": "Tomates farcies à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 2,
+  "prep": 20,
+  "cuisson": 22,
+  "attente": 0,
+  "emoji": "🍅",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Tomates",
+    "qte": 8,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chair à saucisse",
+    "qte": 400,
+    "unite": "g",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Oignon",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chapelure",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Riz",
+    "qte": 250,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Évider les tomates, les saler et les retourner 10 minutes.\nMélanger chair à saucisse, oignon haché, persil et chapelure, farcir sans trop tasser. Remettre les chapeaux, arroser d'un filet d'huile.\nRépartir dans les deux paniers, Roast, 180 °C, 20 à 22 minutes avec Sync Cook, sans secouer.\nVérifier que la farce est bien cuite à cœur, servir avec le riz cuit à part."
+ },
+ {
+  "id": "d-x-af-frites",
+  "nom": "Frites maison à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 35,
+  "cuisson": 27,
+  "attente": 0,
+  "emoji": "🍟",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes de terre",
+    "qte": 900,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper des pommes de terre à frites en bâtonnets de 1 cm. Les tremper 20 minutes dans l'eau froide, les sécher très soigneusement.\nMélanger avec l'huile, répartir dans les deux paniers.\nAir Fry, 200 °C, 24 à 27 minutes avec Sync Cook, à secouer deux ou trois fois.\nSaler à la sortie seulement, servir aussitôt."
+ },
+ {
+  "id": "d-x-af-frites-patate-douce",
+  "nom": "Frites de patate douce croustillantes à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 24,
+  "attente": 0,
+  "emoji": "🍠",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Patate douce",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Maïzena",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika fumé",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper en bâtonnets de 1 cm, bien sécher, enrober de maïzena, puis d'huile et de paprika.\nRépartir dans les deux paniers, Air Fry, 195 °C, 22 à 24 minutes avec Sync Cook, à secouer deux fois.\nSaler à la sortie."
+ },
+ {
+  "id": "d-x-af-chou-fleur-curry",
+  "nom": "Chou-fleur rôti au curry à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🥦",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Chou-fleur",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Curry en poudre",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Yaourt nature",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Citron",
+    "qte": 0.5,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Couper le chou-fleur en petits bouquets, mélanger avec huile, curry et sel.\nRépartir dans les deux paniers, Roast, 200 °C, 13 à 15 minutes avec Sync Cook, à secouer à mi-cuisson.\nServir avec le yaourt citronné."
+ },
+ {
+  "id": "d-x-af-carottes-miel",
+  "nom": "Carottes rôties au miel et au thym à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🥕",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Carottes",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Miel",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les carottes en tronçons de 2 cm, mélanger avec huile, thym et sel.\nRépartir dans les deux paniers, Roast, 195 °C, 11 à 13 minutes avec Sync Cook, à secouer à mi-cuisson.\nAjouter le miel 3 minutes avant la fin."
+ },
+ {
+  "id": "d-x-af-champignons",
+  "nom": "Champignons à l'ail et au persil à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 11,
+  "attente": 0,
+  "emoji": "🍄",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Champignons de Paris",
+    "qte": 600,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Ail",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Persil",
+    "qte": 1,
+    "unite": "bouquet",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Essuyer les champignons sans les laver, couper les plus gros en deux. Mélanger avec huile et sel.\nRépartir dans les deux paniers, Air Fry, 190 °C, 10 à 11 minutes avec Sync Cook, à secouer à mi-cuisson.\nMélanger avec ail haché et persil à la sortie."
+ },
+ {
+  "id": "d-x-af-mais",
+  "nom": "Épis de maïs grillés à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🌽",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Maïs en épi",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 40,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Paprika fumé",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Badigeonner les épis d'un peu de beurre fondu.\nEn mettre deux par panier, Roast, 200 °C, 12 à 13 minutes avec Sync Cook, à tourner à mi-cuisson.\nServir avec le reste du beurre mélangé au paprika fumé et à une pincée de sel."
+ },
+ {
+  "id": "d-x-af-legumes-soleil",
+  "nom": "Poêlée de légumes du soleil à l'airfryer",
+  "categorie": "Accompagnement",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 17,
+  "attente": 0,
+  "emoji": "🍆",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Courgettes",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Aubergine",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Poivrons",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Oignons rouges",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Herbes de Provence",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les légumes en cubes de 2 cm, mélanger avec huile, herbes et sel.\nRépartir dans les deux paniers, sans tasser.\nRoast, 200 °C, 15 à 17 minutes avec Sync Cook, à secouer deux fois."
+ },
+ {
+  "id": "d-x-af-ailes-poulet",
+  "nom": "Ailes de poulet croustillantes à l'airfryer",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 24,
+  "attente": 0,
+  "emoji": "🍗",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Ailes de poulet",
+    "qte": 12,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Levure chimique",
+    "qte": 0.5,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 2,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sauce barbecue",
+    "qte": 3,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Bien sécher les ailes. Les mélanger avec huile, levure chimique, paprika et sel : la levure rend la peau croustillante.\nRépartir dans les deux paniers en une couche, Air Fry, 200 °C, 22 à 24 minutes avec Sync Cook, à retourner à mi-cuisson.\nEnrober de sauce barbecue à la sortie."
+ },
+ {
+  "id": "d-x-af-pois-chiches",
+  "nom": "Pois chiches croustillants à l'airfryer",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 15,
+  "attente": 0,
+  "emoji": "🫘",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pois chiches",
+    "qte": 1,
+    "unite": "boîte",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika fumé",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cumin",
+    "qte": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Égoutter, rincer et sécher très soigneusement les pois chiches. Mélanger avec huile et sel.\nUn seul panier : Air Fry, 195 °C, 13 à 15 minutes, à secouer deux ou trois fois.\nAjouter les épices à la sortie. Manger le jour même, ils ramollissent ensuite."
+ },
+ {
+  "id": "d-x-af-camembert",
+  "nom": "Camembert rôti au miel à l'airfryer",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 13,
+  "attente": 0,
+  "emoji": "🧀",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Camembert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Miel",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Ail",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Baguette",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boulangerie"
+   }
+  ],
+  "notes": "Retirer tout emballage, poser le camembert dans un petit plat allant au four. Quadriller le dessus, piquer de lamelles d'ail et de thym.\nPanier 1 : camembert, Bake, 170 °C, 11 à 13 minutes.\nPanier 2 : baguette en tranches, Air Fry, 180 °C, 3 à 4 minutes. Lancer avec Sync Finish.\nNapper de miel et servir aussitôt."
+ },
+ {
+  "id": "d-x-af-mini-feuilletes",
+  "nom": "Mini-feuilletés aux knacks à l'airfryer",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🌭",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Knacks",
+    "qte": 6,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Moutarde",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Graines de sésame",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Étaler la pâte, la couper en bandes, tartiner de moutarde. Enrouler les knacks, couper en tronçons de 3 cm.\nDorer à l'œuf battu, parsemer de sésame.\nRépartir dans les deux paniers en les espaçant, Bake, 180 °C, 10 à 12 minutes avec Sync Cook, sans secouer. Garder au frais ceux qui attendent la fournée suivante."
+ },
+ {
+  "id": "d-x-af-chips-tortilla",
+  "nom": "Chips de tortilla maison à l'airfryer",
+  "categorie": "Apéritif",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 6,
+  "attente": 0,
+  "emoji": "🌮",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Wraps",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Paprika",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Huiler les wraps au pinceau, saupoudrer de paprika et de sel, couper en triangles.\nRépartir dans les deux paniers sans trop les superposer, Air Fry, 170 °C, 4 à 6 minutes avec Sync Cook, à secouer à mi-cuisson.\nSurveiller par le hublot, elles brunissent d'un coup. Elles durcissent en refroidissant."
+ },
+ {
+  "id": "d-x-af-pommes-cannelle",
+  "nom": "Pommes rôties à la cannelle à l'airfryer",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🍎",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre roux",
+    "qte": 20,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 1,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Couper les pommes en quartiers, mélanger avec beurre fondu, sucre et cannelle.\nRépartir dans les deux paniers, Air Fry, 180 °C, 10 à 12 minutes avec Sync Cook, à secouer à mi-cuisson.\nServir tiède, avec du yaourt ou une boule de glace."
+ },
+ {
+  "id": "d-x-af-bananes-chocolat",
+  "nom": "Bananes rôties au chocolat à l'airfryer",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 5,
+  "cuisson": 9,
+  "attente": 0,
+  "emoji": "🍌",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Banane",
+    "qte": 4,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chocolat noir",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Fendre les bananes dans la longueur sans enlever la peau, glisser des morceaux de chocolat dans la fente.\nEn poser deux par panier, bien calées, Bake, 180 °C, 8 à 9 minutes avec Sync Cook, sans secouer.\nManger à la petite cuillère, dans la peau."
+ },
+ {
+  "id": "d-x-af-ananas",
+  "nom": "Ananas rôti au miel et citron vert à l'airfryer",
+  "categorie": "Dessert",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 12,
+  "attente": 0,
+  "emoji": "🍍",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "léger"
+  ],
+  "ingredients": [
+   {
+    "nom": "Ananas",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Miel",
+    "qte": 2,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Citron vert",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   }
+  ],
+  "notes": "Éplucher l'ananas, le couper en tranches de 1,5 cm. Badigeonner de miel.\nRépartir dans les deux paniers, Air Fry, 190 °C, 10 à 12 minutes avec Sync Cook, à retourner à mi-cuisson.\nServir avec zeste et jus de citron vert."
+ },
+ {
+  "id": "d-x-af-coulants",
+  "nom": "Coulants au chocolat à l'airfryer",
+  "categorie": "Dessert",
+  "difficulte": 2,
+  "budget": 2,
+  "prep": 15,
+  "cuisson": 10,
+  "attente": 0,
+  "emoji": "🍫",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "pour recevoir"
+  ],
+  "ingredients": [
+   {
+    "nom": "Chocolat noir",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 80,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 3,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 60,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 35,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Fondre le chocolat et le beurre. Fouetter œufs et sucre, ajouter le chocolat puis la farine.\nVerser dans 4 ramequins beurrés, remplis aux trois quarts.\nEn mettre deux par panier, Bake, 170 °C, 8 à 10 minutes avec Sync Cook. Le dessus doit être pris et le centre encore souple.\nAttendre 1 minute avant de servir. Faire un ramequin d'essai la première fois."
+ },
+ {
+  "id": "d-x-af-cookies",
+  "nom": "Cookies à l'airfryer",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 8,
+  "attente": 30,
+  "emoji": "🍪",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Farine",
+    "qte": 180,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre roux",
+    "qte": 100,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Levure chimique",
+    "qte": 0.5,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Pépites de chocolat",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Mélanger beurre mou et sucre, ajouter l'œuf, la farine, la levure, puis les pépites. Former 12 boules, 30 minutes au frais.\nDécouper un papier cuisson plus petit que le panier et ne jamais préchauffer avec le papier seul : il s'envolerait sur la résistance.\nEn mettre trois par panier, Bake, 160 °C, 7 à 8 minutes avec Sync Cook, en deux fournées.\nLes sortir encore mous, ils durcissent en 10 minutes."
+ },
+ {
+  "id": "d-x-af-muffins",
+  "nom": "Muffins aux fruits rouges à l'airfryer",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 18,
+  "attente": 0,
+  "emoji": "🧁",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Farine",
+    "qte": 200,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 90,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Yaourt nature",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Huile",
+    "qte": 5,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Levure chimique",
+    "qte": 1,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Fruits rouges surgelés",
+    "qte": 120,
+    "unite": "g",
+    "rayon": "Surgelés"
+   }
+  ],
+  "notes": "Mélanger farine, sucre et levure. Ajouter œufs, yaourt et huile sans trop travailler, puis les fruits encore surgelés.\nRemplir 8 moules en silicone aux trois quarts.\nEn mettre quatre par panier, Bake, 150 °C, 16 à 18 minutes avec Sync Cook.\nUne lame piquée au centre doit ressortir sèche."
+ },
+ {
+  "id": "d-x-af-chaussons-pommes",
+  "nom": "Chaussons aux pommes à l'airfryer",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 15,
+  "cuisson": 14,
+  "attente": 0,
+  "emoji": "🥟",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pâte feuilletée",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Compote de pommes",
+    "qte": 150,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre",
+    "qte": 10,
+    "unite": "g",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Découper 6 disques dans la pâte, déposer une cuillère de compote au centre, replier et souder à la fourchette.\nDorer à l'œuf, inciser le dessus, saupoudrer de sucre.\nRépartir dans les deux paniers en les espaçant, Bake, 175 °C, 12 à 14 minutes avec Sync Cook, sans secouer.\nLaisser tiédir, la compote est brûlante."
+ },
+ {
+  "id": "d-x-af-pain-perdu",
+  "nom": "Pain perdu à l'airfryer",
+  "categorie": "Goûter",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 10,
+  "cuisson": 9,
+  "attente": 0,
+  "emoji": "🍞",
+  "portions": 4,
+  "tags": [
+   "airfryer",
+   "végétarien",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Brioche",
+    "qte": 8,
+    "unite": "tranche",
+    "rayon": "Boulangerie"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 2,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Lait",
+    "qte": 150,
+    "unite": "ml",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Sucre vanillé",
+    "qte": 1,
+    "unite": "sachet",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Cannelle",
+    "qte": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Beurre",
+    "qte": 10,
+    "unite": "g",
+    "rayon": "Crèmerie"
+   }
+  ],
+  "notes": "Battre œufs, lait, sucre vanillé et cannelle. Tremper rapidement les tranches de brioche, bien les égoutter.\nBeurrer légèrement les grilles, poser les tranches sans les superposer, en deux fournées si besoin.\nAir Fry, 175 °C, 7 à 9 minutes avec Sync Cook, à retourner à mi-cuisson."
  }
 ]

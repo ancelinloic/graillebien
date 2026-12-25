@@ -292,3 +292,11 @@ test("majPack : corrige une recette intacte, respecte une recette modifiée, gar
   assert.equal(L.majPack(e, [apres]), 0);
   assert.equal(e.recettes["d-x-roti"].notes, "Ma version.");
 });
+
+test("collection Airfryer : par étiquette ou par le nom", () => {
+  const c = L.COLLECTIONS.find((x) => x.id === "airfryer");
+  assert.ok(L.ETIQUETTES.includes("airfryer"));
+  assert.ok(c.test({ nom: "Frites", tags: ["airfryer"] }));
+  assert.ok(c.test({ nom: "Nuggets au Air Fryer", tags: [] }));
+  assert.ok(!c.test({ nom: "Frites au four", tags: ["au four"] }));
+});
