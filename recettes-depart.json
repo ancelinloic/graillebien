@@ -65586,5 +65586,72 @@
    }
   ],
   "notes": "Mélanger flocons, amandes concassées, coco, cannelle, miel et huile.\nRépartir dans deux moules à la taille des paniers : versé directement, le mélange passerait par la grille.\nBake, 150 °C, 10 à 12 minutes avec Sync Cook, à remuer toutes les 4 minutes.\nAjouter les raisins secs, laisser refroidir pour qu'il devienne croquant. Se garde 2 semaines en boîte."
+ },
+ {
+  "id": "d-x-af-galettes-enfant",
+  "nom": "Mini-galettes poulet et légumes pour enfant à l'airfryer",
+  "categorie": "Plat",
+  "difficulte": 1,
+  "budget": 1,
+  "prep": 20,
+  "cuisson": 17,
+  "attente": 0,
+  "emoji": "🧒",
+  "portions": 2,
+  "tags": [
+   "airfryer",
+   "enfants"
+  ],
+  "ingredients": [
+   {
+    "nom": "Pommes de terre",
+    "qte": 220,
+    "unite": "g",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Carottes",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Chou rouge",
+    "qte": 0.25,
+    "unite": "",
+    "rayon": "Fruits et légumes"
+   },
+   {
+    "nom": "Blancs de poulet",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Boucherie / poisson"
+   },
+   {
+    "nom": "Œufs",
+    "qte": 1,
+    "unite": "",
+    "rayon": "Crèmerie"
+   },
+   {
+    "nom": "Farine",
+    "qte": 30,
+    "unite": "g",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Huile d'olive",
+    "qte": 1,
+    "unite": "c. à s.",
+    "rayon": "Épicerie"
+   },
+   {
+    "nom": "Thym",
+    "qte": 0.5,
+    "unite": "c. à c.",
+    "rayon": "Épicerie"
+   }
+  ],
+  "notes": "Pour 10 à 12 galettes : râper côté fin 220 g de pommes de terre, 100 g de carotte et 60 g de chou rouge. Bien presser dans un vieux torchon pour enlever l'eau.\nHacher très finement 100 g de poulet, puis laver la planche, le couteau et les mains. Mélanger avec les légumes, l'œuf, la farine, l'huile et le thym, sans sel.\nFormer des galettes bien tassées de 1 cm maximum. Trop mou : ajouter une cuillère à soupe de farine.\nHuiler la grille des paniers au pinceau, sans spray, et poser les galettes sans qu'elles se touchent.\nRépartir dans les deux paniers, Air Fry, 180 °C, 14 à 17 minutes avec Sync Cook. Ne pas y toucher pendant 9 minutes, puis retourner avec une spatule en silicone ou en bois.\nOuvrir la plus épaisse de chaque panier : poulet sans rose à cœur (74 °C), légumes tendres. Sinon, 2 à 3 minutes de plus.\nLaisser tiédir 5 minutes, retirer les bords trop croustillants et couper en morceaux adaptés à l'enfant.\nRestes : au frigo dans l'heure, à manger sous 2 jours, réchauffés 4 à 5 minutes à 170 °C puis tiédis."
  }
 ]

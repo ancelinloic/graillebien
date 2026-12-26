@@ -290,7 +290,7 @@ def verifier():
     return erreurs
 
 # Recettes dont les quantités ne sont pas données pour 4 personnes.
-PORTIONS = {"d-x-pulled-beef": 6}
+PORTIONS = {"d-x-pulled-beef": 6, "d-x-af-galettes-enfant": 2}
 
 # Quantité maximale plausible par unité (repère les « 500 » saisis en grammes pour un ingrédient compté à la pièce).
 PLAFONDS = {"": 16, "g": 3000, "ml": 2000, "cl": 75, "boîte": 6, "tranche": 16, "bouquet": 3, "c. à s.": 12, "c. à c.": 6, "pincée": 5, "sachet": 3}
